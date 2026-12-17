@@ -8,7 +8,7 @@
 
    Estados posibles: "Terminada", "En curso", "Próxima", "Abandonada", "Cerrada"
 
-   Dibujos: cada personaje usa img/ID_1.png (parado), ID_2 (ojos cerrados),
+   Dibujos: cada personaje usa img/ID_1.webp (parado), ID_2 (ojos cerrados),
    ID_3 (saludando) e ID_4 (retrato), donde ID es su "id".
    ===================================================================== */
 
