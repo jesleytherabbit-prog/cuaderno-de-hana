@@ -1,0 +1,27 @@
+# Cuaderno de Hana
+
+Un sitio con forma de videojuego pixel art sobre Hana como jugadora y como máster en Avada Kedavra.
+
+| Archivo | Qué tiene |
+|---|---|
+| `index.html` | Pantalla de título y menú |
+| `yo.html` | Ficha de jugadora, huerta de turnos, habilidades y medallas |
+| `jugadora.html` | Selección de personaje y registro de misiones |
+| `master.html` | Tablero de aventuras como máster |
+| `js/datos.js` | **Todos los textos y números.** Es lo único que hay que editar |
+| `js/juego.js` | Arma las páginas a partir de los datos |
+| `css/juego.css` | Colores, tipografías y marcos |
+| `img/` | Los dibujos ya recortados |
+| `fuentes/` | Jersey 15 y VT323, con licencia libre (OFL) |
+
+## Sumar una aventura
+
+En `js/datos.js`, copiar un bloque de `aventuras` y cambiar los datos. Los porcentajes y las plantas se calculan solos. Las aventuras con estado `"En curso"` se muestran, pero no suman en los porcentajes.
+
+El "8 faltas en 189 turnos" de `COMO_JUEGO` está escrito a mano: revisarlo al sumar una.
+
+## Publicar en GitHub Pages
+
+1. Subir todos los archivos al repositorio, respetando las carpetas.
+2. En GitHub, ir a **Settings → Pages**, elegir **Deploy from a branch**, rama `main` y guardar.
+3. En unos minutos queda en `https://USUARIO.github.io/REPOSITORIO/`. Si los archivos van dentro de una carpeta, se agrega su nombre al final.

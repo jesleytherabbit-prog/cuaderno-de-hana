@@ -1,0 +1,87 @@
+{
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* letra, nombre, dibujo: flor = rápido, capullo = normal, brote = lento, planta = sin desglose, hoyo = falta */
+const TIPOS = [["r","rápidos","flor"],["n","normales","capullo"],["l","lentos","brote"],["s","sin desglose","planta"],["f","faltas","hoyo"]];
+const UNO = {r:"rápido",n:"normal",l:"lento",f:"falta"};
+const pct = (a,b) => (100*a/b).toLocaleString("es-AR",{maximumFractionDigits:1}) + " %";
+const suma = avs => avs.reduce((t,a) => { TIPOS.forEach(([k]) => t[k] += a[k]||0); return t; }, {r:0,n:0,l:0,s:0,f:0});
+const total = c => TIPOS.reduce((t,[k]) => t + (c[k]||0), 0);
+const cerradas = p => p.aventuras.filter(a => a.estado !== "En curso");
+const frase = c => TIPOS.filter(([k]) => c[k]).map(([k,n]) => k === "s" ? c[k] + " jugados, sin desglose" : c[k] === 1 ? "1 " + UNO[k] : c[k] + " " + n).join(", ");
+const matas = (p,n,d=0) => Array.from({length:n}, (_,i) => `<i class="p ${p}" style="--i:${d+i}"></i>`).join("");
+const habs = datos => datos.map(([a,b,i="estrella"]) => `<li><img src="img/${i}.png" alt=""><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join("");
+const marco = (id,c) => `<div class="retrato" style="--c:${c}"><div><img src="img/${id}_4.png" alt=""></div><img src="img/marco.png" alt=""></div>`;
+
+/* Título: flechas para moverse por el menú */
+if ($(".inicio")) {
+  const ops = [...document.querySelectorAll(".menu nav a")];
+  addEventListener("keydown", e => {
+    const d = {ArrowDown:1,ArrowUp:-1}[e.key]; if (!d) return;
+    e.preventDefault();
+    const i = ops.indexOf(document.activeElement);
+    ops[i < 0 ? (d > 0 ? 0 : ops.length-1) : (i+d+ops.length) % ops.length].focus();
+  });
+}
+
+/* Yo */
+if ($("#huerta")) {
+  const todas = PERSONAJES.flatMap(p => p.aventuras), avs = PERSONAJES.flatMap(cerradas).filter(a => !a.s), c = suma(avs), t = total(c);
+  $("#retrato").innerHTML = marco("hana", "#8a7c9d");
+  $("#total").textContent = t;
+  $("#datos").innerHTML = [["Personajes",PERSONAJES.length],["Aventuras jugadas",todas.length],["Aventuras dirigidas",COMO_MASTER.length],["Turnos en la huerta",t]].map(([a,b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  let d = 0;
+  $("#huerta").innerHTML = TIPOS.filter(x => x[0] !== "s").map(([k,n,p]) => { const h = `<div class="cantero"><h3><b>${c[k]}</b>${n}, ${pct(c[k],t)}</h3><div class="surco">${matas(p,c[k],d)}</div></div>`; d += c[k]; return h; }).join("");
+  $("#regar").addEventListener("click", () => { const h = $("#huerta"); h.classList.remove("regando"); void h.offsetWidth; h.classList.add("regando"); });
+  $("#habilidades").innerHTML = habs(COMO_JUEGO);
+  $("#gusta").innerHTML = ME_GUSTA.map(x => `<li>${esc(x)}</li>`).join("");
+  $("#medallas").innerHTML = LOGROS.map(([i,a,b,x]) => `<div><img src="img/${i}.png" alt=""><h3>${esc(a)}</h3><p>${esc(x)}<small>${esc(b)}</small></p></div>`).join("");
+  /* Diálogo que se escribe solo; el botón completa la frase o pasa a la siguiente */
+  const caja = $("#frase"); let n = 0, reloj = 0;
+  const escribe = () => {
+    const txt = DIALOGO[n]; let i = 0; clearInterval(reloj);
+    if (quieto) { caja.textContent = txt; reloj = 0; return; }
+    caja.textContent = "";
+    reloj = setInterval(() => { caja.textContent = txt.slice(0, ++i); if (i >= txt.length) { clearInterval(reloj); reloj = 0; } }, 22);
+  };
+  $("#seguir").addEventListener("click", () => {
+    if (reloj) { clearInterval(reloj); reloj = 0; caja.textContent = DIALOGO[n]; return; }
+    n = (n+1) % DIALOGO.length; escribe();
+  });
+  escribe();
+}
+
+/* Jugadora */
+if ($("#elige")) {
+  const el = $("#elige");
+  el.innerHTML = PERSONAJES.map(p => `<button type="button" role="tab" data-id="${p.id}" aria-controls="detalle"><span class="mono"><img src="img/${p.id}_1.png" alt=""><span class="parpadeo"><img src="img/${p.id}_2.png" alt=""></span></span>${esc(p.nombre.split(" ")[0])}</button>`).join("");
+  const abre = id => {
+    const p = PERSONAJES.find(x => x.id === id) || PERSONAJES[0], c = suma(cerradas(p)), t = total(c), hay = TIPOS.filter(([k]) => c[k]);
+    el.querySelectorAll("button").forEach(b => {
+      const si = b.dataset.id === p.id; b.setAttribute("aria-selected", si); b.tabIndex = si ? 0 : -1;
+      /* Alain no usa la pose de saludo: ahí el dibujo le cambia la ropa */
+      b.querySelector(".mono>img").src = `img/${b.dataset.id}_${si && p.id !== "alain" ? 3 : 1}.png`;
+      b.querySelector(".parpadeo").hidden = si && p.id !== "alain";
+    });
+    $("#detalle").innerHTML = `<div class="ficha" style="--c:${p.color}"><div>${marco(p.id, `color-mix(in srgb,${p.color} 45%,#c9bfe3)`)}<div class="cinta"><h2>${esc(p.nombre)}</h2></div></div>
+      <div><p>${esc(p.linea)}</p><div class="barra" role="img" aria-label="${esc(t + " turnos: " + frase(c))}">${hay.map(([k]) => `<i class="${k}" style="width:${100*c[k]/t}%"></i>`).join("")}</div>
+      <div class="leyenda"><span>${t} turnos</span>${hay.map(([k,n]) => `<span><i class="${k}"></i>${pct(c[k],t)} ${n}</span>`).join("")}</div></div></div>`;
+    $("#misiones").innerHTML = p.aventuras.map(a => `<article class="mision"><div><h3>${esc(a.nombre)} <span class="estado">${esc(a.estado)}</span></h3><p class="meta">${esc(a.tipo)}, ${esc(a.cuando)}</p><p>${esc(a.trama)}</p><a href="${FORO + esc(a.tema)}" target="_blank" rel="noopener">Leer en el foro</a></div>
+      <div><div class="surco">${TIPOS.map(([k,,d]) => matas(d, a[k]||0)).join("")}</div><p class="meta" style="margin-top:8px">${total(a)} turnos: ${frase(a)}.${a.provisional ? (a.estado === "En curso" ? " Todavía no suma en los porcentajes." : " Cuenta mía, faltan las recompensas oficiales.") : ""}${a.nota ? " " + esc(a.nota) : ""}</p></div></article>`).join("");
+  };
+  el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { abre(b.dataset.id); try { history.replaceState(null, "", "#" + b.dataset.id); } catch {} } });
+  el.addEventListener("keydown", e => {
+    const d = {ArrowRight:1,ArrowLeft:-1}[e.key]; if (!d) return;
+    const bs = [...el.children], b = bs[(bs.indexOf(document.activeElement)+d+bs.length) % bs.length]; b.focus(); b.click();
+  });
+  addEventListener("hashchange", () => abre(location.hash.slice(1)));
+  abre(location.hash.slice(1));
+}
+
+/* Máster */
+if ($("#tablero")) {
+  $("#tablero").innerHTML = COMO_MASTER.map((a,i) => `<section class="${i%2 ? "panel2" : "panel"}"><article class="encargo"><div class="cuadro"><img src="img/${a.dibujo}.png" alt="" width="616" height="621"></div><div><h2>${esc(a.nombre)}</h2><p class="meta">${esc(a.tipo)}. ${esc(a.cuando)} <span class="estado">${esc(a.estado)}</span></p><p>${esc(a.trama)}</p><dl>${a.datos.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><a class="btn m" href="${FORO + esc(a.tema)}" target="_blank" rel="noopener">${esc(a.enlace)}</a></div></article></section>`).join("");
+  $("#dirijo").innerHTML = habs(COMO_DIRIJO);
+}
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hana, ficha de jugadora</title>
+<meta name="claude:search" content="Ficha de una jugadora de rol por foro con aspecto de videojuego pixel art: retrato, diálogo, una huerta donde cada planta es un turno jugado, habilidades y medallas.">
+<meta name="description" content="Cómo soy cuando juego.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/flor.png">
+<link rel="stylesheet" href="css/juego.css">
+</head>
+<body class="dentro">
+<div class="hoja">
+<header class="letrero"><h1>Yo</h1></header>
+<nav class="barra-nav" aria-label="Páginas"><a class="btn" href="index.html">Inicio</a><a class="btn" href="yo.html" aria-current=page>Yo</a><a class="btn" href="jugadora.html">Jugadora</a><a class="btn m" href="master.html">Máster</a></nav>
+<main>
+<section class="panel ficha">
+<div><div id="retrato"></div><div class="cinta"><h2>Hana</h2></div></div>
+<div><dl class="datos" id="datos"></dl><div class="dialogo"><p id="frase" aria-live="polite"></p><button type="button" id="seguir">Seguir</button></div></div>
+</section>
+<section class="panel2">
+<div class="cabeza"><div><h2>Mi huerta de <span id="total">189</span> turnos</h2><p>Los rápidos florecieron, los normales están en capullo, los lentos brotaron a último momento y las faltas quedaron vacías.</p></div><button type="button" class="btn" id="regar"><span class="regar"><img src="img/regadera.png" alt="">Regar</span></button></div>
+<div class="huerta" id="huerta"></div>
+<p class="meta">Los números salen de las recompensas y excels/trackers de cada máster, que cuentan rápidos y lentos a su manera. Las aventuras que siguen en curso todavía no están plantadas.</p>
+</section>
+<section class="panel"><h2>Habilidades en misión</h2><ul class="hab" id="habilidades"></ul></section>
+<section class="panel"><h2>Medallas que me traje</h2><div class="medallas" id="medallas"></div></section>
+<section class="panel2"><h2>Qué me engancha de una aventura</h2><ul class="gusta" id="gusta"></ul></section>
+</main>
+<footer>Hecho por Hana Park para <a href="https://hp-avada-kedavra.foroactivo.com">Avada Kedavra</a></footer>
+</div>
+<script src="js/datos.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>

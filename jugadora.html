@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hana, sus personajes</title>
+<meta name="claude:search" content="Selección de personaje estilo videojuego pixel art, con las aventuras de rol por foro de cada uno, su trama y sus turnos rápidos, normales, lentos y faltas.">
+<meta name="description" content="Cuatro personajes, nueve aventuras y todo lo que les pasó.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/flor.png">
+<link rel="stylesheet" href="css/juego.css">
+</head>
+<body class="dentro">
+<div class="hoja">
+<header class="letrero"><h1>Jugadora</h1></header>
+<nav class="barra-nav" aria-label="Páginas"><a class="btn" href="index.html">Inicio</a><a class="btn" href="yo.html">Yo</a><a class="btn" href="jugadora.html" aria-current=page>Jugadora</a><a class="btn m" href="master.html">Máster</a></nav>
+<main>
+<section class="panel2"><h2>Elegí personaje</h2><div class="elige" id="elige" role="tablist" aria-label="Personajes"></div></section>
+<section class="panel" id="detalle" role="tabpanel"></section>
+<section class="panel"><h2>Registro de misiones</h2><p class="meta">Algunos temas piden tener la sesión iniciada en el foro.</p><div class="misiones" id="misiones"></div></section>
+</main>
+<footer>Hecho por Hana Park para <a href="https://hp-avada-kedavra.foroactivo.com">Avada Kedavra</a></footer>
+</div>
+<script src="js/datos.js"></script>
+<script src="js/juego.js"></script>
+</body>
+</html>
