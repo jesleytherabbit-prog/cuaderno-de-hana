@@ -123,7 +123,7 @@ const COMO_DIRIJO = [
   ["La historia sale de lo que escriben", "Los dados orientan, pero narro a partir de lo que cada jugador hizo en su post. Sus personajes son suyos: yo solo muevo a los PNJ."],
   ["Cada PNJ tiene su voz", "Y también su color, para que se sepa quién habla sin tener que buscarlo."],
   ["Las reglas están desde el primer día", "Plazos, turnos rápidos y lentos, ausencias y avisos de contenido van en la organización antes de empezar."],
-  ["Armo herramientas", "Hago trackers para seguir turnos y recursos, y fichas que se completan sin saber nada de código. Mi tracker también se usó en Votos de Sangre."]
+  ["Armo herramientas", "Hago trackers para seguir turnos y recursos, y fichas que se completan sin saber nada de código. Mi tracker se usó en Votos de Sangre, El castillo de cristal y El hospital de la memoria."]
 ];
 
 const DIALOGO = [
