@@ -139,3 +139,37 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 .inicio img{color:transparent;font-size:0}
 .con-dedo{display:none}
 @media(hover:none) and (pointer:coarse){.con-teclado{display:none}.con-dedo{display:inline}}
+
+/* Mapa */
+.barra-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ruta{display:flex;align-items:center;gap:12px;min-height:50px;margin-bottom:10px}
+.ruta p{font:400 1.7rem/1 var(--t);color:var(--tinta)}.ruta p b{font-weight:400;color:var(--violeta)}
+.volver{display:inline-flex;align-items:center;gap:6px;font:400 1.4rem/1 var(--t);color:var(--tinta);min-height:44px}
+.volver img{width:40px}
+.mapa{position:relative;aspect-ratio:1672/941;overflow:hidden;box-shadow:0 0 0 4px var(--noche);background:var(--noche);container-type:inline-size}
+.mapa>img{width:100%;height:100%;transition:transform .45s steps(6),opacity .45s steps(6)}
+.mapa.sale>img{opacity:0}.mapa.entra>img{transform:scale(.92);opacity:0;transition:none}
+.mapa.sale #pines,.mapa.entra #pines{opacity:0}
+#pines{position:absolute;inset:0;transition:opacity .2s}
+.pin{position:absolute;translate:-50% -100%;display:grid;justify-items:center;padding:0;width:clamp(26px,5.4cqw,50px)}
+.pin img{width:100%;animation:flota 1.6s steps(2) infinite;animation-delay:var(--d,0s)}
+.pin.zona{translate:-50% -50%;width:clamp(30px,6.4cqw,60px)}
+.pin.zona img{animation:late 1.2s steps(2) infinite}
+.pin span{position:absolute;top:100%;white-space:nowrap;font:400 clamp(.95rem,2.2cqw,1.4rem)/1 var(--t);color:var(--papel);background:var(--noche);padding:3px 7px 4px;box-shadow:0 0 0 2px var(--malva);margin-top:2px;opacity:0;pointer-events:none}
+.pin.zona span{opacity:1}
+.pin:hover span,.pin:focus-visible span,.pin[aria-pressed=true] span{opacity:1;z-index:2}
+.pin[aria-pressed=true] img{animation:none;transform:translateY(-6px)}
+.pin b{position:absolute;top:-8px;right:-10px;font:400 1.1rem/1 var(--t);background:var(--oro);color:var(--tinta);padding:2px 6px 3px;box-shadow:0 0 0 2px var(--noche)}
+@keyframes flota{50%{transform:translateY(-4px)}}
+@keyframes late{50%{transform:scale(1.12)}}
+.pista{margin-top:10px}
+.mapa+.pista+.leyenda img{width:20px;display:inline-block;vertical-align:-3px;margin-right:4px}
+.ico{display:inline-block;width:40px;vertical-align:-6px;margin-right:10px}
+.cofre{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cofre button{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 8px;background:var(--crema);box-shadow:0 0 0 3px var(--c,var(--malva));font:400 1.25rem/1.1 var(--x);color:var(--tinta);text-align:left}
+.cofre button img{width:18px}
+#ficha-mapa:empty{display:none}
+#ficha-mapa .quien{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+#ficha-mapa .quien img{width:56px;height:56px;object-fit:cover;object-position:top;box-shadow:0 0 0 3px var(--c)}
+.lugar{display:flex;gap:8px;align-items:center;margin:6px 0 10px;color:#6a4a59}.lugar img{width:22px}
+@media(max-width:560px){.barra-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.barra-nav a{grid-column:span 2}.barra-nav a:nth-child(n+4){grid-column:span 3}.ruta p{font-size:1.4rem}.pin b{font-size:.9rem;top:-6px;right:-8px}}

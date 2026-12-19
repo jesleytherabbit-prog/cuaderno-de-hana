@@ -133,3 +133,22 @@ const DIALOGO = [
   "Más abajo está mi huerta: cada turno que jugué es una planta. Si querés, regala.",
   "Posteo en horario de Argentina: UTC -3, Argentina Time (ART)."
 ];
+
+/* Mapa: cada nivel tiene su dibujo (img/NOMBRE.webp), las zonas que se agrandan y los pines de aventuras.
+   Las posiciones van en porcentaje del dibujo: [izquierda, arriba]. */
+const MAPA = {
+  mundo: { nombre: "El mundo", img: "mapa_mundo",
+    zonas: [["uk", "Reino Unido", 45.8, 21], ["baires", "Buenos Aires", 29.6, 73]], pines: [] },
+  uk: { nombre: "Reino Unido", img: "mapa_uk", padre: "mundo",
+    zonas: [["escocia", "Escocia", 49.5, 22], ["londres", "Londres", 71, 68]],
+    pines: [["Votos de Sangre", 66, 80, "Residencia de los Pennifold, a las afueras de Shere, Surrey"]] },
+  escocia: { nombre: "Escocia", img: "mapa_escocia", padre: "uk", zonas: [],
+    pines: [["Los Hijos del Silencio", 13, 38, "La isla de Staffa"],
+            ["Ratas en el Laberinto", 88, 39, "Mansión Ashenhall, Valle de Glencoe, Highlands"],
+            ["Magic Chef", 50, 48, "El Gran Pabellón de los Fogones, una carpa encantada a las afueras de Hogsmeade"]] },
+  londres: { nombre: "Londres", img: "mapa_londres", padre: "uk", zonas: [],
+    pines: [["Sucesos en Londres", 85.5, 27, "El Simposio de Magia y el Hospital San Mungo"],
+            ["Rastros obscuros", 87, 55, "Un local del Callejón Knockturn"]] },
+  baires: { nombre: "Buenos Aires", img: "mapa_baires", padre: "mundo", zonas: [],
+    pines: [["Las Manos del Ministro", 27, 42.5, "Universidad Mágica Nacional de Buenos Aires"]] }
+};

@@ -16,7 +16,7 @@ const marco = (id,c) => `<div class="retrato" style="--c:${c}"><div><img src="im
 
 /* Si una imagen falla por mala señal, la vuelve a pedir hasta cuatro veces */
 const otra = i => {
-  const n = +(i.dataset.intento || 0); if (n >= 4) return;
+  const n = +(i.dataset.intento || 0); if (n >= 4 || !i.getAttribute("src")) return;
   i.dataset.intento = n+1;
   setTimeout(() => {
     const u = t => t.split("?")[0] + "?r=" + (n+1), f = i.closest("picture")?.querySelector("source");
@@ -26,7 +26,7 @@ const otra = i => {
 };
 addEventListener("error", e => { if (e.target instanceof HTMLImageElement) { e.target.style.visibility = "hidden"; otra(e.target); } }, true);
 addEventListener("load", e => { if (e.target instanceof HTMLImageElement) e.target.style.visibility = ""; }, true);
-document.querySelectorAll("img").forEach(i => { if (i.complete && !i.naturalWidth) { i.style.visibility = "hidden"; otra(i); } });
+document.querySelectorAll("img[src]").forEach(i => { if (i.complete && !i.naturalWidth) { i.style.visibility = "hidden"; otra(i); } });
 
 /* Título: flechas para moverse por el menú */
 if ($(".inicio")) {
@@ -98,4 +98,69 @@ if ($("#tablero")) {
   $("#tablero").innerHTML = COMO_MASTER.map((a,i) => `<section class="${i%2 ? "panel2" : "panel"}"><article class="encargo"><div class="cuadro"><img src="img/${a.dibujo}.webp" alt="" width="616" height="621" loading="lazy"></div><div><h2>${esc(a.nombre)}</h2><p class="meta">${esc(a.tipo)}. ${esc(a.cuando)} <span class="estado">${esc(a.estado)}</span></p><p>${esc(a.trama)}</p><dl>${a.datos.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl><a class="btn m" href="${FORO + esc(a.tema)}" target="_blank" rel="noopener">${esc(a.enlace)}</a></div></article></section>`).join("");
   $("#dirijo").innerHTML = habs(COMO_DIRIJO);
 }
+}
+
+/* Mapa */
+if (document.querySelector("#mapa")) {
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const quieto = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  /* Busca la aventura por nombre entre los personajes y las de máster */
+  const todas = [...PERSONAJES.flatMap(p => p.aventuras.map(a => ({a, p}))), ...COMO_MASTER.map(a => ({a, p: null}))];
+  const busca = n => todas.find(x => x.a.nombre.toLowerCase() === n.toLowerCase());
+  const pinDe = p => p ? `pin_${p.id}` : "pin_estrella";
+  const ubicadas = new Set(Object.values(MAPA).flatMap(n => n.pines.map(x => x[0].toLowerCase())));
+  const cuenta = id => MAPA[id].pines.length + MAPA[id].zonas.reduce((t, z) => t + cuenta(z[0]), 0);
+  let nivel = "mundo", sel = null;
+
+  const dibuja = () => {
+    const n = MAPA[nivel], cadena = [];
+    for (let k = nivel; k; k = MAPA[k].padre) cadena.unshift(MAPA[k].nombre);
+    $("#ruta").innerHTML = cadena.map((t, i) => i === cadena.length-1 ? `<b>${esc(t)}</b>` : esc(t)).join(" › ");
+    $("#volver").hidden = !n.padre;
+    $("#fondo").srcset = `img/${n.img}-chico.webp 836w, img/${n.img}.webp 1672w`;
+    $("#fondo").src = `img/${n.img}.webp`;
+    $("#fondo").alt = `Mapa pixel art: ${n.nombre}`;
+    $("#pines").innerHTML =
+      n.zonas.map(([id, t, x, y]) => `<button type="button" class="pin zona" data-zona="${id}" style="left:${x}%;top:${y}%" aria-label="Acercarse a ${esc(t)}, ${cuenta(id)} aventuras"><img src="img/lupa.webp" alt=""><b>${cuenta(id)}</b><span>${esc(t)}</span></button>`).join("") +
+      n.pines.map(([nom, x, y], i) => { const f = busca(nom); return `<button type="button" class="pin" data-av="${esc(nom)}" style="left:${x}%;top:${y}%;--d:-${i*.4}s" aria-pressed="${sel === nom}" aria-label="${esc(nom)}"><img src="img/${pinDe(f && f.p)}.webp" alt=""><span>${esc(nom)}</span></button>`; }).join("");
+  };
+  const ficha = (nom, lugar) => {
+    const f = busca(nom); if (!f) return;
+    const {a, p} = f, c = p ? p.color : "#C98FA8";
+    sel = nom;
+    document.querySelectorAll(".pin[data-av]").forEach(b => b.setAttribute("aria-pressed", b.dataset.av === nom));
+    $("#ficha-mapa").innerHTML = `<div class="quien" style="--c:${c}">${p ? `<img src="img/${p.id}_4.webp" alt="">` : `<img src="img/pin_estrella.webp" alt="" style="object-fit:contain;box-shadow:none">`}<div><p class="meta">${p ? esc(p.nombre) : "Como máster"}</p><h2>${esc(a.nombre)} <span class="estado">${esc(a.estado)}</span></h2></div></div>
+      <p class="lugar"><img src="img/${lugar ? "pin_bandera" : "cofre"}.webp" alt="">${lugar ? esc(lugar) : "Todavía sin pin en el mapa"}</p>
+      <p class="meta">${esc(a.tipo)}, ${esc(a.cuando)}</p><p>${esc(a.trama)}</p>
+      <a class="btn${p ? "" : " m"}" style="margin-top:14px" href="${FORO + esc(a.tema)}" target="_blank" rel="noopener">${p ? "Leer en el foro" : esc(a.enlace || "Ver en el foro")}</a>`;
+  };
+  const ir = (id, desde) => {
+    if (!MAPA[id] || id === nivel) return;
+    sel = null; $("#ficha-mapa").innerHTML = "";
+    const m = $("#mapa"), img = $("#fondo");
+    if (quieto) { nivel = id; dibuja(); return; }
+    /* Acerca la vista al punto tocado, cambia de dibujo y aparece el nuevo */
+    img.style.transformOrigin = desde ? `${desde[0]}% ${desde[1]}%` : "50% 50%";
+    img.style.transform = desde ? "scale(2.6)" : "scale(.85)";
+    m.classList.add("sale");
+    setTimeout(() => {
+      nivel = id; img.style.transform = ""; m.classList.remove("sale"); m.classList.add("entra");
+      dibuja();
+      const listo = () => requestAnimationFrame(() => requestAnimationFrame(() => m.classList.remove("entra")));
+      img.complete ? listo() : (img.onload = listo, setTimeout(listo, 1500));
+    }, 450);
+    try { history.replaceState(null, "", "#" + id); } catch {}
+  };
+  $("#pines").addEventListener("click", e => {
+    const b = e.target.closest(".pin"); if (!b) return;
+    if (b.dataset.zona) { const z = MAPA[nivel].zonas.find(z => z[0] === b.dataset.zona); ir(z[0], [z[2], z[3]]); }
+    else { const p = MAPA[nivel].pines.find(p => p[0] === b.dataset.av); ficha(p[0], p[3]); $("#ficha-mapa").scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "nearest"}); }
+  });
+  $("#volver").addEventListener("click", () => ir(MAPA[nivel].padre));
+  $("#ley").innerHTML = [...PERSONAJES.map(p => [pinDe(p), p.nombre.split(" ")[0]]), ["pin_estrella", "Como máster"], ["lupa", "Acercarse"]].map(([i, t]) => `<span><img src="img/${i}.webp" alt="">${esc(t)}</span>`).join("");
+  $("#cofre").innerHTML = todas.filter(x => !ubicadas.has(x.a.nombre.toLowerCase())).map(({a, p}) => `<button type="button" data-av="${esc(a.nombre)}" style="--c:${p ? p.color : "#C98FA8"}"><img src="img/${pinDe(p)}.webp" alt="">${esc(a.nombre)}</button>`).join("");
+  $("#cofre").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ficha(b.dataset.av, null); $("#ficha-mapa").scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "nearest"}); } });
+  const h = location.hash.slice(1); nivel = MAPA[h] ? h : "mundo";
+  dibuja();
 }
