@@ -123,7 +123,7 @@ if (document.querySelector("#mapa")) {
     $("#fondo").alt = `Mapa pixel art: ${n.nombre}`;
     $("#pines").innerHTML =
       n.zonas.map(([id, t, x, y]) => `<button type="button" class="pin zona" data-zona="${id}" style="left:${x}%;top:${y}%" aria-label="Acercarse a ${esc(t)}, ${cuenta(id)} aventuras"><img src="img/lupa.webp" alt=""><b>${cuenta(id)}</b><span>${esc(t)}</span></button>`).join("") +
-      n.pines.map(([nom, x, y], i) => { const f = busca(nom); return `<button type="button" class="pin" data-av="${esc(nom)}" style="left:${x}%;top:${y}%;--d:-${i*.4}s" aria-pressed="${sel === nom}" aria-label="${esc(nom)}"><img src="img/${pinDe(f && f.p)}.webp" alt=""><span>${esc(nom)}</span></button>`; }).join("");
+      n.pines.map(([nom, x, y], i) => { const f = busca(nom); return `<button type="button" class="pin${x < 22 ? " izq" : x > 78 ? " der" : ""}" data-av="${esc(nom)}" style="left:${x}%;top:${y}%;--d:-${i*.4}s" aria-pressed="${sel === nom}" aria-label="${esc(nom)}"><img src="img/${pinDe(f && f.p)}.webp" alt=""><span>${esc(nom)}</span></button>`; }).join("");
   };
   const ficha = (nom, lugar) => {
     const f = busca(nom); if (!f) return;
@@ -160,6 +160,7 @@ if (document.querySelector("#mapa")) {
   $("#volver").addEventListener("click", () => ir(MAPA[nivel].padre));
   $("#ley").innerHTML = [...PERSONAJES.map(p => [pinDe(p), p.nombre.split(" ")[0]]), ["pin_estrella", "Como máster"], ["lupa", "Acercarse"]].map(([i, t]) => `<span><img src="img/${i}.webp" alt="">${esc(t)}</span>`).join("");
   $("#cofre").innerHTML = todas.filter(x => !ubicadas.has(x.a.nombre.toLowerCase())).map(({a, p}) => `<button type="button" data-av="${esc(a.nombre)}" style="--c:${p ? p.color : "#C98FA8"}"><img src="img/${pinDe(p)}.webp" alt="">${esc(a.nombre)}</button>`).join("");
+  $("#cofre").closest("section").hidden = !$("#cofre").children.length;
   $("#cofre").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ficha(b.dataset.av, null); $("#ficha-mapa").scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "nearest"}); } });
   const h = location.hash.slice(1); nivel = MAPA[h] ? h : "mundo";
   dibuja();

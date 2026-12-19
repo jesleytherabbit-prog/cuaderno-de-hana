@@ -173,3 +173,4 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 #ficha-mapa .quien img{width:56px;height:56px;object-fit:cover;object-position:top;box-shadow:0 0 0 3px var(--c)}
 .lugar{display:flex;gap:8px;align-items:center;margin:6px 0 10px;color:#6a4a59}.lugar img{width:22px}
 @media(max-width:560px){.barra-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.barra-nav a{grid-column:span 2}.barra-nav a:nth-child(n+4){grid-column:span 3}.ruta p{font-size:1.4rem}.pin b{font-size:.9rem;top:-6px;right:-8px}}
+.pin.izq span{left:0}.pin.der span{right:0}
