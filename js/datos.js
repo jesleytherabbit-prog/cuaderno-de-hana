@@ -157,3 +157,51 @@ const MAPA = {
   baires: { nombre: "Buenos Aires", img: "mapa_baires", padre: "mundo", zonas: [],
     pines: [["Las Manos del Ministro", 27, 42.5, "Universidad Mágica Nacional de Buenos Aires"]] }
 };
+
+/* Aventuras menores de cada personaje (según su recordadora): gestas, ganchos, oficiales, eventos y clases.
+   tipo: "gesta" | "gancho" | "oficial" | "evento" | "clase". Opcionales: con, lugar, estado, materia, nota. */
+const MATERIAS = {HyP: "Herbología y Pociones", EyT: "Encantamientos y Transformaciones", HM: "Historia de la Magia", MR: "Magia Ritual", AAA: "Adivinación, Astrología y Astronomía", EEMM: "Estudios Muggles", DCAO: "Defensa contra las Artes Oscuras", CCM: "Cuidado de Criaturas Mágicas"};
+const MENORES = {
+  hana: [
+    {"tipo": "gesta", "nombre": "Perfectamente Imperturbable", "lugar": "Zona residencial, Hogsmeade", "cuando": "03.04.2032", "tema": "/t36133-gesta-perfectamente-imperturbable-sage", "con": "Sage Sawyer"},
+    {"tipo": "gesta", "nombre": "Volver a Feneas", "lugar": "Mundo mágico", "cuando": "Septiembre 2032", "tema": "/t36675-gesta-volver-a-feneas-adolfina-amanda", "con": "Adolfina Doubtfire y Amanda Goldgrasp"},
+    {"tipo": "gesta", "nombre": "¡Es una fiesta! Halloween Party", "lugar": "Casa de los Gritos, Hogsmeade", "cuando": "30.10.2032", "tema": "/t36832-gestaes-una-fiesta-halloween-party"},
+    {"tipo": "gancho", "nombre": "Zumbido", "lugar": "Limpiando las calles", "cuando": "Mediados de noviembre 2033", "tema": "/t38001-ganchozumbido-o-woojin", "con": "Woojin Moon"},
+    {"tipo": "oficial", "nombre": "Viviendo el sueño o soñando la vida", "lugar": "Ocio nocturno", "cuando": "15.07.2032", "tema": "/t36065-oficial-viviendo-el-sueno-o-sonando-la-vida-hana-park", "con": "Daphne Callahan"},
+    {"tipo": "oficial", "nombre": "Misterio en Thurso", "lugar": "Thurso", "cuando": "22.07.2032", "tema": "/t36215-oficial-misterio-en-thurso-ryker", "con": "Ryker Patrick"},
+    {"tipo": "oficial", "nombre": "Bastión Feérico", "lugar": "Bastión Woodcroft", "cuando": "01.11.2032", "tema": "/t36838-oficial-bastion-feerico-o-elizabeth-hazael", "con": "Elizabeth Atkinson y Hazael Grimhood"},
+    {"tipo": "oficial", "nombre": "Vacaciones Familiares", "lugar": "Otros lugares mágicos", "cuando": "Navidad 2032", "tema": "/t36788-oficial-vacaciones-familiares-o-woojin", "con": "Woojin Moon"},
+    {"tipo": "oficial", "nombre": "Caso Aislado", "lugar": "Callejón Diagon", "cuando": "Octubre 2033", "tema": "/t37823-oficialcaso-aislado-katie-castairs", "con": "Katie Carstairs"},
+    {"tipo": "oficial", "nombre": "Lacrimae Aurorae", "lugar": "Bastión Woodcroft", "cuando": "Diciembre 2033", "tema": "/t38046-oficiallacrimae-aurorae-o-woojin", "con": "Woojin Moon"},
+    {"tipo": "oficial", "nombre": "Reporte Anual", "lugar": "Hospital San Mungo", "cuando": "22.12.2033", "tema": "/t38060-oficialreporte-anual-o-irina", "con": "Irina Mills", "estado": "En curso"},
+    {"tipo": "evento", "nombre": "Delegación Estudiantil", "lugar": "Otros lugares mágicos", "cuando": "22.08.2032", "tema": "/t36239-evento-delegacion-estudiantil-ryker", "con": "Ryker Patrick"},
+    {"tipo": "clase", "nombre": "La poción más repugnante", "materia": "HyP", "cuando": "03.02.2032", "tema": "/t35860-febrero-2032-la-pocion-mas-repugnante", "nota": "Aceptable"},
+    {"tipo": "clase", "nombre": "Las pruebas del cuervo", "materia": "EyT", "cuando": "01.03.2032", "tema": "/t35983-marzo-de-2031-las-pruebas-del-cuervo", "nota": "Aceptable"},
+    {"tipo": "clase", "nombre": "Druidas", "materia": "HM", "cuando": "10.03.2032", "tema": "/t35965-marzo-2032-druidas", "nota": "Aceptable"},
+    {"tipo": "clase", "nombre": "Portus Minima", "materia": "MR", "cuando": "11.03.2032", "tema": "/t36016-6-clase-mr-marzo-3032-portus-minima", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "¿A quién no le gustan las flores?", "materia": "HyP", "cuando": "11.03.2032", "tema": "/t35960-marzo-2032-a-quien-no-le-gustan-las-flores", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Equinoccios", "materia": "AAA", "cuando": "20.03.2032", "tema": "/t35966-aaa-clase-6-a-equinoccios", "nota": "Aceptable"},
+    {"tipo": "clase", "nombre": "La magia es el vínculo que enlaza todo", "materia": "EyT", "cuando": "01.04.2032", "tema": "/t36116-abril-de-2031-la-magia-es-el-vinculo-que-enlaza-todo", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Loqui ad me", "materia": "MR", "cuando": "07.04.2032", "tema": "/t36095-abril-de-2023-loqui-ad-me", "nota": "Supera las Expectativas"},
+    {"tipo": "clase", "nombre": "Sensaciones en el bosque", "materia": "HyP", "cuando": "09.04.2032", "tema": "/t36096-abril-2032-sensaciones-en-un-bosque", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Mucho Arte", "materia": "EEMM", "cuando": "09.04.2032", "tema": "/t36079-eemm-abril-2032-mucho-arte", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Un par de huevos", "materia": "AAA", "cuando": "15.04.2032", "tema": "/t36077-aaa-clase-7-a-un-par-de-huevos", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "El Arte de la Ocultación", "materia": "EyT", "cuando": "Principios de mayo 2032", "tema": "/t36185-mayo-2032-el-arte-de-la-ocultacion", "nota": "Supera las Expectativas"},
+    {"tipo": "clase", "nombre": "Mago, Muggle o Squib", "materia": "HM", "cuando": "03.05.2032", "tema": "/t36171-hm-clase-8-mago-muggle-o-squib", "nota": "Aceptable"},
+    {"tipo": "clase", "nombre": "Ritual de la Autopsia", "materia": "MR", "cuando": "04.05.2032", "tema": "/t36172-mr-mayo-del-2032-ritual-de-la-autopsia", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Burbujas Peligrosas", "materia": "HyP", "cuando": "06.05.2032", "tema": "/t36169-mayo-2032-burbujas-peligrosas", "nota": "Aceptable"},
+    {"tipo": "clase", "nombre": "Lo que los muggles deben seguir ignorando", "materia": "EEMM", "cuando": "07.05.2032", "tema": "/t36176-eemm-mayo-2032-lo-que-los-muggles-deben-seguir-ignorando", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Lee mis labios", "materia": "AAA", "cuando": "13.05.2032", "tema": "/t36162-aaa-clase-8-a-lee-mis-labios", "nota": "Supera las Expectativas"},
+    {"tipo": "clase", "nombre": "Oscuridad Total", "materia": "DCAO", "cuando": "28.05.2032", "tema": "/t36181-dcao-oscuridad-total-mayo-2032", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Límites y Fundamentos", "materia": "DCAO", "cuando": "02.09.2032", "tema": "/t36656-dcao-sep-32-grupo-u-limites-y-fundamentos", "nota": "Supera las Expectativas"},
+    {"tipo": "clase", "nombre": "Flujos de Energía", "materia": "MR", "cuando": "02.09.2032", "tema": "/t36661-mr-septiembre-2032-flujos-de-energia", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Una Ayuda Menos Sangrienta", "materia": "HyP", "cuando": "06.09.2032", "tema": "/t36663-septiembre-2032-una-ayuda-menos-sangrienta", "nota": "Supera las Expectativas"},
+    {"tipo": "clase", "nombre": "Morfóndula", "materia": "CCM", "cuando": "06.09.2032", "tema": "/t36651-ccm-morfondula-septiembre", "nota": "Supera las Expectativas"},
+    {"tipo": "clase", "nombre": "Contrahechizos", "materia": "EyT", "cuando": "08.09.2032", "tema": "/t36649-eyt-contrahechizos-sept", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "La Magia Defensiva", "materia": "DCAO", "cuando": "02.10.2032", "tema": "/t36814-dcao-octubre-32-grupo-b-la-magia-defensiva"},
+    {"tipo": "clase", "nombre": "Gytrash", "materia": "CCM", "cuando": "04.10.2032", "tema": "/t36794-ccm-octubre-gytrash-5-7"},
+    {"tipo": "clase", "nombre": "Fumigación Profesional", "materia": "MR", "cuando": "11.10.2032", "tema": "/t36810-mr-octubre-2032-fumigacion-profesional"},
+    {"tipo": "clase", "nombre": "A por ese imbécil", "materia": "HyP", "cuando": "14.10.2032", "tema": "/t36795-octubre-2032-a-por-ese-imbecil"},
+    {"tipo": "clase", "nombre": "Básicos II", "materia": "EyT", "cuando": "22.10.2032", "tema": "/t36804-eyt-basicos-ii-oct"}
+  ]
+};

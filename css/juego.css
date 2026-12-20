@@ -174,3 +174,23 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 .lugar{display:flex;gap:8px;align-items:center;margin:6px 0 10px;color:#6a4a59}.lugar img{width:22px}
 @media(max-width:560px){.barra-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.barra-nav a{grid-column:span 2}.barra-nav a:nth-child(n+4){grid-column:span 3}.ruta p{font-size:1.4rem}.pin b{font-size:.9rem;top:-6px;right:-8px}}
 .pin.izq span{left:0}.pin.der span{right:0}
+
+/* Aventuras menores */
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px}
+.filtros button{font:400 1.3rem/1 var(--t);color:var(--tinta);background:var(--papel);padding:6px 12px 8px;box-shadow:0 0 0 3px var(--malva);min-height:40px}
+.filtros button b{font-weight:400;color:var(--violeta);margin-left:4px}
+.filtros button[aria-pressed=true]{background:var(--violeta);color:var(--papel);box-shadow:0 0 0 3px var(--noche)}
+.filtros button[aria-pressed=true] b{color:var(--oro)}
+.menores{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.menor{position:relative;display:grid;align-content:start;gap:3px;padding:12px 14px 12px 58px;min-height:118px;background:var(--papel);color:var(--tinta)!important;text-decoration:none;box-shadow:0 0 0 3px var(--c,#86576b),0 5px 0 3px #2b214033}
+.menor:hover,.menor:focus-visible{transform:translateY(-3px)}
+.menor img{position:absolute;left:12px;top:14px;width:34px}
+.menor .tipo{font:400 1.1rem/1 var(--t);color:var(--c,#86576b);text-transform:uppercase;letter-spacing:.04em}
+.menor strong{font:400 1.45rem/1.05 var(--t)}
+.menor .det{font-size:1.2rem;color:#6a4a59;line-height:1.05}
+.menor .pie{font-size:1.2rem;margin-top:auto;padding-top:4px;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center}
+.t-gesta{--c:#c08a2e}.t-gancho{--c:#4F7F98}.t-oficial{--c:#86576B}.t-evento{--c:#5F9A78}.t-clase{--c:#6B62AE}
+.nota{font:400 1rem/1 var(--t);font-style:normal;padding:2px 6px 3px;box-shadow:0 0 0 2px var(--noche)}
+.n-E{background:var(--oro)}.n-S{background:var(--lila)}.n-A{background:#dbcfd1}
+.menor .estado{font-size:1rem}
+@media(max-width:560px){.menores{grid-template-columns:minmax(0,1fr)}.menor{min-height:0}}

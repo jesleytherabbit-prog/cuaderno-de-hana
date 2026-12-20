@@ -44,7 +44,7 @@ if ($("#huerta")) {
   const todas = PERSONAJES.flatMap(p => p.aventuras), avs = PERSONAJES.flatMap(cerradas).filter(a => !a.s), c = suma(avs), t = total(c);
   $("#retrato").innerHTML = marco("hana", "#8a7c9d");
   $("#total").textContent = t;
-  $("#datos").innerHTML = [["Personajes",PERSONAJES.length],["Aventuras jugadas",todas.length],["Aventuras dirigidas",COMO_MASTER.length],["Turnos en la huerta",t]].map(([a,b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+  $("#datos").innerHTML = [["Personajes",PERSONAJES.length],["Aventuras jugadas",todas.length],["Aventuras menores",Object.values(typeof MENORES=="object"?MENORES:{}).flat().length],["Aventuras dirigidas",COMO_MASTER.length],["Turnos en la huerta",t]].map(([a,b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
   let d = 0;
   $("#huerta").innerHTML = TIPOS.filter(x => x[0] !== "s").map(([k,n,p]) => { const h = `<div class="cantero"><h3><b>${c[k]}</b>${n}, ${pct(c[k],t)}</h3><div class="surco">${matas(p,c[k],d)}</div></div>`; d += c[k]; return h; }).join("");
   $("#regar").addEventListener("click", () => { const h = $("#huerta"); h.classList.remove("regando"); void h.offsetWidth; h.classList.add("regando"); });
@@ -83,7 +83,26 @@ if ($("#elige")) {
       <div class="leyenda"><span>${t} turnos</span>${hay.map(([k,n]) => `<span><i class="${k}"></i>${pct(c[k],t)} ${n}</span>`).join("")}</div></div></div>`;
     $("#misiones").innerHTML = p.aventuras.map(a => `<article class="mision"><div><h3>${esc(a.nombre)} <span class="estado">${esc(a.estado)}</span></h3><p class="meta">${esc(a.tipo)}, ${esc(a.cuando)}</p><p>${esc(a.trama)}</p><a href="${FORO + esc(a.tema)}" target="_blank" rel="noopener">Leer en el foro</a></div>
       <div><div class="surco">${TIPOS.map(([k,,d]) => matas(d, a[k]||0)).join("")}</div><p class="meta" style="margin-top:8px">${total(a)} turnos: ${frase(a)}.${a.provisional ? (a.estado === "En curso" ? " Todavía no suma en los porcentajes." : " Cuenta mía, faltan las recompensas oficiales.") : ""}${a.nota ? " " + esc(a.nota) : ""}</p></div></article>`).join("");
+    menores(p);
   };
+  /* Aventuras menores: filtros por tipo y fichitas */
+  const TM = {gesta: ["Gestas", "estrella", "Gesta"], gancho: ["Ganchos", "lupa", "Gancho"], oficial: ["Oficiales", "pergamino", "Oficial"], evento: ["Eventos", "pin_bandera", "Evento"], clase: ["Clases", "m_libros", "Clase"]};
+  const NOTA = {"Extraordinario": "E", "Supera las Expectativas": "S", "Aceptable": "A"};
+  let filtro = "todas";
+  const menores = p => {
+    const L = (typeof MENORES == "object" && MENORES[p.id]) || [], sec = $("#menores-sec");
+    sec.hidden = !L.length; if (!L.length) return;
+    const tipos = Object.keys(TM).filter(t => L.some(m => m.tipo === t));
+    if (filtro !== "todas" && !tipos.includes(filtro)) filtro = "todas";
+    $("#filtros").innerHTML = [["todas", `Todas`, L.length], ...tipos.map(t => [t, TM[t][0], L.filter(m => m.tipo === t).length])]
+      .map(([k, t, n]) => `<button type="button" data-f="${k}" aria-pressed="${filtro === k}">${t} <b>${n}</b></button>`).join("");
+    $("#menores").innerHTML = L.filter(m => filtro === "todas" || m.tipo === filtro).map(m => `<a class="menor t-${m.tipo}" href="${FORO + esc(m.tema)}" target="_blank" rel="noopener">
+      <img src="img/${TM[m.tipo][1]}.webp" alt=""><span class="tipo">${esc(TM[m.tipo][2])}${m.materia ? " · " + esc(m.materia) : ""}</span>
+      <strong>${esc(m.nombre)}</strong>
+      <span class="det">${m.materia && MATERIAS[m.materia] ? esc(MATERIAS[m.materia]) : esc(m.lugar || "")}${m.con ? `<br>con ${esc(m.con)}` : ""}</span>
+      <span class="pie">${esc(m.cuando)}${m.nota ? ` <em class="nota n-${NOTA[m.nota]}" title="${esc(m.nota)}">${esc(m.nota)}</em>` : ""}${m.estado ? ` <span class="estado">${esc(m.estado)}</span>` : ""}</span></a>`).join("");
+  };
+  $("#filtros").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f; menores(PERSONAJES.find(x => x.id === (el.querySelector("[aria-selected=true]") || {}).dataset?.id) || PERSONAJES[0]); });
   el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { abre(b.dataset.id); try { history.replaceState(null, "", "#" + b.dataset.id); } catch {} } });
   el.addEventListener("keydown", e => {
     const d = {ArrowRight:1,ArrowLeft:-1}[e.key]; if (!d) return;
