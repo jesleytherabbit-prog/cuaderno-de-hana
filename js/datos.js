@@ -159,7 +159,7 @@ const MAPA = {
 };
 
 /* Aventuras menores de cada personaje (según su recordadora): gestas, ganchos, oficiales, eventos y clases.
-   tipo: "gesta" | "gancho" | "oficial" | "evento" | "clase". Opcionales: con, lugar, estado, materia, nota. */
+   tipo: "gesta" | "gancho" | "oficial" | "evento" | "clase" | "quidditch". Opcionales: con, lugar, estado, materia, nota. */
 const MATERIAS = {HyP: "Herbología y Pociones", EyT: "Encantamientos y Transformaciones", HM: "Historia de la Magia", MR: "Magia Ritual", AAA: "Adivinación, Astrología y Astronomía", EEMM: "Estudios Muggles", DCAO: "Defensa contra las Artes Oscuras", CCM: "Cuidado de Criaturas Mágicas"};
 const MENORES = {
   hana: [
@@ -203,5 +203,17 @@ const MENORES = {
     {"tipo": "clase", "nombre": "Fumigación Profesional", "materia": "MR", "cuando": "11.10.2032", "tema": "/t36810-mr-octubre-2032-fumigacion-profesional"},
     {"tipo": "clase", "nombre": "A por ese imbécil", "materia": "HyP", "cuando": "14.10.2032", "tema": "/t36795-octubre-2032-a-por-ese-imbecil"},
     {"tipo": "clase", "nombre": "Básicos II", "materia": "EyT", "cuando": "22.10.2032", "tema": "/t36804-eyt-basicos-ii-oct"}
+  ],
+  alain: [
+    {"tipo": "clase", "nombre": "Clase 7: Colegios Mágicos en el Mundo", "materia": "HM", "cuando": "2032", "tema": "/t36097-hm-clase-7-colegios-magicos-en-el-mundo"},
+    {"tipo": "oficial", "nombre": "De varitas y misterios", "con": "James Kenway", "cuando": "2032", "tema": "/t36089-oficial-de-varitas-y-misterios-james"},
+    {"tipo": "evento", "nombre": "Incluso aquí estas cosas suceden", "con": "Grigori Tears", "cuando": "2032", "tema": "/t36222-evento-incluso-aqui-estas-cosas-suceden-alain-d-balsan"},
+    {"tipo": "clase", "nombre": "Examen de Cuidado de Criaturas Mágicas", "materia": "CCM", "cuando": "Junio 2032", "tema": "/t36274-junio-2032-examen-de-cuidado-de-criaturas-magicas"},
+    {"tipo": "oficial", "nombre": "La moda no consiste en destacar, sino en ser recordado", "con": "Daphne Callahan", "cuando": "2032", "estado": "Abandonada", "tema": "/t36315-oficial-la-moda-no-consiste-en-destacar-sino-en-ser-recordado-alain"},
+    {"tipo": "clase", "nombre": "Clase 1: Egipto Antiguo", "materia": "HM", "cuando": "2032", "tema": "/t36653-hm-clase-1-egipto-antiguo"},
+    {"tipo": "quidditch", "nombre": "Partido de Prueba", "lugar": "Con los equipos de Hogwarts", "cuando": "Octubre 2032", "tema": "/t36689-partido-de-prueba-octubre-2032"},
+    {"tipo": "clase", "nombre": "Leyenda Negra Británica", "materia": "HM", "cuando": "2032", "tema": "/t36811-2%C2%AAa-clase-hm-leyenda-negra-britanica"},
+    {"tipo": "clase", "nombre": "Examen Sorpresa", "materia": "HyP", "con": "la clase de Blake K. Thornton", "cuando": "Octubre 2033", "tema": "/t37862-octubre-2033-examen-sorpresa"},
+    {"tipo": "oficial", "nombre": "Margen de serpiente", "con": "Seokjin Moon", "cuando": "2033", "tema": "/t38075-oficialmargen-de-serpiente-o-alain-seokjin"}
   ]
 };

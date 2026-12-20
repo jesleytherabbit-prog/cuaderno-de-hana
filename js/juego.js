@@ -86,7 +86,7 @@ if ($("#elige")) {
     menores(p);
   };
   /* Aventuras menores: filtros por tipo y fichitas */
-  const TM = {gesta: ["Gestas", "estrella", "Gesta"], gancho: ["Ganchos", "lupa", "Gancho"], oficial: ["Oficiales", "pergamino", "Oficial"], evento: ["Eventos", "pin_bandera", "Evento"], clase: ["Clases", "m_libros", "Clase"]};
+  const TM = {gesta: ["Gestas", "estrella", "Gesta"], gancho: ["Ganchos", "lupa", "Gancho"], oficial: ["Oficiales", "pergamino", "Oficial"], evento: ["Eventos", "pin_bandera", "Evento"], clase: ["Clases", "m_libros", "Clase"], quidditch: ["Quidditch", "cruz", "Quidditch"]};
   const NOTA = {"Extraordinario": "E", "Supera las Expectativas": "S", "Aceptable": "A"};
   let filtro = "todas";
   const menores = p => {
@@ -99,7 +99,7 @@ if ($("#elige")) {
     $("#menores").innerHTML = L.filter(m => filtro === "todas" || m.tipo === filtro).map(m => `<a class="menor t-${m.tipo}" href="${FORO + esc(m.tema)}" target="_blank" rel="noopener">
       <img src="img/${TM[m.tipo][1]}.webp" alt=""><span class="tipo">${esc(TM[m.tipo][2])}${m.materia ? " · " + esc(m.materia) : ""}</span>
       <strong>${esc(m.nombre)}</strong>
-      <span class="det">${m.materia && MATERIAS[m.materia] ? esc(MATERIAS[m.materia]) : esc(m.lugar || "")}${m.con ? `<br>con ${esc(m.con)}` : ""}</span>
+      <span class="det">${[m.materia && MATERIAS[m.materia] ? MATERIAS[m.materia] : m.lugar, m.con && "con " + m.con].filter(Boolean).map(esc).join("<br>")}</span>
       <span class="pie">${esc(m.cuando)}${m.nota ? ` <em class="nota n-${NOTA[m.nota]}" title="${esc(m.nota)}">${esc(m.nota)}</em>` : ""}${m.estado ? ` <span class="estado">${esc(m.estado)}</span>` : ""}</span></a>`).join("");
   };
   $("#filtros").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f; menores(PERSONAJES.find(x => x.id === (el.querySelector("[aria-selected=true]") || {}).dataset?.id) || PERSONAJES[0]); });

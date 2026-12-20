@@ -194,3 +194,4 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 .n-E{background:var(--oro)}.n-S{background:var(--lila)}.n-A{background:#dbcfd1}
 .menor .estado{font-size:1rem}
 @media(max-width:560px){.menores{grid-template-columns:minmax(0,1fr)}.menor{min-height:0}}
+.t-quidditch{--c:#A3000D}
