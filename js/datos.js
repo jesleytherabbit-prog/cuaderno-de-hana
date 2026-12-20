@@ -193,6 +193,13 @@ const MENORES = {
     {"tipo": "clase", "nombre": "Lo que los muggles deben seguir ignorando", "materia": "EEMM", "cuando": "07.05.2032", "tema": "/t36176-eemm-mayo-2032-lo-que-los-muggles-deben-seguir-ignorando", "nota": "Extraordinario"},
     {"tipo": "clase", "nombre": "Lee mis labios", "materia": "AAA", "cuando": "13.05.2032", "tema": "/t36162-aaa-clase-8-a-lee-mis-labios", "nota": "Supera las Expectativas"},
     {"tipo": "clase", "nombre": "Oscuridad Total", "materia": "DCAO", "cuando": "28.05.2032", "tema": "/t36181-dcao-oscuridad-total-mayo-2032", "nota": "Extraordinario"},
+    {"tipo": "clase", "nombre": "Examen final de Magia Ritual", "materia": "MR", "cuando": "04.06.2032", "nota": "Extraordinario", "tema": "/t36261-junio-2032-examen-de-magia-ritual"},
+    {"tipo": "clase", "nombre": "Examen final de Historia de la Magia", "materia": "HM", "cuando": "07.06.2032", "nota": "Aceptable", "tema": "/t36250-hm-clase-9-examenes"},
+    {"tipo": "clase", "nombre": "Examen final de Adivinación, Astrología y Astronomía", "materia": "AAA", "cuando": "10.06.2032", "nota": "Supera las Expectativas", "tema": "/t36258-aaa-clase-9-a-examenes-generales"},
+    {"tipo": "clase", "nombre": "Examen final de Defensa contra las Artes Oscuras", "materia": "DCAO", "cuando": "14.06.2032", "nota": "Extraordinario", "tema": "/t36252-junio-32-examenes-finales-dcao"},
+    {"tipo": "clase", "nombre": "Examen final de Herbología y Pociones", "materia": "HyP", "cuando": "15.06.2032", "nota": "Supera las Expectativas", "tema": "/t36264-junio-2032-examenes-finales-herbologia-y-pociones"},
+    {"tipo": "clase", "nombre": "Examen final de Estudios Muggles", "materia": "EEMM", "cuando": "16.06.2032", "nota": "Extraordinario", "tema": "/t36254-eemm-junio-2032-examen-final"},
+    {"tipo": "clase", "nombre": "Examen final de Encantamientos y Transformaciones", "materia": "EyT", "cuando": "23.06.2032", "nota": "Extraordinario", "tema": "/t36279-eyt-clase-9-a-examenes-generales"},
     {"tipo": "clase", "nombre": "Límites y Fundamentos", "materia": "DCAO", "cuando": "02.09.2032", "tema": "/t36656-dcao-sep-32-grupo-u-limites-y-fundamentos", "nota": "Supera las Expectativas"},
     {"tipo": "clase", "nombre": "Flujos de Energía", "materia": "MR", "cuando": "02.09.2032", "tema": "/t36661-mr-septiembre-2032-flujos-de-energia", "nota": "Extraordinario"},
     {"tipo": "clase", "nombre": "Una Ayuda Menos Sangrienta", "materia": "HyP", "cuando": "06.09.2032", "tema": "/t36663-septiembre-2032-una-ayuda-menos-sangrienta", "nota": "Supera las Expectativas"},
@@ -215,5 +222,18 @@ const MENORES = {
     {"tipo": "clase", "nombre": "Leyenda Negra Británica", "materia": "HM", "cuando": "2032", "tema": "/t36811-2%C2%AAa-clase-hm-leyenda-negra-britanica"},
     {"tipo": "clase", "nombre": "Examen Sorpresa", "materia": "HyP", "con": "la clase de Blake K. Thornton", "cuando": "Octubre 2033", "tema": "/t37862-octubre-2033-examen-sorpresa"},
     {"tipo": "oficial", "nombre": "Margen de serpiente", "con": "Seokjin Moon", "cuando": "2033", "tema": "/t38075-oficialmargen-de-serpiente-o-alain-seokjin"}
+  ],
+  astrid: [
+    {"tipo": "oficial", "nombre": "El Tiempo que Dormía", "con": "Lyall Clark", "lugar": "Edale", "cuando": "07.07.2032", "tema": "/t36124-oficial-el-tiempo-que-dormia-18-lyall-clark"},
+    {"tipo": "evento", "nombre": "Bitácora Errante", "con": "Lyall Clark y Avrenim Hatebad", "lugar": "Nimara, la ciudad errante", "cuando": "15.08.2032", "tema": "/t36226-evento-bitacora-errante-lyall-avrenim"},
+    {"tipo": "oficial", "nombre": "Obsesionario Familiar", "con": "Lyall Clark", "lugar": "Otras ciudades del mundo", "cuando": "04.11.2032", "tema": "/t36539-oficial-obsesionario-familiar-lyall"},
+    {"tipo": "oficial", "nombre": "Bienvenidos al Mercado", "con": "Visas Starfrost", "lugar": "Hogsmeade", "cuando": "", "tema": "/t36578-oficial-bienvenidos-al-mercado-visas"},
+    {"tipo": "gesta", "nombre": "Justicia y Reparación", "lugar": "Hogsmeade", "cuando": "", "tema": "/t36865-gesta-justicia-y-reparacion-astrid"},
+    {"tipo": "gancho", "nombre": "De buena fe", "lugar": "Londres", "cuando": "", "tema": "/t38103-gancho-de-buena-fe-astrid"},
+    {"tipo": "clase", "nombre": "Clase 7: Colegios Mágicos en el Mundo", "materia": "HM", "rol": "La di como profesora", "cuando": "Abril 2032", "tema": "/t36097-hm-clase-7-colegios-magicos-en-el-mundo"},
+    {"tipo": "clase", "nombre": "Clase 8: Mago, Muggle o Squib", "materia": "HM", "rol": "La di como profesora", "cuando": "Mayo 2032", "tema": "/t36171-hm-clase-8-mago-muggle-o-squib"},
+    {"tipo": "clase", "nombre": "Clase 9: Exámenes", "materia": "HM", "rol": "La di como profesora", "cuando": "Junio 2032", "tema": "/t36250-hm-clase-9-examenes"},
+    {"tipo": "clase", "nombre": "Clase 1: Egipto Antiguo", "materia": "HM", "rol": "La di como profesora", "cuando": "Curso 2032-2033", "tema": "/t36653-hm-clase-1-egipto-antiguo"},
+    {"tipo": "clase", "nombre": "Clase 3: La Alquimia y la Búsqueda de la Piedra Filosofal", "materia": "HM", "rol": "La di como profesora", "cuando": "Curso 2032-2033", "tema": "/t36905-hm-clase-3-la-alquimia-y-la-busqueda-de-la-piedra-filosofal"}
   ]
 };
