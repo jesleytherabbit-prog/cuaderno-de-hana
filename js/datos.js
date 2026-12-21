@@ -235,5 +235,10 @@ const MENORES = {
     {"tipo": "clase", "nombre": "Clase 9: Exámenes", "materia": "HM", "rol": "La di como profesora", "cuando": "Junio 2032", "tema": "/t36250-hm-clase-9-examenes"},
     {"tipo": "clase", "nombre": "Clase 1: Egipto Antiguo", "materia": "HM", "rol": "La di como profesora", "cuando": "Curso 2032-2033", "tema": "/t36653-hm-clase-1-egipto-antiguo"},
     {"tipo": "clase", "nombre": "Clase 3: La Alquimia y la Búsqueda de la Piedra Filosofal", "materia": "HM", "rol": "La di como profesora", "cuando": "Curso 2032-2033", "tema": "/t36905-hm-clase-3-la-alquimia-y-la-busqueda-de-la-piedra-filosofal"}
+  ],
+  david: [
+    {"tipo": "oficial", "nombre": "El soldado y el mecenas", "con": "Himmel", "lugar": "Otras ciudades del mundo", "cuando": "", "tema": "/t36348-oficial-el-soldado-y-el-mecenas-himmel"},
+    {"tipo": "evento", "nombre": "Una misión más", "con": "Spencer", "lugar": "Nimara, la ciudad errante", "cuando": "", "tema": "/t36314-evento-una-mision-mas-spencer"},
+    {"tipo": "oficial", "nombre": "Feria de las Mil Pruebas", "con": "Dal", "lugar": "Hogsmeade", "cuando": "", "tema": "/t36549-oficial-feria-de-las-mil-pruebas-dal"}
   ]
 };
