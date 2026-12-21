@@ -86,7 +86,9 @@ if ($("#elige")) {
     menores(p);
   };
   /* Aventuras menores: filtros por tipo y fichitas */
-  const TM = {gesta: ["Gestas", "estrella", "Gesta"], gancho: ["Ganchos", "lupa", "Gancho"], oficial: ["Oficiales", "pergamino", "Oficial"], evento: ["Eventos", "pin_bandera", "Evento"], clase: ["Clases", "m_libros", "Clase"], quidditch: ["Quidditch", "cruz", "Quidditch"]};
+  const TM = {gesta: ["Gestas", "i_gesta", "Gesta"], gancho: ["Ganchos", "i_gancho", "Gancho"], oficial: ["Oficiales", "i_oficial", "Oficial"], evento: ["Eventos", "i_evento", "Evento"], clase: ["Clases", "i_clase", "Clase"], quidditch: ["Quidditch", "i_quidditch", "Quidditch"], libre: ["Roles libres", "i_libre", "Rol libre"]};
+  /* Ícono de cada fichita: exámenes y clases dadas como profesora tienen el suyo */
+  const icono = m => m.tipo === "clase" && m.rol ? "i_profesora" : m.tipo === "clase" && /examen/i.test(m.nombre) ? "i_examen" : TM[m.tipo][1];
   const NOTA = {"Extraordinario": "E", "Supera las Expectativas": "S", "Aceptable": "A"};
   let filtro = "todas";
   const menores = p => {
@@ -97,10 +99,10 @@ if ($("#elige")) {
     $("#filtros").innerHTML = [["todas", `Todas`, L.length], ...tipos.map(t => [t, TM[t][0], L.filter(m => m.tipo === t).length])]
       .map(([k, t, n]) => `<button type="button" data-f="${k}" aria-pressed="${filtro === k}">${t} <b>${n}</b></button>`).join("");
     $("#menores").innerHTML = L.filter(m => filtro === "todas" || m.tipo === filtro).map(m => `<a class="menor t-${m.tipo}" href="${FORO + esc(m.tema)}" target="_blank" rel="noopener">
-      <img src="img/${TM[m.tipo][1]}.webp" alt=""><span class="tipo">${esc(TM[m.tipo][2])}${m.materia ? " · " + esc(m.materia) : ""}</span>
+      <img src="img/${icono(m)}.webp" alt=""><span class="tipo">${esc(TM[m.tipo][2])}${m.materia ? " · " + esc(m.materia) : ""}</span>
       <strong>${esc(m.nombre)}</strong>
       <span class="det">${[m.materia && MATERIAS[m.materia] ? MATERIAS[m.materia] : m.lugar, m.con && "con " + m.con, m.rol].filter(Boolean).map(esc).join("<br>")}</span>
-      <span class="pie">${esc(m.cuando)}${m.nota ? ` <em class="nota n-${NOTA[m.nota]}" title="${esc(m.nota)}">${esc(m.nota)}</em>` : ""}${m.estado ? ` <span class="estado">${esc(m.estado)}</span>` : ""}</span></a>`).join("");
+      <span class="pie">${esc(m.cuando)}${m.nota ? ` <em class="nota n-${NOTA[m.nota]}"><img src="img/nota_${NOTA[m.nota].toLowerCase()}.webp" alt="">${esc(m.nota)}</em>` : ""}${m.estado ? ` <span class="estado">${esc(m.estado)}</span>` : ""}</span></a>`).join("");
   };
   $("#filtros").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtro = b.dataset.f; menores(PERSONAJES.find(x => x.id === (el.querySelector("[aria-selected=true]") || {}).dataset?.id) || PERSONAJES[0]); });
   el.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { abre(b.dataset.id); try { history.replaceState(null, "", "#" + b.dataset.id); } catch {} } });
