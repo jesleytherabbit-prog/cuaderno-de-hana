@@ -376,7 +376,7 @@ const ARCHIVO = {
       tratamiento: [["mortero", "Preparado de Nimara con Flor de Jade Lunar: les devolvió los recuerdos."]], sello: "alta" },
     { aventura: "Ratas en el Laberinto", lesion: "corte", titulo: "Cortes en la pierna izquierda", zona: [58, 80], marca: "herida", heridas: 1,
       relato: "Al atravesar el panel de vidrio del invernadero de Ashenhall, la mansión intentó retenerla: la pierna izquierda le quedó cubierta de cortes y sangrando.",
-      tratamiento: [["venda", "Vendaje y primeros auxilios, que no alcanzaron."], ["varita", "Ritual Sanatore Mínima y Poción Vigorizante."], ["pocion", "El Filtro de Upsala de Elizabeth terminó de curarla."]], sello: "alta" }
+      tratamiento: [["venda", "Vendaje y primeros auxilios, que no alcanzaron."], ["pocion", "La Poción Vigorizante le estabilizó la herida."], ["varita", "El ritual Sanatore Mínima la curó por completo al cuarto turno."]], sello: "alta" }
   ],
   alain: [
     { aventura: "Instituto Sawyer: Nuevos comienzos", lesion: "mordida", titulo: "Dos heridas en la carrera de fallasus", zona: [62, 62], marca: "herida", heridas: 2,
