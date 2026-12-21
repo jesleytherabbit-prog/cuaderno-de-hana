@@ -7,6 +7,7 @@ Un sitio con forma de videojuego pixel art sobre Hana como jugadora y como mást
 | `index.html` | Pantalla de título y menú |
 | `yo.html` | Ficha de jugadora, huerta de turnos, habilidades y medallas |
 | `jugadora.html` | Selección de personaje y registro de misiones |
+| `archivo.html` | Archivo médico de San Mungo: expediente de cada personaje con diagrama del cuerpo, lesiones y tratamientos. Los datos están en `ARCHIVO`, dentro de `js/datos.js` |
 | `mapa.html` | Mapa que se agranda al tocar cada zona, con un pin por aventura. Los lugares se editan en `MAPA`, dentro de `js/datos.js` |
 | `ficha.html` | Ficha de Hana: estantería de pociones, rituales, inventario y el Grimorio Silvano para hojear. Los datos están en `FICHA`, dentro de `js/datos.js` |
 | `master.html` | Tablero de aventuras como máster |

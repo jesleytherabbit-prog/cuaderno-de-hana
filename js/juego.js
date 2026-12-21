@@ -249,3 +249,44 @@ if (document.querySelector("#vista")) {
   if (h[0] === "grimorio") hoja = Math.min(Math.max((+h[1] || 1) - 1, 0), F.grimorio.length - 1);
   muestra(vistas[h[0]] ? h[0] : "pociones");
 }
+
+/* Archivo médico */
+if (document.querySelector("#expediente")) {
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const SELLO = {alta: "Alta", resucitada: "Resucitada", observacion: "En observación"};
+  const aventura = (pj, nombre) => pj.aventuras.find(a => a.nombre === nombre) || (MENORES[pj.id] || []).find(m => m.nombre === nombre) || {};
+  let pac = PERSONAJES[0].id, sel = -1;
+  $(".carpetas").innerHTML = PERSONAJES.map(p => `<button type="button" role="tab" data-p="${p.id}" style="--c:${p.color}"><img src="img/cama_${p.id}_4.webp" alt=""><span>${esc(p.nombre.split(" ")[0])}</span><b>${ARCHIVO[p.id].length}</b></button>`).join("");
+  const pinta = () => {
+    const pj = PERSONAJES.find(p => p.id === pac), L = ARCHIVO[pac];
+    document.querySelectorAll("[data-p]").forEach(b => b.setAttribute("aria-selected", b.dataset.p === pac));
+    const heridas = L.reduce((s, x) => s + (x.heridas || 0), 0), muertes = L.filter(x => x.muerte).length;
+    $("#expediente").innerHTML = `<div class="exp" style="--c:${pj.color}">
+      <div class="exp-izq">
+        <div class="paciente"><div class="cama-anim"><img src="img/cama_${pac}_1.webp" alt="${esc(pj.nombre)} en una cama de San Mungo"><img class="parpado" src="img/cama_${pac}_2.webp" alt=""></div>
+          <div><p class="meta">Paciente</p><h2>${esc(pj.nombre)}</h2>
+          <dl class="cifras"><div><dt>Ingresos</dt><dd>${L.length}</dd></div><div><dt>Heridas</dt><dd>${heridas}</dd></div><div><dt>Muertes</dt><dd>${muertes}</dd></div></dl></div></div>
+        <div class="diagrama"><img src="img/diagrama.webp" alt="Diagrama del cuerpo" width="1086" height="1448">
+          ${L.map((x, i) => `<button type="button" class="marca m-${x.marca}" data-i="${i}" style="left:${x.zona[0]}%;top:${x.zona[1]}%" aria-label="${i + 1}. ${esc(x.titulo)}"><img src="img/mk_${x.marca === "herida" ? "herida" : x.marca}.webp" alt=""><b>${i + 1}</b></button>`).join("")}
+        </div>
+      </div>
+      <ol class="ingresos">${L.length ? L.map((x, i) => { const a = aventura(pj, x.aventura); return `<li data-i="${i}" tabindex="-1">
+        <img class="les" src="img/les_${x.lesion}.webp" alt="">
+        <div><p class="meta"><b>${i + 1}</b> · ${a.tema ? `<a href="${FORO}${a.tema}" target="_blank" rel="noopener">${esc(x.aventura)}</a>` : esc(x.aventura)}${a.cuando ? " · " + esc(a.cuando) : ""}</p>
+        <h3>${esc(x.titulo)}</h3><p>${esc(x.relato)}</p>
+        ${x.tratamiento.length ? `<ul class="trat">${x.tratamiento.map(([ic, t]) => `<li><img src="img/tr_${ic}.webp" alt="">${esc(t)}</li>`).join("")}</ul>` : ""}</div>
+        <span class="sello s-${x.sello}">${SELLO[x.sello]}</span></li>`; }).join("") :
+        `<li class="limpio"><img src="img/cama_${pac}_3.webp" alt=""><div><h3>Expediente limpio</h3><p>No hay ingresos registrados en San Mungo. Por ahora.</p></div><img class="curita" src="img/mk_curita.webp" alt=""></li>`}</ol>
+    </div>`;
+    try { history.replaceState(null, "", "#" + pac); } catch {}
+  };
+  const marca = i => { sel = i; document.querySelectorAll("#expediente [data-i]").forEach(e => e.classList.toggle("activo", +e.dataset.i === i)); };
+  $(".carpetas").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { pac = b.dataset.p; pinta(); } });
+  $("#expediente").addEventListener("click", e => {
+    const m = e.target.closest(".marca"); if (m) { marca(+m.dataset.i); const li = $(`.ingresos li[data-i="${m.dataset.i}"]`); li.scrollIntoView({behavior: "smooth", block: "nearest"}); li.focus({preventScroll: true}); return; }
+    const li = e.target.closest(".ingresos li[data-i]"); if (li && !e.target.closest("a")) marca(+li.dataset.i);
+  });
+  const h = location.hash.slice(1); if (ARCHIVO[h]) pac = h;
+  pinta();
+}

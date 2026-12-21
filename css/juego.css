@@ -277,3 +277,67 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 .pagina .hallada{margin:.4em auto 0;padding:.25em .6em;width:fit-content;max-width:100%;background:#2f5a491a;border:2px dashed #2f5a49;color:#2f5a49;font-size:.9em}
 .pagina .hallada a,.pagina .hallada b{color:#86576b;font-weight:400}
 .pagina .hallada span{display:block;font-size:.85em;color:#6a4a59}
+
+/* Archivo médico */
+.barra-nav{grid-template-columns:repeat(7,minmax(0,1fr))}
+@media(max-width:760px){.barra-nav{grid-template-columns:repeat(4,minmax(0,1fr))}.barra-nav a,.barra-nav a:nth-child(n+4){grid-column:auto}.barra-nav a:last-child{grid-column:span 2}}
+.sanmungo{position:relative;margin-bottom:22px;box-shadow:0 0 0 4px var(--noche),0 0 0 9px var(--malva),0 0 0 12px var(--noche)}
+.sanmungo>img{width:100%;aspect-ratio:1672/941;object-fit:cover}
+.sm-cartel{position:absolute;left:50%;bottom:9%;translate:-50% 0;margin:0;padding:8px 18px 9px;background:#f6e9daeb;box-shadow:0 0 0 3px #2b2140,0 0 0 6px #86576b;font:400 clamp(1.1rem,2.6vw,1.75rem)/1 var(--t);color:var(--tinta);text-align:center;white-space:nowrap}
+.sm-cartel span{display:block;margin-top:4px;font:400 clamp(.85rem,1.6vw,1.1rem)/1 var(--c,inherit);color:#86576b;font-family:inherit;letter-spacing:.04em}
+.carpetas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:-4px}
+.carpetas button{position:relative;display:grid;grid-template-columns:auto 1fr;align-items:end;gap:8px;padding:8px 10px 0;background:#e9dcc8;box-shadow:inset 0 0 0 3px #2b2140,inset 0 6px 0 3px var(--c);clip-path:polygon(0 100%,0 14px,14px 0,calc(100% - 14px) 0,100% 14px,100% 100%);font:400 1.45rem/1.2 var(--t);color:var(--tinta);text-align:left;opacity:.75;transition:opacity .15s,translate .15s}
+.carpetas img{width:52px;height:52px;object-fit:cover;object-position:top}
+.carpetas span{padding-bottom:10px}
+.carpetas b{position:absolute;top:8px;right:10px;min-width:24px;padding:2px 5px;background:var(--c);color:#fff;font:400 1rem/1.1 var(--t);text-align:center}
+.carpetas [aria-selected=true]{background:#f6e9da;opacity:1;translate:0 -4px}
+.exp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;padding:20px;background:#f6e9da;box-shadow:inset 0 0 0 3px #2b2140,inset 0 0 0 7px var(--c),inset 0 0 0 10px #2b2140}
+.paciente{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin-bottom:14px}
+.paciente h2{font-size:1.8rem;line-height:1}
+.cama-anim{position:relative}.cama-anim img{width:100%}
+.cama-anim .parpado{position:absolute;inset:0;opacity:0;animation:parpadeo 4.5s steps(1) infinite}
+@keyframes parpadeo{0%,93%{opacity:0}94%,97%{opacity:1}98%{opacity:0}}
+.cifras{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:4px 14px;margin:8px 0 0}
+.cifras div{text-align:center}.cifras dt{font:400 .95rem/1 var(--t);color:#86576b}.cifras dd{margin:0;font:400 1.8rem/1 var(--t);color:var(--c)}
+.diagrama{position:relative;box-shadow:0 0 0 3px #2b2140}
+.diagrama>img{width:100%}
+.marca{position:absolute;translate:-50% -85%;width:clamp(32px,11%,48px);padding:0;transition:transform .15s}
+.marca.m-herida{translate:-50% -50%}
+.marca img{width:100%}
+.marca b{position:absolute;top:-6px;right:-8px;min-width:20px;padding:1px 4px;background:#2b2140;color:#fdf3e6;font:400 .95rem/1.1 var(--t)}
+.marca:hover,.marca.activo{transform:scale(1.2);z-index:2;filter:drop-shadow(0 0 6px #f3cf7a)}
+.m-herida img{animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.m-herida img,.cama-anim .parpado{animation:none}}
+.ingresos{list-style:none;margin:0;padding:0;display:grid;gap:14px;align-content:start}
+.ingresos>li{position:relative;display:grid;grid-template-columns:78px minmax(0,1fr);gap:14px;padding:14px 14px 16px;background:#fffaf3;box-shadow:0 0 0 2px #c9bfa9;cursor:pointer;scroll-margin:80px;outline:none}
+.ingresos>li.activo,.ingresos>li:focus-visible{box-shadow:0 0 0 3px var(--c)}
+.les{width:78px;box-shadow:0 0 0 2px #c9a97a}
+.ingresos h3{font-size:1.45rem;margin:2px 0 4px;padding-right:96px}
+.ingresos .meta b{display:inline-block;min-width:22px;background:#2b2140;color:#fdf3e6;text-align:center}
+.ingresos p{margin:.2em 0}
+.trat{list-style:none;margin:8px 0 0;padding:8px 0 0;border-top:2px dashed #c9bfa9;display:grid;gap:5px}
+.trat li{display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:center;font-size:.95em}
+.trat img{width:26px}
+.sello{position:absolute;top:12px;right:10px;padding:3px 8px 4px;border:3px double currentColor;font:400 1.1rem/1 var(--t);letter-spacing:.06em;text-transform:uppercase;rotate:-8deg;opacity:.85;mix-blend-mode:multiply}
+.s-alta{color:#2f5a49}.s-resucitada{color:#b0862a}.s-observacion{color:#a3000d}
+.limpio{grid-template-columns:100px 1fr auto!important;align-items:center;cursor:default!important}
+.limpio>img:first-child{width:100px}.curita{width:58px;rotate:12deg}
+@media(max-width:760px){
+ .carpetas{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+ .carpetas button{clip-path:none}.carpetas [aria-selected=true]{translate:none}
+ .exp{grid-template-columns:minmax(0,1fr);padding:16px 12px}
+ .diagrama{width:min(100%,330px);margin:0 auto}
+ .ingresos>li{grid-template-columns:56px minmax(0,1fr);gap:10px}.les{width:56px}
+ .ingresos h3{padding-right:0;margin-top:30px}
+ .limpio{grid-template-columns:70px 1fr!important}.limpio>img:first-child{width:70px}.curita{display:none}
+}
+.ingresos>li{grid-template-columns:96px minmax(0,1fr)}
+.les{width:96px}
+.sello{top:auto;bottom:14px;left:10px;right:auto;max-width:92px;font-size:.95rem;text-align:center;white-space:nowrap}
+.ingresos>li{min-height:150px}
+.ingresos h3{padding-right:0}
+.cifras dt{font-size:1.1rem}
+@media(min-width:761px){.exp-izq{position:sticky;top:12px;align-self:start}}
+@media(max-width:760px){.ingresos>li{grid-template-columns:64px minmax(0,1fr);padding-bottom:50px;min-height:0}.les{width:64px}.ingresos h3{margin-top:2px}.sello{bottom:12px;left:auto;right:12px;max-width:none}}
+@media(max-width:760px){.paciente{grid-template-columns:86px minmax(0,1fr)}.cifras{gap:4px 10px}.cifras dt{font-size:1rem}}

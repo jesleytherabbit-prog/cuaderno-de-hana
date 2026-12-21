@@ -354,3 +354,42 @@ const FICHA = {
     ]
   }
 };
+
+/* Archivo médico de San Mungo: lo que le pasó a cada personaje.
+   aventura = nombre exacto (fecha, lugar y link se toman de la aventura).
+   lesion = ícono img/les_<lesion>.webp · zona = dónde va el marcador en el diagrama [x%, y%]
+   marca = cruz | herida | estrella | maldicion · sello = alta | resucitada | observacion
+   tratamiento = [[ícono tr_*, texto], …] */
+const ARCHIVO = {
+  hana: [
+    { aventura: "Oscuridad en la Arboleda", lesion: "arbol", titulo: "Transformación vegetal parcial", zona: [30, 56], marca: "maldicion", heridas: 0,
+      relato: "Un sueño la arrastró a la Arboleda de Feneas, envenenada por los Druidas Negros. La corteza empezó a subirle por los brazos y casi termina convertida en árbol junto a Amanda y Herne.",
+      tratamiento: [["cama", "Despertó en la enfermería de Hogwarts."]], sello: "alta" },
+    { aventura: "Los Hijos del Silencio", lesion: "desparticion", titulo: "Despartición", zona: [50, 50], marca: "herida", heridas: 1,
+      relato: "Para escapar de la gruta de Staffa, que se venía abajo, se apareció en un espacio restringido y se desparticionó.",
+      tratamiento: [["varita", "Elizabeth corrió a atenderla y la salvó."]], sello: "alta" },
+    { aventura: "Misterio en Thurso", lesion: "resurreccion", titulo: "Asfixia · paro", zona: [50, 35], marca: "estrella", heridas: 0, muerte: true,
+      relato: "En el enfrentamiento con Velkan Razvan, traficante de libros prohibidos y cómplice de Chavdar, murió asfixiada.",
+      tratamiento: [["varita", "Ryker la revivió con lo que había aprendido en San Mungo."], ["cama", "El ritual de su padre la llevó a San Mungo para que la cuidaran."]], sello: "resucitada" },
+    { aventura: "Delegación Estudiantil", lesion: "memoria", titulo: "Pérdida de memoria", zona: [50, 17], marca: "maldicion", heridas: 0,
+      relato: "En Nimara alguien le borró la memoria, a ella y a Ryker.",
+      tratamiento: [["mortero", "Preparado de Nimara con Flor de Jade Lunar: les devolvió los recuerdos."]], sello: "alta" },
+    { aventura: "Ratas en el Laberinto", lesion: "corte", titulo: "Cortes en la pierna izquierda", zona: [58, 80], marca: "herida", heridas: 1,
+      relato: "Al atravesar el panel de vidrio del invernadero de Ashenhall, la mansión intentó retenerla: la pierna izquierda le quedó cubierta de cortes y sangrando.",
+      tratamiento: [["venda", "Vendaje y primeros auxilios, que no alcanzaron."], ["varita", "Ritual Sanatore Mínima y Poción Vigorizante."], ["pocion", "El Filtro de Upsala de Elizabeth terminó de curarla."]], sello: "alta" }
+  ],
+  alain: [],
+  astrid: [
+    { aventura: "Un alma nueva para el océano", lesion: "corte", titulo: "Dos heridas por hechizos de hielo", zona: [50, 50], marca: "herida", heridas: 2,
+      relato: "Embarazada, en plena batalla contra los fomorianos, intentó un hechizo protector y no llegó a tiempo: los hechizos de hielo la alcanzaron.",
+      tratamiento: [["venda", "Zia y Avrenim le estabilizaron las heridas."], ["cama", "Terminada la batalla, eligió irse a San Mungo a cuidar a su hijo."]], sello: "alta" }
+  ],
+  david: [
+    { aventura: "Rastros obscuros", lesion: "quemadura", titulo: "Quemaduras · dos heridas", zona: [38, 50], marca: "herida", heridas: 2,
+      relato: "En el local clandestino de Knockturn lo alcanzó una lluvia de llamas antes de que el grupo levantara un muro de agua.",
+      tratamiento: [["varita", "Derek le curó las heridas, de forma increíblemente eficaz."]], sello: "alta" },
+    { aventura: "Rastros obscuros", lesion: "veneno", titulo: "Consumo de obscura", zona: [50, 22], marca: "maldicion", heridas: 0,
+      relato: "Se bebió un vial de obscura, la droga que no deja rastro, antes de que Derek pudiera tomarla en su lugar. Le potenciaba cada hechizo, con efectos que nunca terminaron de revelarse.",
+      tratamiento: [], sello: "observacion" }
+  ]
+};
