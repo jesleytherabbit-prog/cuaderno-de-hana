@@ -212,3 +212,4 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 .quien-mini{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--c)}
 .quien-mini b{font-weight:400;font-size:1.1rem;background:var(--c);color:var(--papel);padding:1px 7px 3px}
 .cofre.chips{display:grid}
+@media(max-width:560px){.pin b,.pin.grupo b{font-size:.72rem;padding:1px 3px 2px;top:-4px;right:-7px;box-shadow:0 0 0 1px var(--noche)}.pin span{font-size:.78rem;padding:2px 4px 3px}.pin.grupo{width:20px}.pin.zona{width:26px}.pin{width:22px}}
