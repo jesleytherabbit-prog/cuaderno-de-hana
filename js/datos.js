@@ -54,7 +54,7 @@ const PERSONAJES = [
         trama: "Hay un asesino suelto en pleno Simposio Internacional de Magia. Ella da su charla, cuida a Augustus en San Mungo y descifra un mapa de runas mientras la ciudad se complica." },
       { nombre: "Un alma nueva para el océano", tipo: "Acontecimiento", estado: "Terminada", cuando: "agosto a octubre de 2025",
         r: 1, n: 8, l: 7, f: 2, tema: "/t36480-acontecimiento-un-alma-nueva-para-el-oceano",
-        trama: "Embarazada, asiste al funeral del druida Belenor cuando empiezan a despertar los fomorianos. Terminada la batalla, elige irse a San Mungo a cuidar a su hijo." }
+        trama: "Embarazada, asiste al funeral del druida Belenor cuando empiezan a despertar los fomorianos. Herida por los hechizos de hielo, al terminar la batalla decide ir a San Mungo para que la revisen a ella y al bebé." }
     ]
   },
   {
@@ -389,7 +389,7 @@ const ARCHIVO = {
   astrid: [
     { aventura: "Un alma nueva para el océano", lesion: "corte", titulo: "Dos heridas por hechizos de hielo", zona: [50, 50], marca: "herida", heridas: 2,
       relato: "Embarazada, en plena batalla contra los fomorianos, intentó un hechizo protector y no llegó a tiempo: los hechizos de hielo la alcanzaron.",
-      tratamiento: [["venda", "Zia y Avrenim le estabilizaron las heridas."], ["cama", "Terminada la batalla, eligió irse a San Mungo a cuidar a su hijo."]], sello: "alta" }
+      tratamiento: [["venda", "Zia le conjuró vendas y le estabilizó las heridas, y Avrenim la ayudó con primeros auxilios."], ["cama", "Terminada la batalla, decidió ir a San Mungo para que la revisaran a ella y al bebé."]], sello: "alta" }
   ],
   david: [
     { aventura: "Rastros obscuros", lesion: "quemadura", titulo: "Quemaduras · dos heridas", zona: [38, 50], marca: "herida", heridas: 2,
