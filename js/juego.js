@@ -131,7 +131,15 @@ if (document.querySelector("#mapa")) {
   const busca = n => todas.find(x => x.a.nombre.toLowerCase() === n.toLowerCase());
   const pinDe = p => p ? `pin_${p.id}` : "pin_estrella";
   const ubicadas = new Set(Object.values(MAPA).flatMap(n => n.pines.map(x => x[0].toLowerCase())));
-  const cuenta = id => MAPA[id].pines.length + MAPA[id].zonas.reduce((t, z) => t + cuenta(z[0]), 0);
+  const cuenta = id => MAPA[id].pines.length + sitiosDe(id).reduce((t, [k]) => t + enSitio(k).length, 0) + MAPA[id].zonas.reduce((t, z) => t + cuenta(z[0]), 0);
+  /* Aventuras menores agrupadas por lugar */
+  const MEN = PERSONAJES.flatMap(p => ((typeof MENORES == "object" && MENORES[p.id]) || []).map(m => ({m, p})));
+  const SIT = typeof SITIOS == "object" ? SITIOS : {};
+  const IM = {gesta: "i_gesta", gancho: "i_gancho", oficial: "i_oficial", evento: "i_evento", clase: "i_clase", quidditch: "i_quidditch", libre: "i_libre"};
+  const TIPO = {gesta: "Gesta", gancho: "Gancho", oficial: "Oficial", evento: "Evento", clase: "Clase", quidditch: "Quidditch", libre: "Rol libre"};
+  const icoM = m => m.tipo === "clase" && m.rol ? "i_profesora" : m.tipo === "clase" && /examen/i.test(m.nombre) ? "i_examen" : IM[m.tipo] || "i_oficial";
+  const enSitio = k => MEN.filter(x => x.m.sitio === k);
+  const sitiosDe = id => Object.entries(SIT).filter(([k, v]) => v[0] === id && enSitio(k).length);
   let nivel = "mundo", sel = null;
 
   const dibuja = () => {
@@ -144,6 +152,7 @@ if (document.querySelector("#mapa")) {
     $("#fondo").alt = `Mapa pixel art: ${n.nombre}`;
     $("#pines").innerHTML =
       n.zonas.map(([id, t, x, y]) => `<button type="button" class="pin zona" data-zona="${id}" style="left:${x}%;top:${y}%" aria-label="Acercarse a ${esc(t)}, ${cuenta(id)} aventuras"><img src="img/lupa.webp" alt=""><b>${cuenta(id)}</b><span>${esc(t)}</span></button>`).join("") +
+      sitiosDe(nivel).map(([k, [, t, x, y]], i) => { const L = enSitio(k), varios = new Set(L.map(e => e.p.id)).size > 1; return `<button type="button" class="pin grupo${x < 22 ? " izq" : x > 78 ? " der" : ""}" data-sitio="${k}" style="left:${x}%;top:${y}%;--d:-${i*.3}s" aria-pressed="${sel === "s:" + k}" aria-label="${esc(t)}: ${L.length} aventuras menores"><img src="img/${varios ? "pin_varios" : "pin_grupo"}.webp" alt=""><b>${L.length}</b><span>${esc(t)}</span></button>`; }).join("") +
       n.pines.map(([nom, x, y], i) => { const f = busca(nom); return `<button type="button" class="pin${x < 22 ? " izq" : x > 78 ? " der" : ""}" data-av="${esc(nom)}" style="left:${x}%;top:${y}%;--d:-${i*.4}s" aria-pressed="${sel === nom}" aria-label="${esc(nom)}"><img src="img/${pinDe(f && f.p)}.webp" alt=""><span>${esc(nom)}</span></button>`; }).join("");
   };
   const ficha = (nom, lugar) => {
@@ -155,6 +164,15 @@ if (document.querySelector("#mapa")) {
       <p class="lugar"><img src="img/${lugar ? "pin_bandera" : "cofre"}.webp" alt="">${lugar ? esc(lugar) : "Todavía sin pin en el mapa"}</p>
       <p class="meta">${esc(a.tipo)}, ${esc(a.cuando)}</p><p>${esc(a.trama)}</p>
       <a class="btn${p ? "" : " m"}" style="margin-top:14px" href="${FORO + esc(a.tema)}" target="_blank" rel="noopener">${p ? "Leer en el foro" : esc(a.enlace || "Ver en el foro")}</a>`;
+  };
+  const fichaSitio = k => {
+    const [, t] = SIT[k], L = enSitio(k);
+    sel = "s:" + k;
+    document.querySelectorAll(".pin[data-av], .pin[data-sitio]").forEach(b => b.setAttribute("aria-pressed", b.dataset.sitio === k));
+    const porPj = PERSONAJES.map(p => [p, L.filter(e => e.p === p).map(e => e.m)]).filter(x => x[1].length);
+    $("#ficha-mapa").innerHTML = `<div class="quien"><img src="img/pin_grupo.webp" alt="" style="object-fit:contain;box-shadow:none"><div><p class="meta">Aventuras menores</p><h2>${esc(t)}</h2></div></div>
+      <p class="meta">${L.length} ${L.length === 1 ? "aventura" : "aventuras"} en este lugar.</p>
+      ${porPj.map(([p, ms]) => `<h3 class="quien-mini" style="--c:${p.color}">${esc(p.nombre)} <b>${ms.length}</b></h3><div class="chips">${ms.map(m => `<a class="chip" style="--c:${p.color}" href="${FORO + esc(m.tema)}" target="_blank" rel="noopener"><img src="img/${icoM(m)}.webp" alt=""><span><strong>${esc(m.nombre)}</strong><small>${esc(TIPO[m.tipo] || "")}${m.cuando ? " · " + esc(m.cuando) : ""}${m.nota ? " · " + esc(m.nota) : ""}</small></span></a>`).join("")}</div>`).join("")}`;
   };
   const ir = (id, desde) => {
     if (!MAPA[id] || id === nivel) return;
@@ -175,12 +193,14 @@ if (document.querySelector("#mapa")) {
   };
   $("#pines").addEventListener("click", e => {
     const b = e.target.closest(".pin"); if (!b) return;
+    if (b.dataset.sitio) { fichaSitio(b.dataset.sitio); $("#ficha-mapa").scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "nearest"}); return; }
     if (b.dataset.zona) { const z = MAPA[nivel].zonas.find(z => z[0] === b.dataset.zona); ir(z[0], [z[2], z[3]]); }
     else { const p = MAPA[nivel].pines.find(p => p[0] === b.dataset.av); ficha(p[0], p[3]); $("#ficha-mapa").scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "nearest"}); }
   });
   $("#volver").addEventListener("click", () => ir(MAPA[nivel].padre));
-  $("#ley").innerHTML = [...PERSONAJES.map(p => [pinDe(p), p.nombre.split(" ")[0]]), ["pin_estrella", "Como máster"], ["lupa", "Acercarse"]].map(([i, t]) => `<span><img src="img/${i}.webp" alt="">${esc(t)}</span>`).join("");
-  $("#cofre").innerHTML = todas.filter(x => !ubicadas.has(x.a.nombre.toLowerCase())).map(({a, p}) => `<button type="button" data-av="${esc(a.nombre)}" style="--c:${p ? p.color : "#C98FA8"}"><img src="img/${pinDe(p)}.webp" alt="">${esc(a.nombre)}</button>`).join("");
+  $("#ley").innerHTML = [...PERSONAJES.map(p => [pinDe(p), p.nombre.split(" ")[0]]), ["pin_estrella", "Como máster"], ["pin_grupo", "Aventuras menores"], ["pin_varios", "Menores de varios"], ["lupa", "Acercarse"]].map(([i, t]) => `<span><img src="img/${i}.webp" alt="">${esc(t)}</span>`).join("");
+  $("#cofre").innerHTML = todas.filter(x => !ubicadas.has(x.a.nombre.toLowerCase())).map(({a, p}) => `<button type="button" data-av="${esc(a.nombre)}" style="--c:${p ? p.color : "#C98FA8"}"><img src="img/${pinDe(p)}.webp" alt="">${esc(a.nombre)}</button>`).join("")+
+    MEN.filter(x => !x.m.sitio || !SIT[x.m.sitio]).map(({m, p}) => `<a class="chip" style="--c:${p.color}" href="${FORO + esc(m.tema)}" target="_blank" rel="noopener"><img src="img/${icoM(m)}.webp" alt=""><span><strong>${esc(m.nombre)}</strong><small>${esc(p.nombre.split(" ")[0])} · ${esc(TIPO[m.tipo])}${m.lugar ? " · " + esc(m.lugar) : ""}</small></span></a>`).join("");
   $("#cofre").closest("section").hidden = !$("#cofre").children.length;
   $("#cofre").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { ficha(b.dataset.av, null); $("#ficha-mapa").scrollIntoView({behavior: quieto ? "auto" : "smooth", block: "nearest"}); } });
   const h = location.hash.slice(1); nivel = MAPA[h] ? h : "mundo";
