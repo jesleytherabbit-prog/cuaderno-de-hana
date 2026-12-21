@@ -363,8 +363,8 @@ const FICHA = {
 const ARCHIVO = {
   hana: [
     { aventura: "Oscuridad en la Arboleda", lesion: "arbol", titulo: "Transformación vegetal parcial", zona: [30, 56], marca: "maldicion", heridas: 0,
-      relato: "Un sueño la arrastró a la Arboleda de Feneas, envenenada por los Druidas Negros. La corteza empezó a subirle por los brazos y casi termina convertida en árbol junto a Amanda y Herne.",
-      tratamiento: [["cama", "Despertó en la enfermería de Hogwarts."]], sello: "alta" },
+      relato: "Un sueño la arrastró a la Arboleda de Feneas, envenenada por los Druidas Negros. Dueló con un licántropo y sobrevivió, cayó sobre una pila de huesos y la madera empezó a trepar por el cuerpo de todos. Casi termina convertida en árbol junto a Amanda y Herne.",
+      tratamiento: [["cama", "Willas Mint detuvo el avance y despertó en la enfermería de Hogwarts, con sabor a madera y algún intento de fotosíntesis."]], sello: "alta" },
     { aventura: "Los Hijos del Silencio", lesion: "desparticion", titulo: "Despartición", zona: [50, 50], marca: "herida", heridas: 1,
       relato: "Para escapar de la gruta de Staffa, que se venía abajo, se apareció en un espacio restringido y se desparticionó.",
       tratamiento: [["varita", "Elizabeth corrió a atenderla y la salvó."]], sello: "alta" },
@@ -372,13 +372,20 @@ const ARCHIVO = {
       relato: "En el enfrentamiento con Velkan Razvan, traficante de libros prohibidos y cómplice de Chavdar, murió asfixiada.",
       tratamiento: [["varita", "Ryker la revivió con lo que había aprendido en San Mungo."], ["cama", "El ritual de su padre la llevó a San Mungo para que la cuidaran."]], sello: "resucitada" },
     { aventura: "Delegación Estudiantil", lesion: "memoria", titulo: "Pérdida de memoria", zona: [50, 17], marca: "maldicion", heridas: 0,
-      relato: "En Nimara alguien le borró la memoria, a ella y a Ryker.",
+      relato: "En Nimara les robaron la memoria a ella y a Ryker y los envolvieron en una falsa rutina tan dulce que no sabían cuándo había empezado. Al volver, el dolor fue punzante, como una espina clavada en la memoria.",
       tratamiento: [["mortero", "Preparado de Nimara con Flor de Jade Lunar: les devolvió los recuerdos."]], sello: "alta" },
     { aventura: "Ratas en el Laberinto", lesion: "corte", titulo: "Cortes en la pierna izquierda", zona: [58, 80], marca: "herida", heridas: 1,
       relato: "Al atravesar el panel de vidrio del invernadero de Ashenhall, la mansión intentó retenerla: la pierna izquierda le quedó cubierta de cortes y sangrando.",
       tratamiento: [["venda", "Vendaje y primeros auxilios, que no alcanzaron."], ["varita", "Ritual Sanatore Mínima y Poción Vigorizante."], ["pocion", "El Filtro de Upsala de Elizabeth terminó de curarla."]], sello: "alta" }
   ],
-  alain: [],
+  alain: [
+    { aventura: "Instituto Sawyer: Nuevos comienzos", lesion: "mordida", titulo: "Dos heridas en la carrera de fallasus", zona: [62, 62], marca: "herida", heridas: 2,
+      relato: "En plena carrera contra los fallasus, las criaturas de lomo nudoso del corral del Instituto, terminó con dos heridas.",
+      tratamiento: [["venda", "Siguió compitiendo con −2 a todas sus tiradas hasta que se las estabilizaran."]], sello: "alta" },
+    { aventura: "Partido de Prueba", lesion: "desmayo", titulo: "Golpe de bludger", zona: [64, 42], marca: "cruz", heridas: 0,
+      relato: "Kaelen Baker, de Hufflepuff, le mandó una bludger con toda la fuerza. Dolió, pero la respuesta sería recordada: se la devolvió.",
+      tratamiento: [], sello: "alta" }
+  ],
   astrid: [
     { aventura: "Un alma nueva para el océano", lesion: "corte", titulo: "Dos heridas por hechizos de hielo", zona: [50, 50], marca: "herida", heridas: 2,
       relato: "Embarazada, en plena batalla contra los fomorianos, intentó un hechizo protector y no llegó a tiempo: los hechizos de hielo la alcanzaron.",
