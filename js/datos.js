@@ -292,11 +292,11 @@ const FICHA = {
       { img: "po_vitalis", nombre: "Elixir Vitalis", nivel: "Avanzada", tipo: "Sanación", req: "Esencia de Díctamo", efecto: "La poción curativa más poderosa que existe: cierra heridas de maldiciones importantes y cura por completo una Herida." }
     ],
     rituales: [
-      { img: "ri_sanatore_min", nombre: "Sanatore Mínima", nivel: "Básico", tipo: "Sanación", req: "Medimago 1", efecto: "Una pequeña aura blanca envuelve al herido; tras unos turnos cura por completo una Herida." },
-      { img: "ri_herbivicus", nombre: "Herbivicus", nivel: "Básico", tipo: "Utilidad", efecto: "Ritual de jardinería que hace crecer las plantas más sanas y fuertes. Encantar el alijo de ingredientes da Puntos de Pociones extra." },
-      { img: "ri_exlibris", nombre: "Ex Libris", nivel: "Básico", tipo: "Utilidad", efecto: "Sobre una biblioteca o un archivo: revela todos sus tomos y su contenido. En la propia, convoca los libros a la mano." },
-      { img: "ri_sanatore", nombre: "Sanatore", nivel: "Intermedio", tipo: "Sanación", req: "Sanatore Mínima", efecto: "Un aura blanca brillante que, al terminar, cura por completo dos Heridas." },
-      { img: "ri_plantavitae", nombre: "Planta Vitae", nivel: "Intermedio", tipo: "Utilidad", efecto: "Hace germinar y crecer semillas a ritmo acelerado, listas para pociones y herbología." }
+      { img: "rit_sanatoremin", nombre: "Sanatore Mínima", nivel: "Básico", tipo: "Sanación", req: "Medimago 1", efecto: "Una pequeña aura blanca envuelve al herido; tras unos turnos cura por completo una Herida." },
+      { img: "rit_herbivicus", nombre: "Herbivicus", nivel: "Básico", tipo: "Utilidad", efecto: "Ritual de jardinería que hace crecer las plantas más sanas y fuertes. Encantar el alijo de ingredientes da Puntos de Pociones extra." },
+      { img: "rit_exlibris", nombre: "Ex Libris", nivel: "Básico", tipo: "Utilidad", efecto: "Sobre una biblioteca o un archivo: revela todos sus tomos y su contenido. En la propia, convoca los libros a la mano." },
+      { img: "rit_sanatore", nombre: "Sanatore", nivel: "Intermedio", tipo: "Sanación", req: "Sanatore Mínima", efecto: "Un aura blanca brillante que, al terminar, cura por completo dos Heridas." },
+      { img: "rit_plantavitae", nombre: "Planta Vitae", nivel: "Intermedio", tipo: "Utilidad", efecto: "Hace germinar y crecer semillas a ritmo acelerado, listas para pociones y herbología." }
     ],
     objetos: [
       { img: "ob_grimorio", nombre: "Grimorio Silvano", nivel: "Avanzado", tipo: "Objeto inventado", efecto: "Todo lo que Hana sabe de plantas orientales y occidentales. Empezó como un proyecto de padre e hija y terminó siendo uno de sus mayores orgullos.", grimorio: true },
