@@ -143,7 +143,7 @@ const MAPA = {
     zonas: [["escocia", "Escocia", 49.5, 22], ["londres", "Londres", 71, 68]],
     pines: [["Votos de Sangre", 62, 83, "Residencia de los Pennifold, a las afueras de Shere, Surrey"],
             ["Lindenmere, 1924", 60, 64, "Un valle de la campiña inglesa"]] },
-  escocia: { nombre: "Escocia", img: "mapa_escocia", padre: "uk",
+  escocia: { nombre: "Escocia", img: "mapa_escocia2", padre: "uk",
     zonas: [["hogwarts", "Hogwarts", 55, 15]],
     pines: [["Los Hijos del Silencio", 12, 32, "La isla de Staffa"],
             ["Ratas en el Laberinto", 77, 73, "Mansión Ashenhall, Valle de Glencoe, Highlands"],
