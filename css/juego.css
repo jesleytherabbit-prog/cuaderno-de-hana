@@ -274,3 +274,6 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
  .hojear{gap:8px}.hojear .btn{padding-inline:10px;font-size:1.2rem}
  .info-in{grid-template-columns:72px minmax(0,1fr);gap:12px}
 }
+.pagina .hallada{margin:.4em auto 0;padding:.25em .6em;width:fit-content;max-width:100%;background:#2f5a491a;border:2px dashed #2f5a49;color:#2f5a49;font-size:.9em}
+.pagina .hallada a,.pagina .hallada b{color:#86576b;font-weight:400}
+.pagina .hallada span{display:block;font-size:.85em;color:#6a4a59}
