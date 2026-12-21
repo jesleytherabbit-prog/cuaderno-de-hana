@@ -270,3 +270,87 @@ const SITIOS = {
   ocio: ["londres", "Ocio nocturno", 30, 78],
   londres: ["londres", "Calles de Londres", 64, 74]
 };
+
+/* Ficha de cada personaje: pociones, rituales, objetos y grimorio.
+   img = archivo en img/ (sin .webp). nivel: "Básica", "Intermedia", "Avanzada". */
+const FICHA = {
+  hana: {
+    tema: "/t35865-park-hana",
+    pociones: [
+      { img: "po_antiverita", nombre: "Antídoto contra Veritaserum", nivel: "Básica", tipo: "Contrahechizo", efecto: "Anula las pociones de la verdad. Se puede tomar hasta 24 horas antes o mientras se sufren sus efectos, que se cancelan al instante." },
+      { img: "po_calmante", nombre: "Poción calmante", nivel: "Básica", tipo: "Utilidad", efecto: "Quita los nervios y los errores propios del miedo o el estrés: +2 a Frialdad y Empatía durante la escena siguiente." },
+      { img: "po_memoria", nombre: "Poción de la memoria", nivel: "Básica", tipo: "Utilidad", efecto: "Aclara los recuerdos y agudiza la memoria. Muy usada contra pociones olvidadizas (y por estudiantes tramposos en época de exámenes)." },
+      { img: "po_pimentonica", nombre: "Poción pimentónica", nivel: "Básica", tipo: "Sanación", req: "Medimago 1", efecto: "Remedio clásico contra el resfriado. Anula venenos y pociones básicas, salvo que exista una poción específica contra ellos." },
+      { img: "po_vigorizante", nombre: "Poción vigorizante", nivel: "Básica", tipo: "Sanación", req: "Medimago 2", efecto: "Restablece la salud con una agradable sensación de calor. Estabiliza una Herida sin tirar Medicina, aunque no la cura." },
+      { img: "po_descurainia", nombre: "Reactivo de Descurainia sophia", nivel: "Básica", tipo: "Sanación", req: "Medimago 2", efecto: "Sabor horrible, subidón inmediato, como una dosis enorme de cafeína. Recupera la mitad de los PA perdidos recientemente." },
+      { img: "po_herbicida", nombre: "Poción herbicida", nivel: "Básica", tipo: "Utilidad", efecto: "Cuida los jardines de ingredientes y contrarresta plantas peligrosas, como un lazo del diablo. Además da Puntos de Pociones extra según Herbología." },
+      { img: "po_saberhagen", nombre: "Test de Saberhagen", nivel: "Básica", tipo: "Utilidad", efecto: "Unas gotas de sangre revelan cómo es una persona o criatura: su raza, su categoría, datos biográficos y hasta su estado al tomar la muestra." },
+      { img: "po_antidoto", nombre: "Antídoto", nivel: "Intermedia", tipo: "Sanación", req: "Poción pimentónica", efecto: "Remedio tosco pero eficaz: contrarresta cualquier poción nociva básica o intermedia, salvo que tenga un antídoto específico." },
+      { img: "po_lapsana", nombre: "Decocción de Lapsana Devoramagia", nivel: "Intermedia", tipo: "Recompensa de misión", req: "Medimago 2", efecto: "Receta propia, creada con Elizabeth tras Staffa. Disipa todos los efectos mágicos activos sobre quien la bebe; −2 a Poder el resto del combate." },
+      { img: "po_centinodia", nombre: "Concentrado de Centinodia", nivel: "Intermedia", tipo: "Sanación", req: "Reactivo de Descurainia sophia", efecto: "La versión potente del reactivo, igual de desagradable. Recupera todos los PA perdidos recientemente." },
+      { img: "po_dictamo", nombre: "Esencia de Díctamo", nivel: "Intermedia", tipo: "Sanación", req: "Poción vigorizante", efecto: "Trata heridas de mediano calibre: estabiliza tres Heridas, aunque no las cura." },
+      { img: "po_vitalis", nombre: "Elixir Vitalis", nivel: "Avanzada", tipo: "Sanación", req: "Esencia de Díctamo", efecto: "La poción curativa más poderosa que existe: cierra heridas de maldiciones importantes y cura por completo una Herida." }
+    ],
+    rituales: [
+      { img: "ri_sanatore_min", nombre: "Sanatore Mínima", nivel: "Básico", tipo: "Sanación", req: "Medimago 1", efecto: "Una pequeña aura blanca envuelve al herido; tras unos turnos cura por completo una Herida." },
+      { img: "ri_herbivicus", nombre: "Herbivicus", nivel: "Básico", tipo: "Utilidad", efecto: "Ritual de jardinería que hace crecer las plantas más sanas y fuertes. Encantar el alijo de ingredientes da Puntos de Pociones extra." },
+      { img: "ri_exlibris", nombre: "Ex Libris", nivel: "Básico", tipo: "Utilidad", efecto: "Sobre una biblioteca o un archivo: revela todos sus tomos y su contenido. En la propia, convoca los libros a la mano." },
+      { img: "ri_sanatore", nombre: "Sanatore", nivel: "Intermedio", tipo: "Sanación", req: "Sanatore Mínima", efecto: "Un aura blanca brillante que, al terminar, cura por completo dos Heridas." },
+      { img: "ri_plantavitae", nombre: "Planta Vitae", nivel: "Intermedio", tipo: "Utilidad", efecto: "Hace germinar y crecer semillas a ritmo acelerado, listas para pociones y herbología." }
+    ],
+    objetos: [
+      { img: "ob_grimorio", nombre: "Grimorio Silvano", nivel: "Avanzado", tipo: "Objeto inventado", efecto: "Todo lo que Hana sabe de plantas orientales y occidentales. Empezó como un proyecto de padre e hija y terminó siendo uno de sus mayores orgullos.", grimorio: true },
+      { img: "ob_maletin", nombre: "Maletín del Pocionista Inquieto", nivel: "Avanzado", efecto: "Un pequeño laboratorio portátil con fuego, caldero e ingredientes, protegido del agua. Permite preparar cualquier poción en plena misión y duplica los Puntos de Pociones." },
+      { img: "ob_cinturon", nombre: "Cinturón del Herbalista", nivel: "Avanzado", efecto: "Lleva branquialgas, díctamo, bezoar, moly y un trozo de madera de Wiggentree, cada uno con su efecto." },
+      { img: "ob_jade", nombre: "Flor de Jade Lunar", nivel: "Especial", efecto: "Encerrada en ámbar. Absorbe influencias negativas sobre la mente: una vez por aventura anula un penalizador emocional de hasta −2." },
+      { img: "ob_saco", nombre: "Saco de piel de Moke", nivel: "Intermedio", efecto: "Parece un saco y guarda lo que un baúl. Si alguien lo fuerza, Hana puede saber dónde está, a cualquier distancia." },
+      { img: "ob_camilla", nombre: "Camilla plegable levitante", nivel: "Básico", efecto: "Traslada heridos o inconscientes. Mientras van en ella, los dolores menguan y los daños menores se curan poco a poco." },
+      { img: "ob_libro", nombre: "Libro Infinito", nivel: "Básico", efecto: "Un tomo pequeño que guarda muchos libros en uno: toda su biblioteca, desde cualquier lugar." },
+      { img: "ob_lechuza", nombre: "Lechuza mecánica", nivel: "Básico", efecto: "Autómata lleno de engranajes. Se le susurra un mensaje y lo lleva casi al instante, aunque haya barreras antiaparición." }
+    ],
+    grimorio: [
+      { img: "pl_mugunghwa", nombre: "Mugunghwa", ko: "무궁화", sentido: "«la flor que no se acaba»", alias: "Rosa de Sharon. Flor nacional de Corea", lamina: "Lám. III. Rama en flor con capullo.", pag: 12,
+        cita: [["하루만 피지만 매일 핀다.", "Cada flor dura un día, pero florece todos los días.", "M. Park"], ["엄마 꽃의 씨앗에서.", "La mía viene de una semilla de la flor de mamá.", "Hana"]],
+        descripcion: "Arbusto de ramas finas y torcidas con flores rosa pálido de cinco pétalos y un centro carmesí, el dansim, «corazón fiel». Cada flor abre al amanecer y se cierra al atardecer, pero la planta florece sin parar del verano al otoño.",
+        efectos: "Por sí sola no es mágica, pero sobrevive donde otras plantas mueren, y esa capacidad de aguantar y limpiar pasa a sus preparados. Con Audire Plantae habla poco, con voz suave y firme.",
+        uso: "Poción de descontaminación mágica (receta de M. Park): a base de pétalos frescos, para exposición alta a magia negra.",
+        notas: [["아우디레 플란테: 말했다! \"광합성 하느라 바쁘다.\"", "Audire Plantae: ¡habló! Dice que está ocupada haciendo fotosíntesis."], ["날 볼 때마다 엄마 생각한다고. 괜찮다고. 피하지 말라고.", "Dice que cada vez que la miro pienso en mamá. Que está bien. Que no lo evite."]] },
+      { img: "pl_jade", nombre: "Flor de Jade Lunar", ko: "월옥화", sentido: "«flor de jade de la luna»", alias: "La flor que guarda secretos", lamina: "Lám. XVII. Flor abierta, capullo y cápsulas maduras.", pag: 89,
+        cita: [["그림으로만 봤다. 언젠가 꼭.", "Solo la vi en grabados. Algún día, seguro.", "M. Park"], ["봤어요, 아빠. 살아 있었어요.", "La vi, papá. Estaba viva.", "Hana"]],
+        descripcion: "Flor grande de pétalos ondulados, verde esmeralda en el centro y azulada en los bordes, que de noche parecen encendidos. Sus cápsulas se abren como farolillos y muestran semillas como perlas. Si alguien le susurra, se cierra.",
+        efectos: "Calma la mente y la protege: el miedo, la angustia y la confusión se aflojan, como si la flor los absorbiera.",
+        uso: "Preparado de Nimara (receta propia): pétalos y semillas molidas. Un líquido verde con reflejos dorados que devuelve los recuerdos borrados.",
+        notas: [["라이커가 몰래 따 준 열매. 씨앗은 작은 병에.", "El fruto que se cortó a escondidas para mí. Las semillas, en un frasquito."], ["누군가 우리 기억을 지웠다. 이 꽃이 돌려줬다.", "Alguien nos borró la memoria. Esta flor nos la devolvió."]] },
+      { img: "pl_lapsana", nombre: "Lapsana Devoramagia", ko: "마법 먹는 풀", sentido: "«hierba que come magia»", alias: "Herba nullifera. Lengua del vacío", lamina: "Lám. XXIX. Ejemplar trepador en flor, Staffa.", pag: 103,
+        cita: [["가까이 가면 텅 빈 느낌.", "De cerca se siente vacío.", "Hana"]],
+        descripcion: "Trepadora parasitaria que parece una lapsana marchita, de hojas casi negras con vetas plateadas que palpitan cerca de la magia. Florece muy pocas veces, con flores violeta oscuro que huelen a ozono.",
+        efectos: "Un sumidero de magia: todo lo mágico que tiene cerca se va vaciando sin que se note, y lo guarda en su savia.",
+        uso: "Decocción de Lapsana Devoramagia, desarrollada por H. Park y E. Atkinson tras estudiar la flora de Staffa: disipa todos los efectos mágicos activos.",
+        notas: [["스타파는 피로 갚았다. 꺾꽂이는 무사.", "Staffa me costó sangre. El esqueje llegó entero."], ["절대 정원에 심지 말 것.", "Jamás plantarla en un jardín."]] },
+      { img: "pl_abismo", nombre: "Flor del Abismo", ko: "심연화", sentido: "«flor del abismo»", alias: "Flor de obsidiana", lamina: "Lám. XXXI. Ejemplar solitario, cueva costera.", pag: 112,
+        cita: [["습기는 일정하게. 빛은 주지 마라.", "Humedad constante. No le des luz.", "M. Park"], ["알아요, 아빠. 상자 고마워요.", "Ya sé, papá. Gracias por la caja.", "Hana"]],
+        descripcion: "Flor solitaria de pétalos negros como la obsidiana, terminados en garras, con venas de azul eléctrico que laten como un corazón. A su alrededor la luz se apaga: no brilla, se come la claridad.",
+        efectos: "Traga la luz que la rodea y la guarda en sus venas. Tocarlas da un cosquilleo como de electricidad estática.",
+        uso: "Velos de invisibilidad temporales, que envuelven a quien los toma en la misma penumbra de la flor.",
+        notas: [["동굴은 우진이 등 위에서 찾았다.", "La cueva la encontré desde la espalda de Woojin."], ["새 품종. 내 이름으로.", "Una cepa nueva. Con mi nombre."]] },
+      { img: "pl_hienas", nombre: "Árbol de las Hienas", ko: "웃음나무", sentido: "«árbol de la risa»", alias: "Aliotsi o risero", lamina: "Lám. XXIII. Ejemplar adulto en flor.", pag: 147,
+        cita: [["꽃은 예쁘지만 믿지 마라.", "La flor es bonita, pero no te fíes de ella.", "M. Park"], ["알아요, 아빠.", "Ya lo sé, papá.", "Hana"]],
+        descripcion: "Árbol de tronco nudoso y hojas tan verdes que a la luz de las velas parecen negras. Sus flores color crema huelen como el agua de un florero olvidado.",
+        efectos: "Masticar la hoja provoca una risa histérica que no se puede detener, aunque no haga ninguna gracia.",
+        uso: "Ingrediente principal del Preparado del árbol de las hienas: −4 a Coordinación, Oratoria y Seducción. Lo cura el Antídoto común; la melaza de glumbumble la calma.",
+        notas: [["절대 맨손으로 만지지 말 것.", "Nunca tocarla con las manos desnudas."], ["2033년 11월. 호그스미드. 학생들한테 판다.", "Noviembre de 2033. Hogsmeade. Se lo venden a estudiantes."]] },
+      { img: "pl_seta", nombre: "Seta Faelumínica", ko: "진주버섯", sentido: "«seta perla»", alias: "Perla del anillo o seta de las hadas", lamina: "Lám. XXXI. Ejemplar entero, con sus raicillas, en el borde del anillo.", pag: 162,
+        cita: [["손대기 전에 먼저 물어봐라.", "Antes de tocar, pregunta.", "M. Park"], ["물어봤어요, 아빠.", "Pregunté, papá.", "Hana"]],
+        descripcion: "Seta nacarada que cambia de tono según desde dónde se la mire, con un destello como de perla bajo el sombrero. Crece solo en el borde de los círculos de hadas, y nunca hay más de una.",
+        efectos: "Analiza las intenciones de quien se acerca: no se deja arrancar, se entrega o no se entrega. A la fuerza, deja la mano morada durante una semana.",
+        uso: "No se usa en pociones. Hace de mediadora: en un ritual sobre plantas, ayuda a que la planta entienda lo que se le pide.",
+        notas: [["감옥이 아니다. 약속이다.", "No es una jaula. Es un pacto."], ["울었다. 언제부터인지 모르겠다.", "Lloré. No sé desde cuándo."]] },
+      { img: "pl_lagrima", nombre: "Lágrima de Alba", ko: "새벽눈물", sentido: "«lágrima del alba»", alias: "×Lavandorosa lacrimae-aurorae Park, nom. prov.", lamina: "Lám. XXXII. Mata entera, con las lágrimas en la base de las brácteas.", pag: 163,
+        cita: [["수액 하나, 물 셋.", "Una de savia, tres de agua.", "Hana"]],
+        descripcion: "Cantueso sembrado como cebo por cazadores furtivos en el Bastión Woodcroft y mutado por la magia del lugar y el polen de rosa de las hadas. Florece en pleno invierno, con la salida del sol.",
+        efectos: "Su savia dorada, diluida en tres partes de agua, neutraliza el veneno de los doxys. Al amanecer crea una tregua entre hadas y doxys.",
+        uso: "No debe cultivarse fuera de reserva: su aroma altera a las criaturas cercanas.",
+        notas: [["일곱. 날개가 부러져 있었다.", "Siete. Con las alas rotas."], ["고마워.", "Gracias."]] }
+    ]
+  }
+};

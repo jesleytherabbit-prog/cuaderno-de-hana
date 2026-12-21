@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Hana, ficha de personaje</title>
+<meta name="claude:search" content="Ficha de personaje pixel art de una medimaga de rol por foro: estantería de pociones, sellos de rituales, inventario de objetos y un grimorio de herbología que se hojea lámina por lámina.">
+<meta name="description" content="Las pociones, rituales y objetos de Hana, y su Grimorio Silvano.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="img/flor.webp">
+<link rel="stylesheet" href="css/juego.css?v=15">
+</head>
+<body class="dentro">
+<div class="hoja">
+<header class="letrero"><h1>Ficha</h1></header>
+<nav class="barra-nav" aria-label="Páginas"><a class="btn" href="index.html">Inicio</a><a class="btn" href="yo.html">Yo</a><a class="btn" href="jugadora.html">Jugadora</a><a class="btn" href="ficha.html" aria-current=page>Ficha</a><a class="btn" href="mapa.html">Mapa</a><a class="btn m" href="master.html">Máster</a></nav>
+<main>
+<section class="panel2 ficha-cab">
+<div><h2>Hana Park</h2><p class="meta">Sanadora en San Mungo · Medimago III · Pociones, Herbología y Rituales: Experto</p></div>
+<a class="btn" id="ver-ficha" href="#" target="_blank" rel="noopener">Ficha en el foro</a>
+</section>
+<section class="panel">
+<div class="pestanas" role="tablist" aria-label="Partes de la ficha">
+<button type="button" role="tab" class="btn" data-tab="pociones" aria-selected="true">Pociones</button>
+<button type="button" role="tab" class="btn" data-tab="rituales" aria-selected="false">Rituales</button>
+<button type="button" role="tab" class="btn" data-tab="objetos" aria-selected="false">Inventario</button>
+<button type="button" role="tab" class="btn m" data-tab="grimorio" aria-selected="false">Grimorio</button>
+</div>
+<div id="vista" role="tabpanel"></div>
+<div id="info" class="info" aria-live="polite"></div>
+</section>
+</main>
+<footer>Hecho por Hana Park para <a href="https://hp-avada-kedavra.foroactivo.com">Avada Kedavra</a></footer>
+</div>
+<script src="js/datos.js?v=15"></script>
+<script src="js/juego.js?v=15"></script>
+</body>
+</html>

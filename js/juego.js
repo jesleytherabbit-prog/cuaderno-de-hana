@@ -206,3 +206,46 @@ if (document.querySelector("#mapa")) {
   const h = location.hash.slice(1); nivel = MAPA[h] ? h : "mundo";
   dibuja();
 }
+
+/* Ficha: pociones, rituales, inventario y grimorio */
+if (document.querySelector("#vista")) {
+  const $ = s => document.querySelector(s);
+  const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const F = FICHA[PERSONAJES[0].id];
+  $("#ver-ficha").href = FORO + F.tema;
+  let tab = "pociones", hoja = 0;
+  const info = x => `<div class="info-in"><img src="img/${x.img}.webp" alt=""><div><h3>${esc(x.nombre)}</h3><p class="meta">${[x.nivel, x.tipo, x.req && "Requiere " + x.req].filter(Boolean).map(esc).join(" · ")}</p><p>${esc(x.efecto)}</p>${x.grimorio ? `<button type="button" class="btn m" data-abrir>Abrir el grimorio</button>` : ""}</div></div>`;
+  const marca = (sel, i) => document.querySelectorAll(sel).forEach((b, k) => b.setAttribute("aria-pressed", k === i));
+  /* Estantería: 13 frascos en 4 estantes */
+  const ESTANTES = [31.5, 48.5, 64.5, 81], FILAS = [4, 3, 3, 3];
+  const vistas = {
+    pociones: () => { let k = 0; return `<div class="estante"><img src="img/fondo_estante.webp" alt="Estantería de pociones" width="1672" height="941">${FILAS.map((n, f) => Array.from({length: n}, (_, c) => { const p = F.pociones[k]; if (!p) return ""; const x = 20 + (c + .5) * 60 / n; return `<button type="button" class="frasco" data-i="${k++}" style="left:${x}%;top:${ESTANTES[f]}%" aria-label="${esc(p.nombre)}"><img src="img/${p.img}.webp" alt=""></button>`; }).join("")).join("")}</div><p class="meta pista">Tocá un frasco para ver qué hace.</p>`; },
+    rituales: () => `<div class="sellos">${F.rituales.map((r, i) => `<button type="button" data-i="${i}"><img src="img/${r.img}.webp" alt=""><span>${esc(r.nombre)}</span></button>`).join("")}</div>`,
+    objetos: () => `<div class="inventario">${F.objetos.map((o, i) => `<button type="button" data-i="${i}" aria-label="${esc(o.nombre)}"><img src="img/${o.img}.webp" alt=""><span>${esc(o.nombre)}</span></button>`).join("")}</div>`,
+    grimorio: () => { const g = F.grimorio[hoja]; return `<div class="libro"><img class="libro-fondo" src="img/fondo_grimorio.webp" alt="" width="1672" height="941">
+      <div class="pagina izq"><p class="encab">Grimorio Silvano · H. Park</p><img class="lamina" src="img/${g.img}.webp" alt="${esc(g.nombre)}"><h3>${esc(g.nombre)}</h3><p class="ko">${esc(g.ko)} · ${esc(g.sentido)}</p><p class="alias">${esc(g.alias)}</p><p class="pie-lam">${esc(g.lamina)}</p>
+        ${g.cita.map(([ko, es, de]) => `<blockquote class="${de === "Hana" ? "cita-h" : "cita-p"}"><span lang="ko">${esc(ko)}</span>${esc(es)}<cite>— ${esc(de)}</cite></blockquote>`).join("")}</div>
+      <div class="pagina der"><h4>Descripción</h4><p>${esc(g.descripcion)}</p><h4>Efectos</h4><p>${esc(g.efectos)}</p><h4>Uso</h4><p>${esc(g.uso)}</p><h4>notas de H.</h4>${g.notas.map(([ko, es]) => `<p class="nota-h"><span lang="ko">${esc(ko)}</span>${esc(es)}</p>`).join("")}<p class="num">— ${g.pag} —</p></div></div>
+      <div class="hojear"><button type="button" class="btn" data-h="-1" ${hoja ? "" : "disabled"}>‹ Anterior</button><span>${hoja + 1} / ${F.grimorio.length}</span><button type="button" class="btn" data-h="1" ${hoja < F.grimorio.length - 1 ? "" : "disabled"}>Siguiente ›</button></div>
+      <div class="indice">${F.grimorio.map((p, i) => `<button type="button" data-g="${i}" aria-pressed="${i === hoja}"><img src="img/${p.img}.webp" alt=""><span>${esc(p.nombre)}</span></button>`).join("")}</div>
+      <p class="meta pista">Fragmentos del <a href="${FORO}/t38063-grimorio-silvano" target="_blank" rel="noopener">Grimorio Silvano completo</a>, que está en el foro.</p>`; }
+  };
+  const lista = {pociones: F.pociones, rituales: F.rituales, objetos: F.objetos};
+  const muestra = t => {
+    tab = t; document.querySelectorAll("[data-tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === t));
+    $("#vista").innerHTML = vistas[t](); $("#vista").className = "vista-" + t;
+    $("#info").innerHTML = t === "grimorio" ? "" : info(lista[t][0]); marca("#vista [data-i]", 0);
+    try { history.replaceState(null, "", "#" + t + (t === "grimorio" ? "-" + (hoja + 1) : "")); } catch {}
+  };
+  document.querySelector(".pestanas").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) muestra(b.dataset.tab); });
+  $("#vista").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.i != null) { $("#info").innerHTML = info(lista[tab][+b.dataset.i]); marca("#vista [data-i]", +b.dataset.i); if (innerWidth < 760) $("#info").scrollIntoView({behavior: "smooth", block: "nearest"}); }
+    if (b.dataset.h) { hoja += +b.dataset.h; muestra("grimorio"); }
+    if (b.dataset.g) { hoja = +b.dataset.g; muestra("grimorio"); }
+  });
+  $("#info").addEventListener("click", e => { if (e.target.closest("[data-abrir]")) { hoja = 0; muestra("grimorio"); $("#vista").scrollIntoView({behavior: "smooth"}); } });
+  const h = location.hash.slice(1).split("-");
+  if (h[0] === "grimorio") hoja = Math.min(Math.max((+h[1] || 1) - 1, 0), F.grimorio.length - 1);
+  muestra(vistas[h[0]] ? h[0] : "pociones");
+}
