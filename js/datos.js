@@ -113,8 +113,17 @@ const ME_GUSTA = [
 /* Logros de cada personaje: [ícono en img/, nombre, aventura, qué hizo, personaje] */
 const LOGROS = [
   ["m_canon", "Al pie del cañón", "Los Hijos del Silencio", "Responder todos los turnos.", "hana"],
-  ["m_hojas", "Las tres lapsanas", "Los Hijos del Silencio", "Juntar una muestra en cada lugar donde crece.", "hana"],
+  ["m_herborista", "Herborista aficionado", "Los Hijos del Silencio", "Reconocer al menos una de las plantas mágicas de Staffa.", "hana"],
+  ["m_mural", "Primus Custos, el sin rostro", "Los Hijos del Silencio", "Quedarme un momento mirando el mural del sótano.", "hana"],
   ["m_fantasma", "Diario de un fantasma", "Los Hijos del Silencio", "Encontrar el libro escondido en el sótano. Fui la única.", "hana"],
+  ["m_te", "Un té para los caídos", "Los Hijos del Silencio", "Sacar una muestra viable de tejo negro.", "hana"],
+  ["m_hojas", "Las tres lapsanas", "Los Hijos del Silencio", "Juntar una muestra en cada lugar donde crece.", "hana"],
+  ["m_faro", "En el estómago de la bestia", "Los Hijos del Silencio", "Entrar al faro.", "hana"],
+  ["m_olvido", "¡Espera! Me olvidé algo", "Los Hijos del Silencio", "Salir del faro después de haber entrado. ¿Sería por la estatua asesina?", "hana"],
+  ["m_cristal", "El faro interior", "Los Hijos del Silencio", "Subir hasta lo alto del faro y ver lo que escondía el cristal de energía.", "hana"],
+  ["m_espejito", "Espejito, espejito", "Los Hijos del Silencio", "Cruzar la puerta oculta tras el espejo sin romperla.", "hana"],
+  ["m_espejo", "Frente al espejo", "Los Hijos del Silencio", "Contemplar el ritual corrupto del Espejo de la Verdad.", "hana"],
+  ["m_hijos", "Los nuevos Hijos", "Los Hijos del Silencio", "Conseguir el epílogo al terminar con el ritual corrupto.", "hana"],
   ["m_manos", "La flor y nata", "Votos de Sangre", "Completar la aventura sin que me eliminen por ausencias.", "alain"],
   ["m_zapatos", "¿Me concede este baile?", "Votos de Sangre", "Bailar durante la celebración.", "alain"],
   ["m_arbol", "La sangre llama a la sangre", "Votos de Sangre", "Ganarme la confianza del doctor Hengrave y entrar a la reunión privada de los puristas. Fui el único.", "alain"],
