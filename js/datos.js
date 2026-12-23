@@ -41,7 +41,7 @@ const PERSONAJES = [
         r: 13, n: 13, l: 3, f: 0, tema: "/t36439-instituto-sawyer-nuevos-comienzos-acontecimiento",
         trama: "Se anota en el campamento de verano porque queda bonito en el expediente y comparte cuarto con Gael. Sale con mejor pelo que notas." },
       { nombre: "Votos de Sangre", tipo: "Misión de prueba", estado: "Terminada", cuando: "octubre a diciembre de 2026",
-        r: 19, n: 1, l: 0, f: 0, provisional: true, tema: "/t37852-votos-de-sangre-mision",
+        r: 16, n: 4, l: 0, f: 0, tema: "/t37852-votos-de-sangre-mision",
         trama: "Invitado al compromiso de Cordelia Pennifold y Crispin Alderwych, se pasa la fiesta detrás de una reunión de puristas que nunca llega a ver. Termina ofreciéndole una tregua a Galina." }
     ]
   },
@@ -110,13 +110,35 @@ const ME_GUSTA = [
   "Las historias que se entienden aunque no hayas jugado las anteriores."
 ];
 
+/* Logros de cada personaje: [ícono en img/, nombre, aventura, qué hizo, personaje] */
 const LOGROS = [
-  ["m_canon", "Al pie del cañón", "Los Hijos del Silencio", "Responder todos los turnos."],
-  ["m_reloj", "Giratiempos", "Sucesos en Londres", "Estar en todos los turnos."],
-  ["m_hojas", "Las tres lapsanas", "Los Hijos del Silencio", "Juntar una muestra en cada lugar donde crece."],
-  ["m_fantasma", "Diario de un fantasma", "Los Hijos del Silencio", "Encontrar el libro escondido en el sótano. Fui la única."],
-  ["m_atril", "Profesor", "Sucesos en Londres", "Dar una charla en el Simposio."],
-  ["m_libros", "Coleccionista de libros", "Sucesos en Londres", "Volver con un libro nuevo para la biblioteca."]
+  ["m_canon", "Al pie del cañón", "Los Hijos del Silencio", "Responder todos los turnos.", "hana"],
+  ["m_hojas", "Las tres lapsanas", "Los Hijos del Silencio", "Juntar una muestra en cada lugar donde crece.", "hana"],
+  ["m_fantasma", "Diario de un fantasma", "Los Hijos del Silencio", "Encontrar el libro escondido en el sótano. Fui la única.", "hana"],
+  ["m_manos", "La flor y nata", "Votos de Sangre", "Completar la aventura sin que me eliminen por ausencias.", "alain"],
+  ["m_zapatos", "¿Me concede este baile?", "Votos de Sangre", "Bailar durante la celebración.", "alain"],
+  ["m_arbol", "La sangre llama a la sangre", "Votos de Sangre", "Ganarme la confianza del doctor Hengrave y entrar a la reunión privada de los puristas. Fui el único.", "alain"],
+  ["m_puerta", "El invitado indeseado", "Votos de Sangre", "Conseguir que me echen dos veces de la misma reunión.", "alain"],
+  ["m_aldaba", "A la segunda va la vencida", "Votos de Sangre", "Lograr que Crispin vaya a la reunión de los puristas, aunque al principio no quería.", "alain"],
+  ["m_abanico", "Detrás de todo gran hombre...", "Votos de Sangre", "Averiguar qué se tramaba contra el compromiso de los Alderwych.", "alain"],
+  ["m_lupa", "Cherchez la femme", "Votos de Sangre", "Descubrir el papel de Celia Penruddock en los planes de los puristas.", "alain"],
+  ["m_ojal", "El dilema del novio", "Votos de Sangre", "Que Crispin confiese lo que de verdad siente sobre su matrimonio.", "alain"],
+  ["m_tazas", "Un poco de espacio", "Votos de Sangre", "Que Celia deje de exigirle a Crispin una respuesta inmediata.", "alain"],
+  ["m_monio", "Dar la cara", "Votos de Sangre", "Hacerme cargo ante los Alderwych del retraso de Crispin para que Celia no tuviera que dar explicaciones.", "alain"],
+  ["m_galera", "Un caballero de verdad", "Votos de Sangre", "Ganarme el agradecimiento de Celia cuando fracasaron sus planes de boda. Me la llevé de aliada.", "alain"],
+  ["m_bolsillo", "Justo a tiempo", "Votos de Sangre", "Intervenir en el ala oriental para que los prometidos llegaran a tiempo al Voto de Sangre.", "alain"],
+  ["m_reloj", "Giratiempos", "Sucesos en Londres", "Estar en todos los turnos.", "astrid"],
+  ["m_llaves", "Ingenioso", "Sucesos en Londres", "Usar mis trasfondos.", "astrid"],
+  ["m_yunque", "Forjando el destino", "Sucesos en Londres", "Usar un punto de destino.", "astrid"],
+  ["m_escarapela", "¡La Convención!", "Sucesos en Londres", "Asistir al Simposio Internacional de Londres.", "astrid"],
+  ["m_bolsa", "Chucherías por doquier", "Sucesos en Londres", "Comprar algo en el Simposio.", "astrid"],
+  ["m_cuaderno", "Estudiante", "Sucesos en Londres", "Ir a tres charlas del Simposio.", "astrid"],
+  ["m_atril", "Profesor", "Sucesos en Londres", "Dar una charla en el Simposio.", "astrid"],
+  ["m_libros", "Coleccionista de libros", "Sucesos en Londres", "Volver con un libro nuevo para la biblioteca.", "astrid"],
+  ["m_profeta", "Figura pública", "Sucesos en Londres", "Salir en el Profeta.", "astrid"],
+  ["m_sobre", "Informante", "Sucesos en Londres", "Ayudar al Ministerio con el caso del Asesino de Londres.", "astrid"],
+  ["m_martillo", "Historiador duende", "Sucesos en Londres", "Aprender la historia secreta de Grekto.", "astrid"],
+  ["m_copa", "Arte duendigoniza", "Sucesos en Londres", "Aprender la historia completa de las reliquias de Gringotts.", "astrid"]
 ];
 
 const COMO_DIRIJO = [

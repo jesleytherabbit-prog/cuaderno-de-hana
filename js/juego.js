@@ -50,7 +50,12 @@ if ($("#huerta")) {
   $("#regar").addEventListener("click", () => { const h = $("#huerta"); h.classList.remove("regando"); void h.offsetWidth; h.classList.add("regando"); });
   $("#habilidades").innerHTML = habs(COMO_JUEGO);
   $("#gusta").innerHTML = ME_GUSTA.map(x => `<li>${esc(x)}</li>`).join("");
-  $("#medallas").innerHTML = LOGROS.map(([i,a,b,x]) => `<div><img src="img/${i}.webp" alt=""><h3>${esc(a)}</h3><p>${esc(x)}<small>${esc(b)}</small></p></div>`).join("");
+  { const conL = PERSONAJES.filter(p => LOGROS.some(l => l[4] === p.id));
+    const pinta = id => { document.querySelectorAll("#med-pj [data-pj]").forEach(b => b.setAttribute("aria-pressed", b.dataset.pj === id));
+      $("#medallas").innerHTML = LOGROS.filter(l => l[4] === id).map(([i,a,b,x]) => `<div><img src="img/${i}.webp" alt=""><h3>${esc(a)}</h3><p>${esc(x)}<small>${esc(b)}</small></p></div>`).join(""); };
+    $("#med-pj").innerHTML = conL.map(p => `<button type="button" class="btn" data-pj="${p.id}">${esc(p.nombre.split(" ")[0])} <span>${LOGROS.filter(l => l[4] === p.id).length}</span></button>`).join("");
+    $("#med-pj").addEventListener("click", e => { const b = e.target.closest("[data-pj]"); if (b) pinta(b.dataset.pj); });
+    pinta(conL[0].id); }
   /* Diálogo que se escribe solo; el botón completa la frase o pasa a la siguiente */
   const caja = $("#frase"); let n = 0, reloj = 0;
   const escribe = () => {

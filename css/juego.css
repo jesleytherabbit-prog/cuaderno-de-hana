@@ -341,3 +341,4 @@ footer{text-align:center;margin-top:30px;font-size:1.35rem}footer a{color:var(--
 @media(min-width:761px){.exp-izq{position:sticky;top:12px;align-self:start}}
 @media(max-width:760px){.ingresos>li{grid-template-columns:64px minmax(0,1fr);padding-bottom:50px;min-height:0}.les{width:64px}.ingresos h3{margin-top:2px}.sello{bottom:12px;left:auto;right:12px;max-width:none}}
 @media(max-width:760px){.paciente{grid-template-columns:86px minmax(0,1fr)}.cifras{gap:4px 10px}.cifras dt{font-size:1rem}}
+.med-pj{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}.med-pj .btn{padding-inline:16px}.med-pj span{opacity:.75}.med-pj [aria-pressed=true]{border-image-source:url(../img/btn_on.webp);color:#f3cf7a}
