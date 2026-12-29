@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Varita de Hana</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5.3.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/gowun-batang@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nanum-brush-script@5.3.1/400.css">
+<style>
+:root{--rosa:#d81f7f;--ciruela:#54206e;--lila:#c9a4f5;--manteca:#ffe48a;--papel:#fff7fc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ciruela);color-scheme:light;font:400 17px/1.7 "Gowun Batang",Georgia,serif;overflow-x:clip;background:#2b1140}
+:focus-visible{outline:3px solid #ffe48a;outline-offset:3px}
+button{font:700 16px/1 "Gowun Batang",Georgia,serif}
+main{display:grid;grid-template-columns:minmax(0,1fr);}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.75fr) minmax(340px,1fr);min-height:100%}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+#escena{position:relative;overflow:hidden;color:#f3ecf7;display:flex;flex-direction:column;justify-content:center;padding-bottom:12px}
+.fondo{position:absolute;inset:0 0 auto;height:78%;background:url(img/biombo.webp) 50% 0/cover;-webkit-mask:linear-gradient(#000 52%,#0000 98%);mask:linear-gradient(#000 52%,#0000 98%)}
+.marco{position:relative;width:100%;aspect-ratio:900/790;touch-action:pan-y}
+@media(min-width:960px){#escena{position:sticky;top:0;height:100svh;min-height:520px}.marco{max-width:calc((100svh - 130px)*1.139);margin-inline:auto}}
+.lienzo{position:absolute;left:0;top:0;width:900px;height:790px;transform-origin:0 0;transform:scale(var(--e,.4))}
+.camara{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.3,.9,.3,1);transform-origin:0 0}
+.camara *{position:absolute}
+.caja{left:100px;top:420px;width:700px;height:296px;perspective:2300px;perspective-origin:50% 20%}
+.sombra{left:4px;top:60px;width:692px;height:304px;border-radius:40px;background:#12041d;opacity:.75;filter:blur(20px)}
+.frente{left:0;top:284px;width:700px;height:56px;border-radius:0 0 8px 8px;background:linear-gradient(#0003,#08020ccc),url(img/tapa.webp) 50% 97%/108% auto;box-shadow:inset 0 2px 0 #c9973f}
+.base,.tapa>div{border-radius:6px;background:url(img/tapa.webp) 0 0/100% 100%}
+.base{inset:0}
+.seda{inset:22px 24px;border-radius:4px;background:url(img/seda.webp) 50% 62%/cover;box-shadow:inset 0 14px 22px #3a1500cc,inset 0 0 14px #3a1500,0 0 0 2px #c9973f}
+.tapa{inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.7s cubic-bezier(.45,.05,.3,1);transform:rotateX(0)}
+.abierta .tapa{transform:rotateX(132deg)}
+.tapa>div{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dentro{transform:rotateX(180deg)}
+.velo{inset:14px;background:radial-gradient(closest-side,#170a1f 62%,#170a1f00)}
+.titulo{inset:0;display:grid;place-items:center;text-align:center;font:700 72px/1.08 "Gowun Batang",Georgia,serif}
+.titulo span{position:static;padding:.1em .2em;color:#f4e6f6;background:linear-gradient(100deg,#fff 0,#ffd3e8 18%,#d6f3ec 34%,#fff 48%,#dccbff 62%,#ffe6cf 78%,#fff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.varita{left:105px;top:538px;width:690px;height:58px;transform-origin:45% 50%;transform:rotate(-8deg) scale(1.1);transition:transform 1.4s cubic-bezier(.3,1.3,.5,1),opacity .5s;opacity:0}
+.abierta .varita{opacity:1;transition-delay:.55s}
+.flota{inset:0}
+.abierta .flota{animation:flota 5s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-9px) rotate(.7deg)}}
+.magia .varita{transform:translateY(-34px) rotate(-11deg) scale(1.16);transition-delay:0s}
+.resiste .flota{animation:tembleque .09s linear infinite alternate}@keyframes tembleque{from{transform:translate(-3px,2px) rotate(-.6deg)}to{transform:translate(3px,-2px) rotate(.7deg)}}
+.palo{left:0;top:0;width:690px;height:58px;transition:opacity .6s}
+#hd,.dentroluz{opacity:0}.cerca #hd{opacity:1}.nucleo .dentroluz{opacity:1}.abierta .varita{cursor:grab}
+.som{filter:brightness(0) blur(6px);opacity:.5;transform:translate(8px,24px)}
+.nucleo .madera{opacity:0}.nucleo .som{opacity:.15}
+.halo{left:46px;top:-61px;width:180px;height:180px;border-radius:50%;background:radial-gradient(#ff2a1ce0,#ff5a1c66 40%,#0000 68%);opacity:0;transition:opacity .6s}
+.nucleo .halo{opacity:1;animation:late 1.5s ease-in-out infinite}@keyframes late{0%,40%,100%{scale:1}12%{scale:1.16}22%{scale:1.02}30%{scale:1.1}}
+.f{width:var(--s);height:auto;transform:translate(-50%,-50%) scale(0) rotate(-140deg);transition:transform .9s cubic-bezier(.2,1.6,.4,1)}
+.magia .f{transform:translate(-50%,-50%) scale(1) rotate(var(--r));transition-delay:var(--d)}
+.punta{left:600px;top:-51px;width:160px;height:160px;opacity:var(--c,0);scale:calc(.3 + var(--c,0)*.9);background:radial-gradient(#fff,#ffeeb0 14%,#ffb84a88 32%,#0000 66%);border-radius:50%}
+.magia .punta{opacity:.9;scale:.9}
+#pol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mando{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 14px}
+.mando p{flex:1 0 100%;margin:2px 0 4px;text-align:center;line-height:1.4;min-height:1.4em}
+.mando button{position:relative;overflow:hidden;min-height:46px;padding:0 18px;border:1px solid #b99acb;border-radius:4px;background:#1b0929;color:#f3ecf7;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mando button:hover{background:#3a1a52}
+.mando button[aria-pressed=true]{background:#f3ecf7;color:#2a0f3a}
+#conjurar{background:#f2b92c!important;border-color:#f2b92c;color:#2a0f3a}
+#conjurar i{position:absolute;inset:0;background:#c78be6;transform:scaleX(var(--c,0));transform-origin:0 0}#conjurar span{position:relative}
+</style>
+<section id="escena" aria-label="La varita en su caja">
+<div class="fondo"></div>
+<div class="marco" id="marco"><div class="lienzo"><div class="camara" id="cam">
+<div class="caja"><div class="sombra"></div><div class="frente"></div><div class="base"><div class="seda"></div></div>
+<div class="tapa"><div class="fuera"><div class="velo"></div><div class="titulo"><span>La Varita<br>de Hana</span></div></div><div class="dentro"><div class="velo"></div><div class="titulo"><span>La Varita<br>de Hana</span></div></div></div></div>
+<div class="varita" role="img" aria-label="Varita de madera rojiza con cenefas de flores y grecas talladas en la empuñadura"><div class="flota" id="flota">
+<img class="palo som" src="img/v00.webp" alt=""><div class="halo"></div><img class="palo dentroluz" src="img/nucleo.webp" alt=""><canvas class="palo madera" id="v3" width="1800" height="152"></canvas><img class="palo madera" id="hd" alt=""><div class="punta"></div></div></div>
+</div></div><canvas id="pol"></canvas></div>
+<div class="mando"><p id="voz" role="status"></p><button id="caja">Abrir la caja</button><button id="nucleo" aria-pressed="false">Ver el núcleo</button><button id="conjurar"><i></i><span>Mantené para conjurar</span></button><button id="sonido" aria-pressed="true">Sonido</button></div>
+</section>
+<style>
+#ficha{background:#e2ba86 url(img/papel.webp) 0 0/520px;color:#2c1512;padding:clamp(30px,4vw,52px) max(6vw,24px) 14px;box-shadow:inset 0 10px 22px -12px #1a0626aa}
+#ficha>*{max-width:560px;margin-inline:auto}
+@media(min-width:960px){#ficha{padding-inline:36px;box-shadow:inset 14px 0 24px -14px #1a0626cc}}
+h1{font:700 clamp(36px,3.5vw,48px)/1.12 "Gowun Batang",Georgia,serif;margin:4px 0 20px;letter-spacing:-.01em}
+.hangul{float:right;margin:4px 0 12px 26px;display:flex;flex-direction:column;align-items:center;gap:8px;writing-mode:horizontal-tb}
+.hangul span{writing-mode:vertical-rl;font:400 34px/1 "Nanum Brush Script","Gowun Batang",serif;white-space:nowrap}
+.hangul b{writing-mode:vertical-rl;font:700 15px/1.05 "Gowun Batang",serif;color:#f6e2c0;background:#a3231a;padding:5px 5px;border-radius:3px}
+#ficha p{margin:0 0 15px}
+#ficha p a{color:inherit;font-weight:700;text-decoration:underline;text-decoration-color:#a3231a;text-decoration-thickness:2px;text-underline-offset:4px}
+#ficha p a:hover,#ficha p a[aria-current]{background:#a3231a;color:#fdf0d8;text-decoration:none}
+#ficha :focus-visible{outline-color:#2c1512}
+.planta{display:block;width:100%;max-width:470px!important;margin-top:-34px;pointer-events:none}
+details{font-size:14px;line-height:1.55}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details ul{margin:0 0 14px;padding:0;list-style:none}details li{margin:6px 0}details a{color:#7c1710}
+</style>
+<section id="ficha"><div><div class="hangul" lang="ko" aria-hidden="true"><span>하나의 지팡이</span><b>하나</b></div><h1>La Varita<br>de Hana</h1>
+<p>Esta varita de 26cm de longitud está confeccionada con madera de <a href="#escena" data-f="madera">Pino Rojo Coreano</a>, trabajado con técnicas del “daemonkjang” clásico del lugar. En su núcleo alberga <a href="#escena" data-f="nucleo">una gota de sangre de dragón</a>, concretamente de un bola de fuego chino, que da al canalizador un enorme poder, pero cierta resistencia a magos poco capaces.</p>
+<p>Las particularidades cosméticas de la madera de la varita hacen que, tras conjurar, la piel del mago que la empuña parezca más firme y brillante.</p>
+<p>En la empuñadura, lleva <a href="#escena" data-f="mango">unas tallas en forma de cenefa</a> que aseguran un buen agarre, y las propiedades de su núcleo la convierten en perfecta para la práctica de la medimagia.</p></div>
+<img class="planta" src="img/amapola.webp" alt="Pintura coreana antigua de una amapola con claveles, mariposas y una lagartija">
+<details><summary>Créditos de las imágenes</summary><ul id="cred"></ul></details>
+</section></main>
+<script>
+{
+const $=i=>document.getElementById(i),raiz=$('escena'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,voz=t=>{$('voz').textContent=t};
+const F='https://commons.wikimedia.org/wiki/File:';
+$('cred').innerHTML=[
+['Fondo: biombo coreano Irworobongdo','Irworobongdo.jpg','dominio público'],
+['Caja: laca coreana con nácar (The Met)','나전_칠_모란_넝쿨_무늬_서류함_조선-螺鈿漆牡丹唐草文書類函_朝鮮-Stationery_box_decorated_with_peony_scrolls_MET_DP704161.jpg','The Met, vía Wikimedia Commons'],
+['Seda','Satin_bedding.jpg','Jwrusa y Kjoonlee, dominio público'],
+['Amapola y papel de la ficha: pintura de Shin Saimdang, siglo XVI','신사임당_초충도(草蟲圖)_양귀비와_도마뱀,_16세기_전반.jpg','CC BY 4.0, vía Wikimedia Commons'],
+['Mugunghwa','Mugunhwa_(Hibiscus_syriacus)_Mokpo_Korea_2015-08-18(3).jpg','Mar del Este, CC BY-SA 4.0']
+].map(([n,u,a])=>`<li><a href="${F+encodeURIComponent(u)}">${n}</a>: ${a}</li>`).join('')+'<li>La varita está modelada en 3D con Blender. Las fotos y pinturas están recortadas y retocadas de color.</li>';
+
+/* flores sobre la varita: posición, tamaño, giro, orden */
+$('flota').insertAdjacentHTML('beforeend',[[338,14,70,10,'vio'],[384,42,60,60,'vio'],[424,10,66,-30,'bla'],[470,42,62,100,'vio'],[512,16,56,20,'vio'],[552,46,48,-60,'bla'],[590,24,48,40,'vio'],[630,44,38,150,'vio']].map(([x,y,s,r,c],i)=>`<img class="f" alt="" src="img/flor${c}.webp" style="left:${x}px;top:${y}px;--s:${s}px;--r:${r}deg;--d:${.15+i*.11}s">`).join(''));
+
+/* partículas con las mismas imágenes */
+const cv=$('pol'),cx=cv.getContext('2d'),im={};['florvio','florbla'].forEach(n=>{im[n]=new Image;im[n].src=`img/${n}.webp`});
+const luz=document.createElement('canvas');luz.width=luz.height=64;{const g=luz.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'#fff');q.addColorStop(.2,'#ffe9a8');q.addColorStop(.45,'#ffb84a66');q.addColorStop(1,'#ffb84a00');g.fillStyle=q;g.fillRect(0,0,64,64)}
+let W=1,H=1,dp=1,ps=[];
+const ro=new ResizeObserver(()=>{const b=$('marco').getBoundingClientRect();W=b.width;H=b.height;dp=Math.min(devicePixelRatio,2);cv.width=W*dp;cv.height=H*dp;$('marco').style.setProperty('--e',W/900)});ro.observe($('marco'));
+const az=(a,b)=>a+Math.random()*(b-a),una=a=>a[Math.floor(Math.random()*a.length)];
+const suelta=(x,y,f,s,ns,vida=2)=>{if(quieto||ps.length>260)return;const a=az(0,6.28),v=az(.2,1)*f;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-f*.25,s:s*az(.6,1.3),r:az(0,6),vr:az(-2,2),t:0,m:vida*az(.7,1.2),i:una(ns)})};
+const punta=()=>{const b=document.querySelector('.punta').getBoundingClientRect(),m=$('marco').getBoundingClientRect();return[b.left+b.width/2-m.left,b.top+b.height/2-m.top]};
+
+/* sonido: cuerda pulsada y campanitas */
+let ac,sonar=true;
+const cuerda=(f,cu,vol=.2)=>{if(!sonar)return;try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();const sr=ac.sampleRate,n=Math.floor(sr*2.2),P=Math.round(sr/f),b=ac.createBuffer(1,n,sr),d=b.getChannelData(0);let l=0;for(let i=0;i<P;i++){l=.55*l+.45*(Math.random()*2-1);d[i]=l}for(let i=P;i<n;i++)d[i]=.4985*(d[i-P]+d[Math.max(0,i-P-1)]);for(let i=0;i<2000;i++)d[n-1-i]*=i/2000;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;g.gain.value=vol*2;s.connect(g).connect(ac.destination);s.start(ac.currentTime+cu)}catch{}};
+const campana=(f,cu)=>{if(!sonar||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+cu;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.2)};
+
+let abierta=false,foco='todo',carga=0,sost=false,fin=0;const guia='Arrastrala para girarla.';
+const cls=(c,v)=>raiz.classList.toggle(c,v);
+const pinta=()=>{cls('abierta',abierta);cls('nucleo',foco=='nucleo');cls('cerca',false);$('caja').textContent=abierta?'Cerrar la caja':'Abrir la caja';$('nucleo').setAttribute('aria-pressed',foco=='nucleo');$('nucleo').textContent=foco=='nucleo'?'Ver entera':'Ver el núcleo';
+ const z={todo:[450,395,1],mango:[248,592,2.7],nucleo:[285,586,2.2],madera:[575,545,2.1]}[foco];$('cam').style.transform=`translate(${450-z[0]*z[2]}px,${395-z[1]*z[2]}px) scale(${z[2]})`;$('marco').style.cssText+=foco=='todo'?';overflow:visible;box-shadow:none':';overflow:hidden;border-radius:8px;box-shadow:0 0 0 2px #c9973f,0 14px 40px #0009';
+ document.querySelectorAll('[data-f]').forEach(a=>a.dataset.f==foco?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const apaga=()=>{if(raiz.classList.contains('magia')){cls('magia',false);fin=0;for(let i=0;i<26;i++)suelta(az(.15,.9)*W,az(.4,.7)*H,W*.06,W*.04,['florvio','florvio','florbla'],3)}};
+const abrir=v=>{abierta=v;if(!v){foco='todo';apaga()}else if(!quieto)setTimeout(()=>{for(let i=0;i<34;i++)suelta(az(.15,.85)*W,.62*H,W*.3,W*.032,['luz'],1.8)},500);voz(v?guia:'Tu varita está guardada.');pinta()};
+const enfocar=f=>{if(f=='mango'||f=='madera'){if(!$('hd').src)$('hd').src='img/varita.webp';ang=Math.round(ang/NV)*NV;vel=0;setTimeout(()=>{if(foco==f&&$('hd').complete&&Math.abs(ang/NV-Math.round(ang/NV))<.001)cls('cerca',true)},1200)}if(!abierta)abrir(true);apaga();foco=f;voz({todo:guia,nucleo:'La gota de dragón late como un corazón.',mango:'Una cenefa de mugunghwas entre dos grecas, para que no se resbale.',madera:'La veta del pino rojo sigue la curva hasta la punta.'}[f]);pinta()};
+$('caja').onclick=()=>abrir(!abierta);$('nucleo').onclick=()=>enfocar(foco=='nucleo'?'todo':'nucleo');
+document.querySelectorAll('[data-f]').forEach(a=>a.onclick=e=>{e.preventDefault();enfocar(foco==a.dataset.f?'todo':a.dataset.f);raiz.scrollIntoView({behavior:quieto?'auto':'smooth',block:'nearest'})});
+$('sonido').onclick=()=>{sonar=!sonar;$('sonido').setAttribute('aria-pressed',sonar);$('sonido').textContent=sonar?'Sonido':'Sin sonido'};
+const co=$('conjurar'),emp=()=>{if(sost)return;if(!abierta)abrir(true);apaga();foco='todo';pinta();sost=true;carga=0;cls('resiste',true);voz('Sostené el pulso…');cuerda(146.8,0,.12)};
+const solt=()=>{if(!sost)return;sost=false;cls('resiste',false);cuerda(73.4,0,.28);const[x,y]=punta();for(let i=0;i<16;i++)suelta(x,y,W*.2,W*.025,['luz'],.8);voz('La varita se resistió. Mantené apretado hasta el final.')};
+const logra=()=>{sost=false;cls('resiste',false);cls('magia',true);fin=performance.now()+12000;voz('Floreció. Y a Hana le queda la piel luminosa.');[293.7,349.2,392,440,523.3,587.3,698.5].forEach((f,i)=>{cuerda(f,i*.15,.18);campana(f*4,i*.15+.07)});const[x,y]=punta();for(let i=0;i<130;i++)suelta(x,y,W*.5,W*.028,['luz'],3)};
+co.addEventListener('pointerdown',e=>{if(e.button)return;try{co.setPointerCapture(e.pointerId)}catch{}emp()});['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>co.addEventListener(n,solt));co.addEventListener('contextmenu',e=>e.preventDefault());
+co.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)emp()}});co.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')solt()});
+$('marco').addEventListener('click',()=>{if(!abierta)abrir(true)});
+
+/* varita: 36 vistas renderizadas en Blender, mezcladas para que gire suave */
+const NV=36,vv=Array.from({length:NV},(_,i)=>{const m=new Image;m.src=`img/v${String(i).padStart(2,'0')}.webp`;return m}),vc=$('v3').getContext('2d');let ang=0,vel=0,ult=-1,arr=null,hd=false;
+const gira=()=>{const q=((ang%NV)+NV)%NV;if(Math.abs(q-ult)<.004)return;const a=Math.floor(q),f=q-a,A=vv[a],B=vv[(a+1)%NV];if(!A.complete||!A.naturalWidth)return;ult=q;vc.globalCompositeOperation='copy';vc.globalAlpha=1;vc.drawImage(A,0,0,1800,152);if(f>.01&&B.complete&&B.naturalWidth){vc.globalCompositeOperation='source-atop';vc.globalAlpha=f;vc.drawImage(B,0,0,1800,152)}};
+const mc=$('marco');mc.addEventListener('pointerdown',e=>{if(!abierta||foco=='nucleo')return;arr=[e.clientX,e.clientY];cls('cerca',false);try{mc.setPointerCapture(e.pointerId)}catch{}});
+mc.addEventListener('pointermove',e=>{if(!arr)return;const d=(e.clientY-arr[1])*(e.pointerType=='touch'?0:1)+(e.clientX-arr[0])*.7;arr=[e.clientX,e.clientY];vel=-d*36/(W*(foco=='todo'?.22:.6));ang+=vel});['pointerup','pointercancel'].forEach(n=>mc.addEventListener(n,()=>{arr=null}));
+let ant=performance.now();
+function paso(ah){requestAnimationFrame(paso);const dt=Math.min(.05,(ah-ant)/1000);ant=ah;
+ if(sost){carga+=dt/1.6;if(Math.random()<.5){const[x,y]=punta();suelta(x,y,W*.12,W*.026,['luz'],.9)}if(carga>=1){carga=0;logra()}}else carga=0;
+ raiz.style.setProperty('--c',carga);
+ if(!arr){vel*=Math.exp(-dt*4);ang+=vel*dt*30;if(foco=='nucleo'){const m=Math.round(ang/NV)*NV;ang+=(m-ang)*(quieto?1:1-Math.exp(-dt*5))}else if(foco=='todo'&&abierta&&!quieto)ang+=dt*1.3}
+ gira();
+ if(fin&&ah>fin){apaga();voz(guia)}
+ if(fin&&Math.random()<.5)suelta(az(.4,.95)*W,az(.55,.75)*H,W*.08,W*.018,['luz'],2.5);
+ if(Math.random()<.05)suelta(az(0,1)*W,az(0,1)*H,W*.02,W*.014,['luz'],3);
+ cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,W,H);
+ ps=ps.filter(p=>(p.t+=dt)<p.m);for(const p of ps){p.vx*=1-dt*1.6;p.vy=p.vy*(1-dt*1.6)+W*.05*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;const k=p.t/p.m,s=p.s*Math.min(1,k*8)*(k>.7?(1-k)/.3:1),fl=p.i!='luz',i=fl?im[p.i]:luz;if(s<=0||fl&&!i.naturalWidth)continue;cx.save();cx.translate(p.x,p.y);if(fl)cx.rotate(p.r);else cx.globalCompositeOperation='lighter';cx.drawImage(i,-s/2,-s/2,s,fl?s*i.naturalHeight/i.naturalWidth:s);cx.restore()}}
+requestAnimationFrame(paso);pinta();voz('Tu varita está guardada.');setTimeout(()=>{if(!abierta)abrir(true)},quieto?0:1600);
+}
+</script></body></html>
