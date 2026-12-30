@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Varita de Robin</title>
+<meta name="description" content="Varita de rosal lacada en negro mate, con espinas, una rosa púrpura y una escama de polilla lunar como núcleo.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/unifrakturmaguntia@6.0.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.1/600-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@6.0.1/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-baskerville@6.0.1/400.css">
+<style>
+:root{--negro:#17151c;--ciruela:#302431;--sangre:#542d3b;--azul:#68777b;--plata:#a7aaa5;--marfil:#d5c9b8;--oro:#77704e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:#2a242a;color-scheme:light;font:400 15.5px/1.8 "Libre Baskerville",Baskerville,Georgia,serif;overflow-x:clip;background:var(--negro)}
+:focus-visible{outline:3px solid #d5c9b8;outline-offset:3px}
+button{font:600 18px/1 "Cormorant Garamond",Garamond,Georgia,serif}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.75fr) minmax(360px,1fr);min-height:100%}}
+#escena{position:relative;overflow:hidden;color:var(--marfil);display:flex;flex-direction:column;justify-content:center;padding-bottom:12px}
+.fondo{position:absolute;inset:0;background:linear-gradient(#17151c00 52%,#17151cf2 88%),url(img/abadia.webp) 50% 0/cover}
+.marco{position:relative;width:100%;aspect-ratio:900/790;touch-action:pan-y}
+@media(min-width:960px){#escena{position:sticky;top:0;height:100svh;min-height:520px}.marco{max-width:calc((100svh - 130px)*1.139);margin-inline:auto}}
+.lienzo{position:absolute;left:0;top:0;width:900px;height:790px;transform-origin:0 0;transform:scale(var(--e,.4))}
+#luna{position:absolute;left:640px;top:40px;width:150px;height:150px;transition:filter .6s,opacity .8s}
+.cerca-cam #luna{opacity:0}
+.camara{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.3,.9,.3,1);transform-origin:0 0}
+.camara *{position:absolute}
+.caja{left:100px;top:420px;width:700px;height:296px;perspective:2300px;perspective-origin:50% 20%}
+.sombra{left:4px;top:60px;width:692px;height:304px;border-radius:30px;background:#050308;opacity:.85;filter:blur(20px)}
+.frente{left:0;top:290px;width:700px;height:50px;border-radius:0 0 4px 4px;background:url(img/frente.webp) 0 0/100% 100%;box-shadow:inset 0 5px 8px -2px #050308}
+.base,.tapa>div{border-radius:3px;background:url(img/tapa.webp) 0 0/100% 100%}
+.base{inset:0}
+.seda{inset:20px 22px;background:url(img/encaje.webp) 50% -7px/58px auto repeat-x,url(img/saten.webp) 50% 50%/100% 100%;box-shadow:0 0 0 2px #2a2320}
+.seda::after{content:"";position:absolute;inset:0;box-shadow:inset 0 14px 22px #0b070dd0,inset 0 0 18px #0b070dcc}
+.tapa{inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.8s cubic-bezier(.45,.05,.3,1);transform:rotateX(0)}
+.abierta .tapa{transform:rotateX(130deg)}
+.tapa>div{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dentro{transform:rotateX(180deg)}
+.dentro .seda{background:url(img/saten.webp) 50% 50%/100% 100%;filter:brightness(.8)}
+.titulo{inset:0;text-align:center;font:400 43px/1 UnifrakturMaguntia,"Old English Text MT",serif;color:#e2d8c8;text-shadow:0 1px 0 #000,0 -1px 1px #0008}
+.titulo b,.titulo i{left:33%;width:34.6%;font-weight:400;white-space:nowrap}
+.titulo b:nth-child(1){top:23%}.titulo b:nth-child(2){top:63%}
+.titulo i{top:80%;font:italic 600 14.5px/1 "Cormorant Garamond",Garamond,serif;color:#bdb6a8;letter-spacing:.02em}
+.velo{inset:-900px;background:#0d0a11;opacity:0;transition:opacity 1s;pointer-events:none}
+.nucleo .velo{opacity:.9}
+.varita{left:105px;top:521px;width:690px;height:89.7px;transform-origin:45% 50%;transform:rotate(-6deg);transition:transform 1.4s cubic-bezier(.3,1.3,.5,1),opacity .5s;opacity:0}
+.abierta .varita{opacity:1;transition-delay:.6s}
+.flota{inset:0}
+.abierta .flota{animation:flota 6s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-7px) rotate(.5deg)}}
+.cerca-cam .flota{animation-duration:9s}
+.luna .varita,.exceso .varita{transform:translate(-20px,-34px) rotate(-17deg) scale(.94);transition-delay:0s}
+.exceso .flota{animation:tembleque .08s linear infinite alternate}@keyframes tembleque{from{transform:translate(-2.5px,2px) rotate(-.6deg)}to{transform:translate(2.5px,-2px) rotate(.6deg)}}
+.palo{left:0;top:0;width:690px;height:89.7px;transition:opacity .6s}
+#hd,.escama{opacity:0}.cerca #hd{opacity:1}.nucleo .escama{opacity:1}.abierta .varita{cursor:grab}
+.som{filter:brightness(0) blur(6px);opacity:.42;transform:translate(7px,20px)}
+.nucleo .madera,.nucleo #fil{opacity:0}.nucleo .som{opacity:0}
+.escama{filter:drop-shadow(0 0 6px #a9d9bb88)}
+.nucleo .escama{animation:late 3.4s ease-in-out infinite}@keyframes late{50%{filter:drop-shadow(0 0 15px #c3b5ec)}}
+#fil{--m:radial-gradient(circle at 20.6% 66%,#000 calc(var(--r,-60)*1px),#0000 calc(var(--r,-60)*1px + 46px));-webkit-mask:var(--m);mask:var(--m);transition:none}
+.sangre #fil,.encaje #fil{animation:pulso 1.7s ease-in-out infinite}@keyframes pulso{12%{filter:brightness(1.25) drop-shadow(0 0 3px #8c0a20)}28%{filter:none}40%{filter:brightness(1.12)}60%{filter:none}}
+.aguja{left:20.6%;top:69.5%;width:1px;height:1px}.punta{left:98.2%;top:17%;width:1px;height:1px}
+#pol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mando{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 14px}
+.mando p{flex:1 0 100%;margin:2px 0 6px;text-align:center;font:italic 600 21px/1.35 "Cormorant Garamond",Garamond,serif;min-height:1.35em;text-shadow:0 1px 6px #17151c}
+.mando button{position:relative;overflow:hidden;min-height:46px;padding:0 17px;border:1px solid #a7aaa566;border-radius:2px;background:var(--ciruela);color:#e4dacb;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mando button:hover{background:#463548}
+.mando button[aria-pressed=true]{background:var(--marfil);color:var(--negro);border-color:var(--marfil)}
+.mando .hold{background:#6d1f31;border-color:#b98a90}.mando .hold:hover{background:#7d2539}
+.hold i{position:absolute;inset:0;background:#b3203f;transform:scaleX(0);transform-origin:0 0}.hold.act i{transform:scaleX(min(var(--c,0),1))}.hold span{position:relative}
+#ficha{position:relative;background:#dfd4c4 url(img/papel.webp) 0 0/900px;padding:150px max(8vw,40px) 40px}
+#ficha::before{content:"";position:absolute;inset:12px;border:11px solid #1c181d;pointer-events:none;z-index:1}
+#ficha::after{content:"";position:absolute;left:23px;right:23px;top:20px;height:104px;background:url(img/encaje.webp) 50% 0/auto 104px repeat-x;pointer-events:none}
+#ficha>*{max-width:560px;margin-inline:auto}
+@media(min-width:960px){#ficha{padding-inline:56px;box-shadow:inset 16px 0 24px -14px #17151ccc}}
+h1{font:400 clamp(42px,4vw,56px)/1.02 UnifrakturMaguntia,"Old English Text MT",serif;margin:0 0 24px;color:var(--negro);text-align:center}
+#ficha p{margin:0 0 17px}
+#ficha .carta p:first-of-type::first-letter{font:400 62px/.8 UnifrakturMaguntia,serif;float:left;margin:7px 8px 0 0;color:#6d1f31}
+#ficha p a{color:#6d1f31;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+#ficha p a:hover,#ficha p a[aria-current]{background:#54202f;color:#efe6d8;text-decoration:none;box-shadow:0 0 0 3px #54202f}
+#ficha :focus-visible{outline-color:#54202f}
+figure{margin:30px 0 18px}figure img{display:block;width:100%;max-width:440px;margin:auto;height:auto;mix-blend-mode:multiply}
+figcaption{text-align:center;font:italic 600 17px/1.3 "Cormorant Garamond",Garamond,serif;margin-top:12px;color:#4b3f48}
+details{font-size:13px;line-height:1.6}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;justify-content:center}
+details ul{margin:0 0 14px;padding:0;list-style:none}details li{margin:6px 0}details a{color:#6d1f31}
+@media(max-width:959px){.fondo{background:linear-gradient(#17151c00 34%,#17151c 60%),url(img/abadia.webp) 50% 0/cover}.mando p{min-height:2.7em;font-size:19px;display:grid;place-items:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="escena" aria-label="La varita en su caja">
+<div class="fondo"></div>
+<div class="marco" id="marco"><div class="lienzo"><canvas id="luna" width="300" height="300"></canvas><div class="camara" id="cam">
+<div class="caja"><div class="sombra"></div><div class="frente"></div><div class="base"><div class="seda"></div></div>
+<div class="tapa"><div class="fuera"><div class="titulo"><b>La Varita</b><b>de Robin</b><i lang="en">A House That Never Forgets</i></div></div><div class="dentro"><div class="seda"></div></div></div></div>
+<div class="velo"></div>
+<div class="varita" role="img" aria-label="Varita de rosal lacada en negro mate, con espinas a lo largo del cuerpo, la punta curvada, una espina chica en la empuñadura y una rosa púrpura cerrada cerca de la base"><div class="flota" id="flota">
+<img class="palo som" src="img/v00.webp" alt=""><img class="palo escama" src="img/nucleo.webp" alt=""><canvas class="palo madera" id="v3" width="1800" height="234"></canvas><img class="palo madera" id="hd" alt=""><img class="palo" id="fil" src="img/filigrana.webp" alt=""><div class="aguja"></div><div class="punta"></div></div></div>
+</div></div><canvas id="pol"></canvas></div>
+<div class="mando"><p id="voz" role="status"></p><button id="caja">Abrir la caja</button><button id="nucleo" aria-pressed="false">Ver el núcleo</button><button class="hold" data-t="sangre"><i></i><span>Apretar la empuñadura</span></button><button class="hold" data-t="luna"><i></i><span>Conjurar</span></button><button id="sonido" aria-pressed="true">Sonido</button></div>
+</section>
+<section id="ficha"><div class="carta"><h1>La Varita<br>de Robin</h1>
+<p>Tu varita mide 27 ½ centímetros. Está hecha de madera de rosal y contiene como núcleo <a href="#escena" data-f="nucleo">una escama de polilla lunar</a>. Es de peso medio y posee una flexibilidad moderada, aunque su comportamiento resulta difícil de predecir debido a lo poco que se conoce sobre las propiedades mágicas de esta madera. Su diseño es ligeramente curvado y tal vez algo recargado, con una apariencia tan hermosa como inquietante.</p>
+<p>La madera de rosal es un material poco común en la fabricación de varitas, no porque escaseen los rosales, sino por la dificultad de encontrar ejemplares cuya madera reúna las condiciones necesarias para este propósito. La mayoría de los rosales no llegan a desarrollar las propiedades adecuadas y aquellos que sí lo hacen suelen ser demasiado pequeños, frágiles o irregulares para obtener una pieza aprovechable. Por este motivo, existen pocos registros sobre sus características y apenas hay consenso acerca de qué clase de magos pueden establecer una buena conexión con ella. Sus propiedades siguen siendo, en gran medida, un misterio, algo que ha despertado el interés de algunos fabricantes dispuestos a explorar posibilidades que otros prefieren descartar.</p>
+<p>La madera está lacada en negro mate y se curva suavemente cerca del extremo. <a href="#escena" data-f="madera">Las espinas originales del rosal</a> se mantienen a lo largo de casi todo el cuerpo, integradas en el diseño como parte de su estructura, mientras que la empuñadura ha sido cuidadosamente despejada para permitir un agarre firme. <a href="#escena" data-f="espina">Solo una espina permanece en esta última</a>, pequeña y discretamente orientada hacia la palma. Si quien la empuña aprieta demasiado, la punta puede atravesar la piel y provocar una pequeña herida. La varita absorbe entonces la gota de sangre, que desaparece al entrar en contacto con la madera. No parece necesitarla para funcionar, pero el fenómeno se repite con suficiente regularidad como para que los fabricantes que conocen esta variedad lo consideren una peculiaridad propia de la pieza. En ese momento, <a href="#escena" data-f="encaje">unas filigranas de color carmesí similares a encaje</a> recorren todo el canalizador. Cerca de la base, <a href="#escena" data-f="rosa">una pequeña rosa púrpura de pétalos cerrados</a> completa la ornamentación.</p>
+<p>La escama de polilla lunar procede de una especie mágica extremadamente infrecuente, cuya vida transcurre en un periodo breve y cuya existencia está estrechamente ligada a los ciclos nocturnos. Como núcleo de varita, se asocia con una magia sensible a las circunstancias, capaz de responder a variaciones que otros núcleos apenas perciben. La escama parece manifestar una afinidad especial con las emociones intensas y los impulsos difíciles de contener. Los sentimientos de quien la empuña pueden alterar la naturaleza de los hechizos, dotándolos de una fuerza inesperada o prolongando sus efectos más allá de lo previsto. Sin embargo, cuando esa intensidad desborda su capacidad de concentración, los hechizos pueden volverse inestables o escapar parcialmente a su control.</p>
+<p>La combinación de ambas partes convierte a esta varita en una pieza tan prometedora como imprevisible. La madera de rosal ofrece un campo de estudio casi inexplorado, mientras que la escama lunar responde a una forma de magia que parece alcanzar su mayor expresión en los momentos más intensos y fugaces. Su afinidad con los rituales complejos y las prácticas ocultistas todavía no está bien documentada, aunque los pocos registros existentes sugieren que puede desenvolverse especialmente bien en hechizos que requieren una comprensión minuciosa de sus componentes. No es necesariamente más poderosa que otras varitas, pero sus particularidades podrían permitirle alcanzar resultados poco habituales en manos de alguien dispuesto a experimentar con sus límites.</p></div>
+<figure><img src="img/lamina.webp" width="610" height="492" alt="Grabado antiguo coloreado de una polilla luna con las alas abiertas y dos colas largas"><figcaption>Polilla luna, lámina de Pieter Cramer, siglo XVIII</figcaption></figure>
+<details><summary>Créditos de las imágenes</summary><ul id="cred"></ul></details>
+</section></main>
+<script>
+{
+const $=i=>document.getElementById(i),raiz=$('escena'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,voz=t=>{$('voz').textContent=t};
+const F='https://commons.wikimedia.org/wiki/File:';
+$('cred').innerHTML=[
+['Fondo: Caspar David Friedrich, Abadía en el robledal','Caspar_David_Friedrich_-_Abtei_im_Eichwald_-_Google_Art_Project.jpg','dominio público'],
+['Caja: cofre de ébano y camafeos de R. & S. Garrard, The Met','Casket_MET_SF2007_214_img1.jpg','CC0'],
+['Encaje: abanico de Chantilly negro','Dentelle_de_Chantilly_noire,_EV0408(2).jpg','CC0'],
+['Polillas en vuelo: George Shaw, The Naturalist’s Miscellany, versión de rawpixel','Illustration_from_The_Naturalist’s_Miscellany_by_George_Shaw,_digitally_enhanced_by_rawpixel-com_28.jpg','CC BY-SA 4.0; el recorte retocado se comparte con la misma licencia'],
+['Lámina: Cramer y Stoll, De uitlandsche kapellen, lámina 2','Cramer&Stoll-uitlandsche_kapellen_vol._1-_plate_002.jpg','dominio público'],
+['Papel: sobre de luto antiguo','Briefkuvert-mit-Trauerrand-Rückseite.jpg','dominio público'],
+['Luna: NASA, Lunar Reconnaissance Orbiter','Moon_nearside_LRO.jpg','dominio público']
+].map(([n,u,a])=>`<li><a href="${F+encodeURIComponent(u)}">${n}</a>: ${a}</li>`).join('')+'<li>La varita y el satén están modelados en 3D con Blender. Las fotos y pinturas están recortadas y retocadas de color.</li>';
+
+let W=1,H=1,dp=1,ps=[],bichos=[];
+const cv=$('pol'),cx=cv.getContext('2d');
+new ResizeObserver(()=>{const b=$('marco').getBoundingClientRect();W=b.width;H=b.height;dp=Math.min(devicePixelRatio,2);cv.width=W*dp;cv.height=H*dp;$('marco').style.setProperty('--e',W/900)}).observe($('marco'));
+const az=(a,b)=>a+Math.random()*(b-a),una=a=>a[Math.floor(Math.random()*a.length)],lim=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const lugar=c=>{const b=document.querySelector(c).getBoundingClientRect(),m=$('marco').getBoundingClientRect();return[b.left-m.left,b.top-m.top]};
+
+/* luna: la fase crece mientras se sostiene el hechizo */
+const lu=$('luna').getContext('2d'),fl=new Image,tmp=document.createElement('canvas');tmp.width=tmp.height=300;const tc=tmp.getContext('2d');let fase=-1,rojo=-1;fl.src='img/luna.webp';fl.onload=()=>{fase=-1};
+const pintaLuna=(k,ro)=>{if(Math.abs(k-fase)<.004&&Math.abs(ro-rojo)<.01||!fl.naturalWidth)return;fase=k;rojo=ro;
+ tc.globalCompositeOperation='copy';tc.filter='blur(3px)';tc.fillStyle='#000';tc.beginPath();tc.arc(150,150,149,-Math.PI/2,Math.PI/2);const x=149*(1-2*k);tc.ellipse(150,150,Math.abs(x),149,0,Math.PI/2,Math.PI*1.5,x>0);tc.fill();tc.filter='none';
+ tc.globalCompositeOperation='source-in';tc.drawImage(fl,0,0);lu.clearRect(0,0,300,300);lu.globalAlpha=.10+.05*k;lu.drawImage(fl,0,0);lu.globalAlpha=1;lu.drawImage(tmp,0,0);
+ if(ro>0){lu.globalCompositeOperation='source-atop';lu.fillStyle=`rgba(150,8,34,${ro*.62})`;lu.fillRect(0,0,300,300);lu.globalCompositeOperation='source-over'}
+ $('luna').style.filter=`drop-shadow(0 0 ${6+k*26}px ${ro>.3?'#a3142e':'#d9e4dcaa'})`};
+
+/* polillas: dos mitades de la misma lámina que baten sobre el eje del cuerpo */
+const po=new Image,sp=[document.createElement('canvas'),document.createElement('canvas')];po.src='img/polilla.webp';po.onload=()=>sp.forEach((c,i)=>{c.width=260;c.height=Math.round(260*po.naturalHeight/po.naturalWidth);const g=c.getContext('2d');g.drawImage(po,0,0,c.width,c.height);if(i){g.globalCompositeOperation='source-atop';g.globalCompositeOperation='multiply';g.fillStyle='#a02f4c';g.fillRect(0,0,260,c.height);g.globalCompositeOperation='destination-in';g.drawImage(po,0,0,c.width,c.height)}});
+const polilla=(b,al)=>{const c=sp[b.r?1:0];if(!c.width||c.width!=260)return;const s=b.s/260,f=.22+.78*Math.abs(Math.cos(b.ala)),h=c.height;cx.save();cx.globalAlpha=al;cx.translate(b.x,b.y);cx.rotate(b.g);cx.scale(s,s);cx.shadowColor='#0b070d88';cx.shadowBlur=5*dp;cx.shadowOffsetY=3*dp;
+ for(const l of[-1,1]){cx.save();cx.scale(f,1);l<0?cx.drawImage(c,0,0,130,h,-130,-h*.32,130,h):cx.drawImage(c,130,0,130,h,0,-h*.32,130,h);cx.restore()}
+ cx.drawImage(c,119,0,22,h*.56,-11,-h*.32,22,h*.56);cx.restore()};
+const brillo=(a,b)=>{const z=document.createElement('canvas');z.width=z.height=64;const g=z.getContext('2d'),q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,a);q.addColorStop(.3,b+'aa');q.addColorStop(1,b+'00');g.fillStyle=q;g.fillRect(0,0,64,64);return z};
+const im={polvo:brillo('#f2f6e6','#a9d2ae'),lila:brillo('#efe9ff','#a398c6'),brasa:brillo('#ff8a92','#a3142e')};
+const suelta=(x,y,f,s,ns,vida=2)=>{if(quieto||ps.length>500)return;const a=az(0,6.28),v=az(.2,1)*f;ps.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:s*az(.5,1.3),t:0,m:vida*az(.7,1.3),i:una(ns)})};
+
+/* sonido: órgano apagado, latido y aleteo */
+let ac,sonar=true;const audio=()=>{if(!sonar)return null;try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();return ac}catch{return null}};
+const organo=(f,cu,dur,vol)=>{const a=audio();if(!a)return;const t=a.currentTime+cu,g=a.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.35);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);g.connect(a.destination);[[1,1],[2,.45],[3,.16],[4,.10]].forEach(([n,v])=>{const o=a.createOscillator(),h=a.createGain();o.frequency.value=f*n;o.detune.value=az(-5,5);h.gain.value=v;o.connect(h).connect(g);o.start(t);o.stop(t+dur+.05)})};
+const latido=(cu,vol=.5)=>{const a=audio();if(!a)return;[0,.24].forEach((d,i)=>{const t=a.currentTime+cu+d,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(i?64:78,t);o.frequency.exponentialRampToValueAtTime(34,t+.16);g.gain.setValueAtTime(vol*(i?.7:1),t);g.gain.exponentialRampToValueAtTime(.0001,t+.24);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.26)})};
+const aleteo=(cu,dur,vel,vol)=>{const a=audio();if(!a)return;const sr=a.sampleRate,n=Math.floor(sr*dur),b=a.createBuffer(1,n,sr),d=b.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=.93*l+.07*(Math.random()*2-1);const q=i/n;d[i]=l*4*Math.pow(Math.abs(Math.sin(i/sr*vel*Math.PI*(1+.15*Math.sin(i/sr*2.3)))),3)*Math.min(1,q*8)*(1-q)}const s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=vol;s.connect(g).connect(a.destination);s.start(a.currentTime+cu)};
+
+let ini=0,tipo='',abierta=false,foco='todo',carga=0,sost=false,fin=0,desde=0,r=-60,gota=0;const guia='Arrastrala para girarla. Mantené apretado un botón rojo para usarla.';
+const cls=(c,v)=>raiz.classList.toggle(c,v);
+const pos=(fx,fy)=>{const a=6*Math.PI/180,dx=(fx-.45)*690,dy=(fy-.5)*89.7;return[415.5+dx*Math.cos(a)+dy*Math.sin(a),565.9-dx*Math.sin(a)+dy*Math.cos(a)]};
+const FO={todo:[450,395,1],espina:[...pos(.206,.62),3.6],rosa:[...pos(.10,.40),3.9],madera:[...pos(.60,.45),2.1],nucleo:[...pos(.20,.5),2.7],encaje:[...pos(.27,.5),2.5]};
+const camara=f=>{const z=FO[f],todo=f=='todo';$('cam').style.transform=`translate(${450-z[0]*z[2]}px,${395-z[1]*z[2]}px) scale(${z[2]})`;cls('cerca-cam',!todo);$('marco').style.overflow=todo?'visible':'hidden';$('marco').style.boxShadow=todo?'none':'0 0 0 2px #77704e,0 14px 40px #000a'};
+const pinta=()=>{cls('abierta',abierta);cls('nucleo',foco=='nucleo');cls('encaje',foco=='encaje');cls('cerca',false);$('caja').textContent=abierta?'Cerrar la caja':'Abrir la caja';$('nucleo').setAttribute('aria-pressed',foco=='nucleo');$('nucleo').textContent=foco=='nucleo'?'Ver entera':'Ver el núcleo';camara(foco);
+ document.querySelectorAll('[data-f]').forEach(a=>a.dataset.f==foco?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const apaga=()=>{if(tipo){cls(tipo,false);tipo='';fin=0;for(const b of bichos)b.m=Math.min(b.m,b.t+.8)}};
+const abrir=v=>{abierta=v;if(!v){foco='todo';apaga()}else organo(73.4,.1,2.6,.05);voz(v?guia:'Tu varita está guardada.');pinta()};
+const enfocar=f=>{if(!['nucleo','todo'].includes(f)){if(!$('hd').src)$('hd').src='img/varita.webp';ang=Math.round(ang/NV)*NV;vel=0;setTimeout(()=>{if(foco==f&&$('hd').complete)cls('cerca',true)},1200)}if(!abierta)abrir(true);apaga();foco=f;voz({todo:guia,nucleo:'La escama de polilla lunar. Responde a lo que sentís.',madera:'Las espinas son las del rosal. Nadie se las quitó.',espina:'La única espina de la empuñadura mira hacia tu palma.',encaje:'Encaje carmesí: solo aparece después de la sangre.',rosa:'Una rosa púrpura que nunca terminó de abrirse.'}[f]);pinta()};
+$('caja').onclick=()=>abrir(!abierta);$('nucleo').onclick=()=>enfocar(foco=='nucleo'?'todo':'nucleo');
+document.querySelectorAll('[data-f]').forEach(a=>a.onclick=e=>{e.preventDefault();enfocar(foco==a.dataset.f?'todo':a.dataset.f);raiz.scrollIntoView({behavior:quieto?'auto':'smooth',block:'nearest'})});
+$('sonido').onclick=()=>{sonar=!sonar;if(!sonar&&ac)ac.suspend();$('sonido').setAttribute('aria-pressed',sonar);$('sonido').textContent=sonar?'Sonido':'Sin sonido'};
+
+let boton=null,avisada=false;
+const emp=b=>{if(sost)return;boton=b;if(!abierta)abrir(true);apaga();foco='todo';pinta();document.querySelectorAll('.hold').forEach(x=>x.classList.toggle('act',x==b));sost=true;avisada=false;carga=0;ini=performance.now();
+ if(b.dataset.t=='sangre'){camara('espina');voz('Más fuerte…');latido(0,.35);latido(.9,.5)}else{voz('Dejá que crezca la luna. Soltá cuando esté llena.');organo(110,0,3.6,.05);organo(130.8,.5,3.2,.04)}};
+const solt=()=>{if(!sost)return;if(boton.dataset.t=='luna'&&carga>=1){logra('luna');return}sost=false;camara('todo');organo(69.3,0,1.6,.06);voz(boton.dataset.t=='sangre'?'La espina apenas te rozó. No hay sangre, no hay encaje.':'Faltó intensidad. La polilla no llegó a nacer.')};
+const logra=t=>{const ah=performance.now();sost=false;tipo=t;desde=ah;cls(t,true);
+ if(t=='sangre'){fin=ah+11000;gota=1;voz('La madera absorbió la gota.');setTimeout(()=>{if(tipo=='sangre'){camara('todo');voz('El encaje carmesí recorre toda la varita.')}},1700);for(let i=0;i<6;i++)latido(.2+i*1.7,.5);organo(73.4,.6,7,.05);organo(87.3,1.2,6.4,.04);organo(110,1.8,5.8,.04)}
+ if(t=='luna'){fin=ah+10000;voz('Hechizo dominado: las polillas te obedecen.');[110,130.8,164.8,220].forEach((f,i)=>organo(f,i*.3,7,.035));aleteo(0,8,9,.35);const[x,y]=lugar('.punta');for(let i=0;i<7;i++)bichos.push({x,y,s:W*az(.075,.12),ala:az(0,3),g:0,t:-i*.28,m:9.2,k:i,r:0,v:az(9,12)})}
+ if(t=='exceso'){fin=ah+8500;voz('La emoción te desbordó: el hechizo se escapó de tu control.');[103.8,110,155.6,164.8,233].forEach((f,i)=>organo(f,i*.05,5.5,.045));aleteo(0,7.5,17,.8);const[x,y]=lugar('.punta');for(let i=0;i<(quieto?12:46);i++){const a=az(0,6.28),v=az(.25,.75)*W;bichos.push({x,y,s:W*az(.05,.17),ala:az(0,3),g:a,t:-i*.035,m:az(4.5,8),r:Math.random()<.62,v:az(17,26),loco:1,vx:Math.cos(a)*v,vy:Math.sin(a)*v})}}};
+document.querySelectorAll('.hold').forEach(co=>{co.addEventListener('pointerdown',e=>{if(e.button)return;try{co.setPointerCapture(e.pointerId)}catch{}emp(co)});['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>co.addEventListener(n,()=>{if(boton==co)solt()}));co.addEventListener('contextmenu',e=>e.preventDefault());
+co.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)emp(co)}});co.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')solt()})});
+$('marco').addEventListener('click',()=>{if(!abierta)abrir(true)});
+
+/* varita: 36 vistas renderizadas en Blender, mezcladas para que gire suave */
+const NV=36,vv=Array.from({length:NV},(_,i)=>{const m=new Image;m.src=`img/v${String(i).padStart(2,'0')}.webp`;return m}),vc=$('v3').getContext('2d');let ang=0,vel=0,ult=-1,arr=null;
+const gira=()=>{const q=((ang%NV)+NV)%NV;if(Math.abs(q-ult)<.004)return;const a=Math.floor(q),f=q-a,A=vv[a],B=vv[(a+1)%NV];if(!A.complete||!A.naturalWidth)return;ult=q;vc.globalCompositeOperation='copy';vc.globalAlpha=1;vc.drawImage(A,0,0,1800,234);if(f>.01&&B.complete&&B.naturalWidth){vc.globalCompositeOperation='source-atop';vc.globalAlpha=f;vc.drawImage(B,0,0,1800,234)}};
+const fija=()=>foco!='todo'||tipo=='sangre'||r>-55||sost&&boton.dataset.t=='sangre';
+const mc=$('marco');mc.addEventListener('pointerdown',e=>{if(!abierta||fija())return;arr=[e.clientX,e.clientY];try{mc.setPointerCapture(e.pointerId)}catch{}});
+mc.addEventListener('pointermove',e=>{if(!arr)return;const d=(e.clientY-arr[1])*(e.pointerType=='touch'?0:1)+(e.clientX-arr[0])*.7;arr=[e.clientX,e.clientY];vel=-d*36/(W*.22);ang+=vel});['pointerup','pointercancel'].forEach(n=>mc.addEventListener(n,()=>{arr=null}));
+
+let ant=performance.now(),fa=.06,ro=0;
+function paso(ah){requestAnimationFrame(paso);const dt=Math.min(.05,(ah-ant)/1000);ant=ah;const T=sost?boton.dataset.t:'';
+ if(sost){carga=(ah-ini)/(T=='luna'?1700:2100);if(T=='sangre'&&carga>=1)logra('sangre');else if(T=='luna'){if(carga>=1&&!avisada){avisada=true;voz('Luna llena. ¡Soltá ahora!')}if(carga>=2.1)logra('exceso')}}
+ raiz.style.setProperty('--c',sost?carga:0);
+ $('flota').style.translate=sost&&!quieto?`${(Math.random()-.5)*3*Math.max(0,carga-.5)}px ${(Math.random()-.5)*3*Math.max(0,carga-.5)}px`:'';
+ if(!arr){vel*=Math.exp(-dt*4);ang+=vel*dt*30;if(fija()){const m=Math.round(ang/NV)*NV;ang+=(m-ang)*(quieto?1:1-Math.exp(-dt*6))}else if(abierta&&!quieto)ang+=dt*1.3}
+ gira();
+ /* fase lunar */
+ const kf=T=='luna'?lim(carga):(tipo=='luna'||tipo=='exceso')?1:.06,kr=T=='luna'?lim(carga-1.05):tipo=='exceso'?1:0;fa+=(kf-fa)*(T=='luna'?1:1-Math.exp(-dt*2));ro+=(kr-ro)*(1-Math.exp(-dt*5));pintaLuna(fa,ro);
+ /* encaje: nace en la espina */
+ const rm=(tipo=='sangre'&&ah-desde>650&&fin-ah>1500)||foco=='encaje'?620:-60;r+=lim(rm-r,-dt*520,dt*(foco=='encaje'?520:210));if(quieto)r=rm;$('fil').style.setProperty('--r',r.toFixed(1));
+ if(fin&&ah>fin){apaga();voz(guia)}
+ cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,W,H);
+ /* gota */
+ const g=T=='sangre'?lim((carga-.45)/.55):tipo=='sangre'?lim(1-(ah-desde)/650):0;if(g>0){const[x,y]=lugar('.aguja'),u=W/900,s=u*12*Math.sqrt(g),yy=y+s*.9-(tipo=='sangre'?(1-g)*u*16:0);const q=cx.createRadialGradient(x-s*.3,yy+s*.1,s*.1,x,yy+s*.2,s*1.5);q.addColorStop(0,'#d8304a');q.addColorStop(.35,'#9a0d24');q.addColorStop(1,'#3d020d');cx.fillStyle=q;cx.beginPath();cx.moveTo(x,yy-s*1.7);cx.bezierCurveTo(x+s*.25,yy-s*.8,x+s,yy-s*.35,x+s,yy+s*.3);cx.arc(x,yy+s*.3,s,0,Math.PI);cx.bezierCurveTo(x-s,yy-s*.35,x-s*.25,yy-s*.8,x,yy-s*1.7);cx.fill();cx.fillStyle='#ffd9dcbb';cx.beginPath();cx.ellipse(x-s*.38,yy+s*.05,s*.16,s*.3,.5,0,7);cx.fill()}
+ if(T=='luna'&&Math.random()<.5){const[x,y]=lugar('.punta');suelta(x,y,W*.05,W*.014,carga>1.1?['brasa']:['polvo','lila'],1.1)}
+ if(tipo=='sangre'&&r>0&&r<600&&!quieto){const a=lugar('.aguja'),b=lugar('.punta'),q=lim(r/545);suelta(a[0]+(b[0]-a[0])*q,a[1]+(b[1]-a[1])*q,W*.03,W*.011,['brasa'],.9)}
+ ps=ps.filter(p=>(p.t+=dt)<p.m);cx.globalCompositeOperation='lighter';for(const p of ps){p.vx*=1-dt*1.5;p.vy=p.vy*(1-dt*1.5)+W*.03*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const k=p.t/p.m,s=p.s*(1-k*.5);cx.globalAlpha=(1-k)*.8;cx.drawImage(im[p.i],p.x-s/2,p.y-s/2,s,s)}cx.globalAlpha=1;cx.globalCompositeOperation='source-over'
+ /* polillas */
+ bichos=bichos.filter(b=>(b.t+=dt)<b.m);const[lx,ly]=[715/900*W,115/900*W];
+ for(const b of bichos){if(b.t<0)continue;b.ala+=dt*b.v;
+  if(b.loco){b.vx+=az(-1,1)*W*5*dt;b.vy+=az(-1,1)*W*5*dt;const v=Math.hypot(b.vx,b.vy),mx=W*.75;if(v>mx){b.vx*=mx/v;b.vy*=mx/v}if(b.x<W*.04)b.vx=Math.abs(b.vx);if(b.x>W*.96)b.vx=-Math.abs(b.vx);if(b.y<H*.05)b.vy=Math.abs(b.vy);if(b.y>H*.92)b.vy=-Math.abs(b.vy);b.x+=b.vx*dt;b.y+=b.vy*dt;const o=Math.atan2(b.vx,-b.vy);b.g+=Math.atan2(Math.sin(o-b.g),Math.cos(o-b.g))*(1-Math.exp(-dt*6))}
+  else{const a=b.t*.85+b.k*.9,rx=W*(.12+.013*b.k),q=1-Math.exp(-dt*2.4),nx=lx-W*.05+Math.cos(a)*rx,ny=ly+W*.06+Math.sin(a)*rx*.58,ox=b.x,oy=b.y;b.x+=(nx-b.x)*q;b.y+=(ny-b.y)*q+Math.sin(b.ala)*W*.0012;const o=Math.atan2(b.x-ox,-(b.y-oy));b.g+=Math.atan2(Math.sin(o-b.g),Math.cos(o-b.g))*(1-Math.exp(-dt*5))}
+  const f=lim(b.t*2.5)*lim((b.m-b.t)/.8);if(Math.random()<.18||b.m-b.t<.8)suelta(b.x,b.y,W*.03,W*.010,b.r?['brasa']:['polvo','lila'],1.5);polilla(b,f)}}
+requestAnimationFrame(paso);pinta();voz('Tu varita está guardada.');setTimeout(()=>{if(!abierta)abrir(true)},quieto?0:1700);
+}
+</script></body></html>
