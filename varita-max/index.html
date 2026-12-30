@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>La Varita de Max</title>
+<meta name="description" content="Varita de serbal de treinta centímetros y medio, con vendas de boxeo talladas en la empuñadura. Núcleo: nervio de graphorn.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/besley@6/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/besley@6/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/besley@6/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/league-gothic@6/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/libre-caslon-text@6/400.css">
+<style>
+:root{--papel:#e9d3ab;--tinta:#241612;--rojo:#94201a;--ocre:#d0a765;--noche:#171012}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--tinta);color-scheme:light;font:400 16px/1.8 "Libre Caslon Text",Georgia,serif;overflow-x:clip;background:var(--noche)}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:3px}
+button{font:600 15px/1 "Besley",Georgia,serif}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.75fr) minmax(380px,1fr);min-height:100%}}
+#escena{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding-bottom:12px;background:var(--noche)}
+.marco{position:relative;width:100%;aspect-ratio:900/790;touch-action:pan-y}
+@media(min-width:960px){#escena{position:sticky;top:0;height:100svh;min-height:520px}.marco{max-width:calc((100svh - 130px)*1.139);margin-inline:auto}}
+.lienzo{position:absolute;left:0;top:0;width:900px;height:790px;transform-origin:0 0;transform:scale(var(--e,.4))}
+.camara{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.3,.8,.3,1);transform-origin:0 0}
+.sac{position:absolute;inset:0}
+.camara *{position:absolute}
+.camara .sac{position:absolute}
+.fondo{left:-450px;top:-345px;width:1800px;height:1200px}
+.velo{inset:-600px -900px;pointer-events:none;background:#0d0a12;opacity:calc(var(--g,0)*.62)}
+.leon{left:26px;top:-4px;width:176px;opacity:.36;pointer-events:none;transition:opacity .6s}
+.leon,.leon2{filter:drop-shadow(0 0 6px #ffcf8a80)}
+.leon2{left:96px;top:14px;width:700px;pointer-events:none;opacity:0;-webkit-mask:linear-gradient(90deg,#000 calc(var(--q,0)*130% - 30%),#0000 calc(var(--q,0)*130%));mask:linear-gradient(90deg,#000 calc(var(--q,0)*130% - 30%),#0000 calc(var(--q,0)*130%))}
+.muro{left:-1175px;top:546px;width:3500px;height:520px;background:url(img/muro.webp) 50% 0/2100px auto repeat-x}
+.muro::after{content:"";position:absolute;inset:0 0 auto;height:70px;background:linear-gradient(#0000,#0b060688 14px,#0b060600)}
+/* casillero */
+.pz{transition:opacity .5s}
+.enval .pz,.cerca-cam .guantes,.cerca-cam .perro,.cerca-cam .puerta{opacity:0!important;pointer-events:none!important}
+.casi{left:5px;top:275px;width:890px;height:310px;filter:drop-shadow(10px 16px 12px #08040490)}
+.casi img,.hoj img{left:0;top:0;width:100%;height:100%}
+.puerta{left:5px;top:275px;width:890px;height:310px;z-index:5;perspective:2600px;perspective-origin:50% 40%;pointer-events:none}
+.hoj{inset:0;transform-origin:50% 6.5%;transition:transform .75s cubic-bezier(.2,.9,.3,1.12);backface-visibility:hidden}
+.hoj.f{transform:rotateX(0deg)}.hoj.d{transform:rotateX(0deg) translateY(87%) rotateX(180deg)}
+.abierta .hoj.f{transform:rotateX(124deg)}.abierta .hoj.d{transform:rotateX(124deg) translateY(87%) rotateX(180deg)}
+.puerta{transform-origin:12% 6%;transition:transform .5s cubic-bezier(.4,1.8,.6,1),opacity .5s}
+.floja .puerta{transform:rotate(4.2deg) translateY(4px)}
+.ab{inset:0;opacity:0;background:url(img/golpeada.webp) 0 0/100% 100%}
+.ab1{-webkit-mask:radial-gradient(ellipse 13% 34% at 32.6% 36.5%,#000 62%,#0000);mask:radial-gradient(ellipse 13% 34% at 32.6% 36.5%,#000 62%,#0000)}
+.ab2{-webkit-mask:radial-gradient(ellipse 14% 36% at 68.2% 62.3%,#000 62%,#0000);mask:radial-gradient(ellipse 14% 36% at 68.2% 62.3%,#000 62%,#0000)}
+.ab3{-webkit-mask:radial-gradient(ellipse 12% 28% at 52% 30%,#000 62%,#0000);mask:radial-gradient(ellipse 12% 28% at 52% 30%,#000 62%,#0000)}
+.g1 .ab1,.g2 .ab2,.g3 .ab3{opacity:1}
+/* guantes y perros */
+.guantes{left:10px;top:524px;width:172px;z-index:6;padding:0;border:0;background:none;cursor:pointer;transform-origin:41% 1%}
+.guantes img,.perro img{position:static;display:block;width:100%}
+.perro{padding:0;border:0;background:none;cursor:pointer;z-index:6;transition:transform .9s cubic-bezier(.3,1.1,.5,1),opacity .5s,filter .6s;filter:drop-shadow(-6px 6px 8px #08040490)}
+.papo{left:560px;top:588px;width:238px}.papi{left:718px;top:566px;width:206px;z-index:7}
+.enval .papo{transform:translate(-262px,-6px) scale(1.12)}.enval .papi{transform:translate(-268px,0) scale(1.12)}
+.ladra img{animation:ladra .34s cubic-bezier(.3,.6,.5,1) 2}@keyframes ladra{35%{transform:translateY(-13px) rotate(-3deg)}70%{transform:translateY(2px) rotate(1deg)}}
+/* varita */
+.varita{left:60px;top:408px;width:780px;height:43.7px;z-index:4}
+.palo{left:0;top:0;width:780px;height:43.7px;transition:opacity .4s}
+.solido{filter:brightness(1.24) saturate(1.05)}
+.som{filter:brightness(0) blur(4px);opacity:.62;transform:translate(5px,17px)}
+.enval .som{opacity:0}
+#hd,.nervio{opacity:0}.cerca #hd{opacity:1}.nucleo .nervio{opacity:1;animation:late 1.05s ease-in-out infinite}.nucleo .solido,.nucleo .som{opacity:0}
+@keyframes late{12%{filter:brightness(1.35) drop-shadow(0 0 7px #ff7a3c)}30%{filter:brightness(1)}42%{filter:brightness(1.22) drop-shadow(0 0 5px #ff7a3c)}70%{filter:brightness(1)}}
+.negro{inset:-900px;background:#0e090b;opacity:0;transition:opacity .7s;pointer-events:none;z-index:3}.nucleo .negro{opacity:.95}.cerca-cam:not(.nucleo):not(.medida) .negro{opacity:.18}
+.hilo{left:60px;top:428px;width:780px;height:2px;z-index:5;background:#e8d9b8;box-shadow:0 1px 2px #000a;opacity:0;transform:rotate(-2deg) scaleX(0);transform-origin:0 50%;transition:transform .9s .6s,opacity .3s .5s}.torcida .hilo{opacity:.9;transform:rotate(-2deg) scaleX(1)}
+/* venda para medir */
+.venda{left:72.4px;top:468px;width:755.3px;height:46px;z-index:5;opacity:0;clip-path:inset(-20px 100% -20px 0);transition:opacity .3s,clip-path 1.1s .3s;pointer-events:none;background:linear-gradient(90deg,#8e2019 0 4px,#0000 4px calc(100% - 4px),#8e2019 0),repeating-linear-gradient(90deg,#3a231c 0 1.6px,#0000 1.6px 24.76px) 0 0/100% 13px no-repeat,repeating-linear-gradient(0deg,#0000 0 3px,#a5895822 3px 4px),repeating-linear-gradient(90deg,#0000 0 3px,#a5895826 3px 4px),linear-gradient(#ead9b6,#d8c196 70%,#c2a877);box-shadow:4px 8px 8px #08040480}
+.venda span{top:19px;font:800 16px/1 "Besley",serif;transform:translateX(-50%);color:#3a231c}
+.medida .venda{opacity:1;clip-path:inset(-20px 0)}
+/* papeles */
+.lam{left:50%;z-index:9;background:#e2d4ba;padding:14px;box-shadow:14px 24px 30px #050202b0;opacity:0;pointer-events:none;transform:translate(-50%,40px) rotate(-3deg);transition:opacity .4s,transform .6s cubic-bezier(.3,1.2,.5,1)}
+.lam img{position:static;display:block;width:100%}.lam span{position:static;display:block;text-align:center;font:400 italic 18px/1.2 "Besley",serif;color:#3a231c;padding:12px 0 2px}
+.l1{top:150px;width:700px}.l2{top:78px;width:640px}
+.foto .l1,.leo .l2{opacity:1;transform:translate(-50%,0) rotate(-1.6deg)}
+.rayo{inset:-600px -900px;background:#dfe6ff;opacity:0;pointer-events:none;z-index:8;mix-blend-mode:screen}
+#pol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mando{position:relative;z-index:1;isolation:isolate;display:flex;flex-wrap:wrap;gap:9px;justify-content:center;padding:10px 14px 14px}
+.mando::before{content:"";pointer-events:none;position:absolute;z-index:-1;inset:-46px -50vw -200px;background:linear-gradient(#17101200,#171012e0 46px,#171012 76px)}
+.mando p{flex:1 0 100%;margin:0 0 6px;text-align:center;font:italic 400 19px/1.4 "Besley",Georgia,serif;color:#f3e4c8;min-height:1.4em;text-wrap:balance;text-shadow:0 1px 6px #000}
+.mando button{position:relative;overflow:hidden;min-height:46px;padding:0 17px 1px;border:2px solid #241612;border-radius:0;background:var(--papel);color:var(--tinta);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mando button:hover{background:#f6e6c6}.mando button[aria-pressed=true]{background:var(--ocre)}
+.mando .hold{background:var(--rojo);color:#fff0dc}.mando .hold:hover{background:#a92a21}
+.mando .hold[data-t=cubrir]{background:#39405a}.mando .hold[data-t=cubrir]:hover{background:#465071}
+.hold i{position:absolute;inset:0;background:#d8543a;transform:scaleX(0);transform-origin:0 0}.hold[data-t=cubrir] i{background:#7d8bbd}.hold.act i{transform:scaleX(var(--c,0))}.hold span{position:relative}
+#ficha{position:relative;background:linear-gradient(#170e0ec0,#170e0ec0),url(img/muro.webp) 0 -30px/1500px auto;padding:26px 18px 34px}
+.hoja{position:relative;max-width:620px;margin-inline:auto;background:#e9d3ab url(img/papel.webp) 0 0/900px;padding:26px clamp(24px,4vw,46px) 30px;box-shadow:0 12px 26px #000b;clip-path:polygon(0 4px,12% 0,31% 5px,54% 1px,78% 6px,100% 2px,calc(100% - 4px) 22%,100% 47%,calc(100% - 5px) 71%,100% 99.6%,83% 100%,61% 99.7%,38% 100%,17% 99.6%,2px 100%,5px 76%,0 52%,4px 28%)}
+h1{margin:0 0 20px;font-weight:400;text-align:center;container-type:inline-size;border-bottom:6px double var(--tinta);padding-bottom:12px}
+h1 small{display:flex;align-items:center;gap:14px;font:800 clamp(17px,7.4cqw,29px)/1 "Besley",serif;text-transform:uppercase;white-space:nowrap}
+h1 small::before,h1 small::after{content:"";flex:1;height:8px;border-block:3px solid var(--tinta);border-bottom-width:1px}
+h1 span{display:block;font:400 74cqw/.82 "League Gothic",Impact,sans-serif;color:var(--rojo);letter-spacing:.012em;padding:.055em 0 .02em}
+#ficha p{margin:0 0 17px}
+#ficha p a{color:#7d1712;text-decoration:underline 2px;text-underline-offset:4px;font-weight:400}
+#ficha p a:hover,#ficha p a[aria-current]{background:var(--rojo);color:#fff0dc;text-decoration:none;box-shadow:0 0 0 3px var(--rojo)}
+details{font-size:13px;line-height:1.6;border-top:2px solid var(--tinta)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:italic 400 15px/1 "Besley",serif}
+details ul{margin:0 0 6px;padding:0;list-style:none}details li{margin:6px 0}details a{color:#7d1712}
+@media(max-width:959px){.mando p{min-height:2.8em;font-size:17.5px;display:grid;place-items:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="escena" aria-label="La varita en su casillero">
+<div class="marco" id="marco"><div class="lienzo"><div class="camara" id="cam"><div class="sac" id="sac">
+<img class="fondo" src="img/fondo.webp" alt=""><div class="velo"></div><img class="leon pz" src="img/leon.webp" alt=""><img class="leon2" id="leon2" src="img/leon.webp" alt="">
+<div class="muro"></div>
+<div class="pz casi"><img src="img/casillero.webp" alt=""></div>
+<div class="pz puerta"><div class="hoj d"><img src="img/dentro.webp" alt=""></div><div class="hoj f"><img src="img/puerta.webp" alt=""><div class="ab ab1"></div><div class="ab ab2"></div><div class="ab ab3"></div></div></div>
+<div class="negro"></div>
+<div class="varita" id="varita" role="img" aria-label="Varita de serbal, torcida, marrón oscuro que se vuelve rojizo violáceo en la punta, con vendas de boxeo talladas en la empuñadura y quemaduras"><img class="palo som" src="img/v00.webp" alt=""><img class="palo nervio" src="img/nucleo.webp" alt=""><canvas class="palo solido" id="v3" width="1800" height="101"></canvas><img class="palo solido" id="hd" alt=""></div>
+<div class="hilo"></div><div class="venda" id="venda"></div>
+<button class="pz guantes" id="guantes" aria-label="Guantes de boxeo"><img src="img/guantes.webp" alt=""></button>
+<button class="perro papo" id="papo" aria-label="Papo"><img src="img/papo.webp" alt=""></button><button class="perro papi" id="papi" aria-label="Papi"><img src="img/papi.webp" alt=""></button>
+<div class="lam l1"><img src="img/foto.webp" alt="Papi y Papo, los dos pitbull de Max"><span>Papi y Papo</span></div><div class="lam l2"><img src="img/leo.webp" alt="Grabado antiguo de la constelación de Leo"></div>
+<div class="rayo" id="rayo"></div>
+</div></div></div></div><canvas id="pol"></canvas>
+<div class="mando"><p id="voz" role="status"></p><button id="caja">Abrir</button><button id="nucleo" aria-pressed="false">Ver el núcleo</button><button class="hold" data-t="golpe"><i></i><span>Dar el golpe</span></button><button class="hold" data-t="cubrir"><i></i><span>Cubrir a los míos</span></button><button id="sonido" aria-pressed="true">Sonido</button></div>
+</section>
+<section id="ficha"><div class="hoja"><h1><small>La Varita de</small><span>MAX</span></h1>
+<div class="texto"><p>Tu varita mide <a href="#escena" data-f="medida">treinta centímetros y medio</a> y está fabricada con <a href="#escena" data-f="madera">madera de serbal</a>, famosa por su carácter protector y combativo. El serbal suele elegir a magos impulsivos, valientes y difíciles de romper, personas que avanzan aunque tengan miedo y que se niegan a quedarse quietas cuando sienten que alguien necesita ayuda. Es una madera profundamente leal, especialmente compatible con quienes poseen un fuerte instinto protector escondido detrás de una personalidad caótica o problemática.</p>
+<p>La varita tiene un aspecto dinámico y algo salvaje. Su cuerpo <a href="#escena" data-f="torcida">no es completamente recto</a>: presenta ligeras irregularidades naturales, como si se hubiese resistido a ser tallada. El tono de la madera oscila entre marrón oscuro y <a href="#escena" data-f="luz">reflejos rojizos violáceos</a> bajo la luz, especialmente cerca de la punta. La empuñadura está reforzada con marcas talladas a mano, imperfectas pero llenas de personalidad, semejantes a <a href="#escena" data-f="vendas">vendas de boxeo</a> enrolladas alrededor del mango. Algunas zonas muestran <a href="#escena" data-f="quemas">pequeñas quemaduras superficiales</a> causadas por explosiones mágicas accidentales durante su confección. O quizá no tan accidentales.</p>
+<p>El núcleo es <a href="#escena" data-f="nucleo">un nervio de graphorn</a>, una criatura extremadamente peligrosa y territorial, conocida por su brutal resistencia y su negativa a someterse fácilmente. Este núcleo produce una magia feroz, poderosa y tremendamente reactiva a las emociones. Las varitas con nervio de graphorn suelen vincularse a magos intensos, protectores y algo temerarios, que se lanzan de cabeza a situaciones peligrosas antes de medir las consecuencias. Aunque no tiene afinidad natural con las Artes Oscuras, tampoco les teme: responde especialmente bien a <a href="#escena" data-f="guardia">hechizos defensivos y de supervivencia</a>.</p>
+<p>La conjuración con esta varita produce un sonido grave y vibrante, parecido a <a href="#escena" data-f="golpe">un golpe seco contra madera vieja</a>. A veces parece <a href="#escena" data-f="inquieta">demasiado energética para quedarse quieta</a>, reaccionando incluso antes de que su dueño termine de pensar del todo lo que quiere hacer. Es una varita hecha para alguien que vive demasiado rápido, ríe demasiado fuerte y se mete en demasiados problemas... pero que <a href="#escena" data-f="foto">jamás abandonaría a los suyos</a> cuando realmente importa. Una compañera perfecta <a href="#escena" data-f="leo">para un Gryffindor</a>. Una varita ruidosa, testaruda y tremendamente viva, igual que tú.</p></div>
+<details><summary>Créditos de las imágenes</summary><ul id="cred"></ul></details></div>
+</section></main>
+<script>
+{
+const $=i=>document.getElementById(i),raiz=$('escena'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,voz=t=>{$('voz').textContent=t};
+const F='https://commons.wikimedia.org/wiki/File:';
+$('cred').innerHTML=[
+['Bibury con tormenta: Colin Park','Bibury_-_Arlington_Row_(geograph_6406875).jpg','CC BY-SA 2.0'],
+['Muro de piedra seca de Gloucestershire: Jongleur100','Oolite.png','dominio público'],
+['Constelación de Leo: Johannes Hevelius, siglo XVII','Leo_Hevelius.jpg','dominio público'],
+['Guante de boxeo de 1927: foto de Crawdad Blues','Boxing_gloves_worn_by_Gene_Tunney_in_the_Long_Count_Fight_against_Jack_Dempsey,_1927_(NMAH_2011.0070.01).jpg','CC0'],
+['Pitbull blanco: Jim Pennucci','White_Pitbull.jpg','CC BY 2.0'],
+['Pitbull negro: PattayaPatrol','DSC_8666_Happy_pup_soaking_up_the_sunshine_with_a_big_joyful_grin.jpg','CC BY-SA 4.0']
+].map(([n,u,a])=>`<li><a href="${F+encodeURIComponent(u)}">${n}</a>: ${a}</li>`).join('')+'<li>Las fotos están recortadas y cambiadas de color. Las versiones de las imágenes CC BY-SA se comparten con la misma licencia. La varita y el casillero están modelados en 3D con Blender para esta página.</li>';
+for(const i of[5,10,15,20,25,30.5]){const s=document.createElement('span');s.textContent=String(i).replace('.',',');s.style.left=`${i*24.76-(i>30?26:0)}px`;$('venda').append(s)}
+
+let W=1,EW=1,EH=1,ox=0,oy=0,dp=1;const cv=$('pol'),cx=cv.getContext('2d');
+new ResizeObserver(()=>{const b=$('marco').getBoundingClientRect();W=b.width;dp=Math.min(devicePixelRatio,2);const c=raiz.getBoundingClientRect();EW=c.width;EH=c.height;ox=b.left-c.left;oy=b.top-c.top;cv.width=EW*dp;cv.height=EH*dp;$('marco').style.setProperty('--e',W/900)}).observe(raiz);
+const az=(a,b)=>a+Math.random()*(b-a),mix=(a,b,k)=>a+(b-a)*k,sua=t=>t*t*(3-2*t);
+
+/* sonido: golpe seco contra madera vieja, chapa, trueno, perros */
+let ac,sonar=true,eco,rui;const audio=()=>{if(!sonar)return null;try{if(!ac){ac=new(window.AudioContext||webkitAudioContext);eco=ac.createConvolver();const n=ac.sampleRate*2|0,b=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,3)}eco.buffer=b;const g=ac.createGain();g.gain.value=.3;eco.connect(g).connect(ac.destination);rui=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const r=rui.getChannelData(0);for(let i=0;i<r.length;i++)r[i]=Math.random()*2-1}ac.resume();return ac}catch{return null}};
+const tono=(f,cu,dur,vol,at=.01,tipo='sine',f2)=>{const a=audio();if(!a)return;const t=a.currentTime+cu,o=a.createOscillator(),g=a.createGain();o.type=tipo;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur*.7);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+at);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(a.destination);g.connect(eco);o.start(t);o.stop(t+dur+.05)};
+const soplo=(cu,dur,vol,f,q=1,f2)=>{const a=audio();if(!a)return;const t=a.currentTime+cu,s=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();s.buffer=rui;s.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+dur*.3);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(b).connect(g).connect(a.destination);s.start(t);s.stop(t+dur+.05)};
+const golpazo=(v=1,cu=0)=>{tono(92,cu,.42,.5*v,.003,'sine',46);tono(168,cu,.16,.22*v,.002,'triangle',95);soplo(cu,.05,.5*v,1900,1.2,600);soplo(cu,.14,.32*v,420,2.4,180);tono(58,cu+.02,1.3,.16*v,.05,'sine',52)},
+chapa=(v=1,cu=0)=>{golpazo(.7*v,cu);[211,347,538,803].forEach((f,i)=>tono(f*az(.98,1.02),cu,.5-i*.08,.05*v,.002,'triangle'));soplo(cu,.2,.16*v,2600,4)},
+trueno=(v=1,cu=0)=>{soplo(cu,.10,.6*v,3800,.6,900);soplo(cu+.05,2.4,.55*v,160,.5,60);tono(48,cu+.05,1.8,.2*v,.02,'sine',34)},
+ladrido=(f=300,cu=0)=>{for(const k of[0,.23]){tono(f*1.5,cu+k,.15,.13,.008,'sawtooth',f*.8);soplo(cu+k,.12,.18,f*3.4,1.6,f*2)}},
+rugido=()=>{tono(74,0,1.9,.16,.25,'sawtooth',52);tono(111,.05,1.7,.09,.25,'sawtooth',70);soplo(0,1.9,.35,260,.9,140)},
+campana=(cu=0)=>{[1180,1770,2950].forEach((f,i)=>tono(f,cu,1.6-i*.4,.07/(i+1),.002))};
+
+/* estado */
+const NV=36,guia='Arrastrala para girarla. Mantené apretado un botón de color.';
+let abierta=false,abriendo=false,foco='todo',estado='',sost=false,carga=0,ini=0,boton=null,tim=[],ang=0,vel=0,ult=-1,arr=null,gu=0,guO=0,q=0,qO=0,tem=0,cae=0,nG=0,nC=0,sacu=0,flash=0,ps=[],rs=[],bal=0,balV=0,tic=0,fuga=[0,0,0],bol=0;
+const pose={x:0,y:0,r:0},cls=(c,v)=>raiz.classList.toggle(c,v),luego=(f,ms)=>tim.push(setTimeout(f,ms)),olvida=()=>{tim.forEach(clearTimeout);tim=[]};
+const metaP=()=>!abierta?[0,0,0]:cae?[12,104,3]:sost&&boton.dataset.t=='golpe'?[-18,-150*sua(Math.min(1,carga*1.6)),-17]:estado=='guardia'||guO>.5?[0,28,0]:foco=='inquieta'?fuga:foco=='medida'?[0,-14,0]:[0,0,-2];
+const P=(cm,f=.5)=>{const a=-2*Math.PI/180,dx=((cm+.5)/31.5-.5)*780,dy=(f-.5)*43.7;return[450+dx*Math.cos(a)-dy*Math.sin(a),430+dx*Math.sin(a)+dy*Math.cos(a)]};
+const FO={todo:[450,395,1],medida:[450,440,1.08],madera:[...P(14.5),5],torcida:[...P(18),1.9],luz:[...P(25.6),3.1],vendas:[...P(5.8),3.7],quemas:[...P(12.6),5],nucleo:[...P(9.5),2.1],guardia:[450,395,1],golpe:[450,395,1],inquieta:[450,395,1],foto:[450,395,1.02],leo:[450,395,1.02]};
+const V={todo:guia,medida:'Treinta centímetros y medio, medidos con una venda.',madera:'Serbal. Protege primero y pregunta después.',torcida:'El hilo está derecho. Ella no quiso.',luz:'Marrón oscuro, hasta que le da la luz.',vendas:'Vendas talladas a mano. Torcidas, como las que se pone uno solo.',quemas:'Tres accidentes. Los demás fueron a propósito.',nucleo:'Nervio de graphorn. Late cuando se enoja.',inquieta:'Quieta. Quieta. Dije quieta.',foto:'Papi y Papo. Por estos dos, lo que sea.',leo:'Leo. Nació un 7 de agosto, no había otra casa posible.'};
+const camara=f=>{const z=FO[f],to=z[2]<1.2;$('cam').style.transform=`translate(${450-z[0]*z[2]}px,${395-z[1]*z[2]}px) scale(${z[2]})`;cls('cerca-cam',!to);$('marco').style.overflow=to?'visible':'hidden';$('marco').style.boxShadow=to?'none':'0 0 0 3px #e9d3ab,0 0 0 8px #241612,0 0 0 9px #e9d3ab,0 16px 34px #000a'};
+const pinta=()=>{cls('abierta',abierta);['nucleo','medida','torcida','foto','leo'].forEach(c=>cls(c,foco==c));cls('enval',estado=='guardia'||(sost&&boton.dataset.t=='cubrir'));cls('cerca',false);$('caja').textContent=abierta?'Cerrar':'Abrir';$('nucleo').setAttribute('aria-pressed',foco=='nucleo');$('nucleo').textContent=foco=='nucleo'?'Ver entera':'Ver el núcleo';camara(foco);document.querySelectorAll('[data-f]').forEach(a=>a.dataset.f==foco?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const calma=()=>{estado='';guO=qO=0;cae=0;foco='todo'};
+/* la varita se abre paso sola: tres golpes desde adentro */
+const abrir=v=>{olvida();calma();abriendo=false;if(v){abriendo=true;voz('No va a esperar a que abras.');const t=quieto?[0,0,0,0]:[150,720,1130,1560];['g1','g2','g3'].forEach((g,i)=>luego(()=>{cls(g,true);sacu=11+i*3;balV+=260+i*120;chapa(1)},t[i]));luego(()=>{abriendo=false;abierta=true;sacu=16;balV+=600;chapa(1.2);soplo(0,.4,.2,1500,1,500);pinta();voz(guia)},t[3])}else{abierta=false;cls('floja',false);chapa(.8);sacu=7;pinta();voz('Cerrada. Por ahora.')}pinta()};
+const yaAbierta=()=>{if(!abierta){olvida();abriendo=false;['g1','g2','g3'].forEach(g=>cls(g,true));abierta=true;chapa(1);sacu=12}};
+const enfocar=f=>{yaAbierta();olvida();calma();if(sost)sost=false;if(f=='golpe'){pinta();impacto(1);document.querySelector('[data-f=golpe]').setAttribute('aria-current','true');return}if(f=='guardia'){pinta();solo(document.querySelector('[data-t=cubrir]'));return}
+ foco=f;ang=Math.round(ang/NV)*NV;vel=0;if(FO[f][2]>1.2&&!['nucleo','luz'].includes(f)){if(!$('hd').src)$('hd').src='img/varita.webp';luego(()=>{const z=()=>{if(foco==f&&Math.abs(vel)<.01)cls('cerca',true)};$('hd').complete?z():$('hd').onload=z},1150)}
+ voz(V[f]);pinta();if(f=='medida')soplo(.3,.8,.10,2600,1,4800);if(f=='nucleo')for(let i=0;i<4;i++){tono(62,i*1.05,.22,.3,.01,'sine',44);tono(58,i*1.05+.3,.2,.2,.01,'sine',42)}if(f=='foto'){ladrido(290,.3);ladrido(380,.85)}if(f=='leo'){soplo(0,.2,.1,3000,1);rugido()}if(f=='quemas')soplo(0,1.6,.14,3400,.7,5200);if(f=='torcida')tono(196,.7,.5,.07,.004,'triangle',190);
+ if(f=='inquieta'){let n=0;const s=()=>{if(foco!='inquieta')return;fuga=[az(-46,46),az(-105,40),az(-11,9)];golpazo(.28);n++;if(n<9)luego(s,az(230,430));else{fuga=[0,0,-2];voz('Bueno. Quieta no va a estar.')}};s()}};
+$('caja').onclick=()=>abrir(!abierta);$('nucleo').onclick=()=>enfocar(foco=='nucleo'?'todo':'nucleo');
+document.querySelectorAll('[data-f]').forEach(a=>a.onclick=e=>{e.preventDefault();enfocar(foco==a.dataset.f?'todo':a.dataset.f);raiz.scrollIntoView({behavior:quieto?'auto':'smooth',block:'nearest'})});
+$('sonido').onclick=()=>{sonar=!sonar;if(!sonar&&ac)ac.suspend();$('sonido').setAttribute('aria-pressed',sonar);$('sonido').textContent=sonar?'Sonido':'Sin sonido'};
+const ladra=(k,f)=>{const e=$(k);e.classList.remove('ladra');void e.offsetWidth;e.classList.add('ladra');ladrido(f)};
+let kk=0,kg=0;$('papo').onclick=e=>{e.stopPropagation();ladra('papo',290);voz(['Papo dice que sí a todo.','Papo quiere que se la tires para ir a buscarla.'][kk++%2])};$('papi').onclick=e=>{e.stopPropagation();ladra('papi',380);voz(['Papi te está midiendo.','Papi no muerde. Casi nunca.'][kk++%2])};
+$('guantes').onclick=e=>{e.stopPropagation();balV+=900;golpazo(.5);golpazo(.4,.14);voz(['La abuela le enseñó a cubrirse antes de pegar.','Guantes viejos. Todavía duelen.'][kg++%2])};
+
+/* las dos magias */
+const chispas=(x,y,n,c,v=1)=>{for(let i=0;i<n;i++){const a=az(-Math.PI,0),f=az(80,420)*v;ps.push({x,y,vx:Math.cos(a)*f,vy:Math.sin(a)*f,g:620,s:az(1.2,3.2),c,t:0,m:az(.35,1),k:1})}},polvo=(x,y,n)=>{for(let i=0;i<n;i++)ps.push({x:x+az(-60,60),y:y+az(-6,10),vx:az(-120,120),vy:az(-90,-8),g:-8,s:az(16,46),c:'196,176,148',t:0,m:az(.8,1.9),k:0})},piedras=(x,y,n)=>{for(let i=0;i<n;i++)ps.push({x:x+az(-70,70),y,vx:az(-190,190),vy:az(-330,-120),g:980,s:az(4,11),c:['#8d7c62','#6d5f4b','#a69372'][i%3],t:0,m:1.3,k:2,a:az(0,6),w:az(-9,9)})};
+const impacto=fu=>{cae=1;luego(()=>{const n=fu<1?0:nG=nG%3+1;golpazo(fu<1?.6:1);sacu=fu<1?7:12+n*6;balV+=(fu<1?300:500+n*200)*(Math.random()<.5?-1:1);for(const x of[300,450,600]){polvo(x,556,fu<1?4:7+n*2)}piedras(450,556,fu<1?4:8+n*6);chispas(450,540,fu<1?6:16+n*8,'255,190,110');
+ if(!fu||fu<1)voz(['Ya salió. No sabe esperar.','Soltaste tarde. Ella ya había pegado.','Lo tuyo fue una idea. Lo de ella, un golpe.'][nC++%3]);else{voz(['Uno. Lo escucharon hasta en el pueblo.','Dos. Papo ladra, Papi cuenta.','Tres. Aflojó una bisagra. Quizá no tan accidental.'][n-1]);if(n==2){ladra('papo',290);setTimeout(()=>ladra('papi',380),420)}if(n==3){campana(.25);chapa(.9,.12);cls('floja',true)}else cls('floja',false)}
+ luego(()=>{cae=0},150)},quieto?0:95)};
+const solo=b=>{emp(b);auto=true};let auto=false;
+const emp=b=>{if(sost)return;yaAbierta();olvida();calma();auto=false;boton=b;sost=true;carga=0;ini=performance.now();document.querySelectorAll('.hold').forEach(x=>x.classList.toggle('act',x==b));
+ if(b.dataset.t=='golpe'){voz('Está tomando impulso…');tono(60,0,1.1,.12,.8,'sawtooth',110);soplo(0,1.1,.12,300,1,900)}else{bol=0;guO=1;voz('Se viene la tormenta…');trueno(.35);soplo(0,2.6,.2,320,.6,520)}pinta()};
+const solt=()=>{if(!sost||auto)return;sost=false;if(boton.dataset.t=='golpe'){pinta();impacto(.6)}else{guO=qO=0;pinta();trueno(.4);voz(['Soltaste vos. Ella no se movió.','Cubrir a medias no es cubrir.'][nC++%2])}};
+const logra=()=>{sost=false;auto=false;if(boton.dataset.t=='golpe'){pinta();impacto(1)}else{estado='guardia';qO=1;pinta();descarga(true);rugido();luego(()=>{ladra('papo',290);setTimeout(()=>ladra('papi',380),500);voz('Pegó ahí, y de ahí no pasó. Papi y Papo, intactos.')},500);luego(()=>descarga(),1500);luego(()=>descarga(),2500);luego(()=>{calma();pinta();voz(guia)},6200)}};
+document.querySelectorAll('.hold').forEach(co=>{co.addEventListener('pointerdown',e=>{if(e.button)return;try{co.setPointerCapture(e.pointerId)}catch{}emp(co)});['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>co.addEventListener(n,()=>{if(boton==co)solt()}));co.addEventListener('contextmenu',e=>e.preventDefault());
+co.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)emp(co)}});co.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')solt()})});
+/* reacciona antes de que termines de pensarlo */
+document.querySelectorAll('.hold').forEach(b=>b.addEventListener('pointerenter',e=>{if(e.pointerType=='touch'||!abierta||sost||estado||foco!='todo'||cae)return;tic=1;golpazo(.16);voz('Todavía no apretaste y ya quiere salir.')}));
+$('marco').addEventListener('click',()=>{if(!abierta&&!abriendo)abrir(true)});
+
+/* rayos: quiebres al azar que mueren contra la varita */
+const quiebra=(a,b,d)=>{let L=[a,b];for(let k=0;k<6;k++){const N=[L[0]];for(let i=1;i<L.length;i++){const p=L[i-1],r=L[i];N.push([(p[0]+r[0])/2+az(-d,d),(p[1]+r[1])/2+az(-d,d)*.5],r)}L=N;d*=.52}return L};
+const rayo=(a,b,d,g,v)=>rs.push({L:quiebra(a,b,d),g,t:0,m:v});
+const descarga=gr=>{const x=az(230,690),y=458;flash=gr?.85:.42;sacu=gr?14:6;trueno(gr?1:.55);rayo([x+az(-190,190),-190],[x,y],70,gr?7:4.5,.42);if(gr)rayo([x+az(-220,220),-190],[x,y],90,4,.36);for(const s of[-1,1])for(let k=0;k<(gr?3:2);k++){const l=az(120,330);rayo([x,y],[x+s*l,y-az(10,150)],26,2.2,.36)}chispas(x,y,gr?34:16,'214,226,255',1.1)};
+
+/* varita: 36 vistas renderizadas en Blender, mezcladas para que gire suave */
+const vv=Array.from({length:NV},(_,i)=>{const m=new Image;m.src=`img/v${String(i).padStart(2,'0')}.webp`;return m}),vc=$('v3').getContext('2d');
+const gira=()=>{const q=((ang%NV)+NV)%NV;if(Math.abs(q-ult)<.004)return;const a=Math.floor(q),f=q-a,A=vv[a],B=vv[(a+1)%NV];if(!A.complete||!A.naturalWidth)return;ult=q;vc.globalCompositeOperation='copy';vc.globalAlpha=1;vc.drawImage(A,0,0,1800,101);if(f>.01&&B.complete&&B.naturalWidth){vc.globalCompositeOperation='source-atop';vc.globalAlpha=f;vc.drawImage(B,0,0,1800,101)}};
+const mc=$('marco');mc.addEventListener('pointerdown',e=>{if(!abierta||estado||sost||!['todo','madera','vendas','quemas'].includes(foco)||e.target.closest('button'))return;arr=[e.clientX,e.clientY];cls('cerca',false);try{mc.setPointerCapture(e.pointerId)}catch{}});
+mc.addEventListener('pointermove',e=>{if(!arr)return;const d=(e.clientY-arr[1])*(e.pointerType=='touch'?0:1)+(e.clientX-arr[0])*.7;arr=[e.clientX,e.clientY];vel=d*36/(W*.22);ang+=vel});['pointerup','pointercancel'].forEach(n=>mc.addEventListener(n,()=>{arr=null}));
+
+const ES=[[0.179, 0.307], [0.238, 0.156], [0.16, 0.391], [0.313, 0.324], [0.362, 0.419], [0.33, 0.553], [0.484, 0.606], [0.383, 0.743], [0.17, 0.88], [0.477, 0.257], [0.629, 0.251], [0.679, 0.397], [0.776, 0.508], [0.862, 0.318], [0.698, 0.662], [0.808, 0.648], [0.947, 0.885], [0.641, 0.88]],brillo=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,250,236,1)');g.addColorStop(.12,'rgba(255,226,170,.8)');g.addColorStop(.4,'rgba(255,196,120,.2)');g.addColorStop(1,'rgba(255,180,100,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c})(),nube=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(196,176,148,.5)');g.addColorStop(1,'rgba(196,176,148,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return c})();
+let ant=performance.now();
+function paso(ah){requestAnimationFrame(paso);const dt=Math.min(.05,(ah-ant)/1000),T=ah/1000;ant=ah;const s=k=>quieto?1:1-Math.exp(-dt*k);
+ if(sost){const g=boton.dataset.t=='golpe';carga=Math.max(0,(ah-ini)/(g?1150:2600));if(!g){qO=sua(Math.min(1,carga));const b=Math.floor(carga*5);if(b>bol&&b>1&&b<5){bol=b;descarga()}}if(carga>=1){carga=1;logra()}}
+ raiz.style.setProperty('--c',sost?Math.min(1,carga):0);gu+=(guO-gu)*s(3);q+=(qO-q)*s(4);raiz.style.setProperty('--g',gu<.004?0:gu.toFixed(3));raiz.style.setProperty('--q',q.toFixed(3));$('leon2').style.opacity=Math.min(.85,q*1.2)*(.86+.14*Math.sin(T*3))+flash*.3;
+ const m=metaP(),k=s(cae?46:foco=='inquieta'?17:!abierta?9:6);pose.x+=(m[0]-pose.x)*k;pose.y+=(m[1]-pose.y)*k;pose.r+=(m[2]-pose.r)*k;tic*=Math.exp(-dt*5);
+ const te=quieto?0:(sost?carga*(boton.dataset.t=='golpe'?5:2.2):0)+tic*4+(foco=='todo'&&abierta&&!sost&&!estado&&!arr&&Math.sin(T*.9)>.93?1.1:0)+(estado=='guardia'?flash*6:0);
+ $('varita').style.transform=`translate(${(pose.x+az(-te,te)).toFixed(2)}px,${(pose.y+az(-te,te)).toFixed(2)}px) rotate(${(pose.r+az(-te,te)*.12).toFixed(3)}deg)`;$('varita').style.zIndex=abierta&&(pose.y<-30||cae||pose.y>40)?6:4;
+ sacu*=Math.exp(-dt*8);const sx=quieto?0:az(-sacu,sacu),sy=quieto?0:az(-sacu,sacu);$('sac').style.transform=sacu>.3?`translate(${sx.toFixed(1)}px,${sy.toFixed(1)}px)`:'none';
+ balV+=(-46*bal-1.7*balV)*dt;bal+=balV*dt*.12;bal=Math.max(-34,Math.min(34,bal));$('guantes').style.transform=`rotate(${quieto?0:(bal+Math.sin(T*1.1)*.8).toFixed(2)}deg)`;
+ flash*=Math.exp(-dt*7);$('rayo').style.opacity=quieto?0:(flash*.55).toFixed(3);
+ if(!arr){vel*=Math.exp(-dt*4);ang+=vel*dt*30;if(foco=='luz'){ang=Math.round(ang/NV)*NV+(quieto?0:Math.sin(T*1.3)*3.4)}else if(!['todo','inquieta'].includes(foco)||sost||estado){const o=Math.round(ang/NV)*NV;ang+=(o-ang)*s(7)}else if(foco=='todo'&&abierta&&!quieto)ang+=dt*1.1}
+ gira();
+ if(foco=='quemas'&&Math.random()<dt*16)ps.push({x:az(80,820),y:az(380,500),vx:az(-20,20),vy:az(-90,-30),g:-20,s:az(1.2,3),c:'255,140,60',t:0,m:az(.7,1.8),k:1});
+ const e=W/900;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,cv.width,cv.height);cx.setTransform(dp*e,0,0,dp*e,ox*dp,oy*dp);
+ if(q>.02&&(estado=='guardia'||sost)){cx.globalCompositeOperation='lighter';ES.forEach(([x,y],i)=>{const o=Math.max(0,Math.min(1,q*1.35-x));if(!o)return;const z=(15+7*Math.sin(T*2.4+i*2))*(i%5==0?1.7:1);cx.globalAlpha=o;cx.drawImage(brillo,96+x*700-z,14+y*527-z,z*2,z*2)});cx.globalAlpha=1;cx.globalCompositeOperation='source-over'}
+ rs=rs.filter(r=>(r.t+=dt)<r.m);if(rs.length){cx.globalCompositeOperation='lighter';cx.lineJoin='round';for(const r of rs){const o=(1-r.t/r.m)*(.7+.3*Math.random());cx.beginPath();r.L.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));for(const[w,c,a]of[[r.g*5,'120,140,255',.16],[r.g*2,'190,204,255',.4],[r.g*.7,'255,255,255',1]]){cx.lineWidth=w;cx.strokeStyle=`rgba(${c},${a*o})`;cx.stroke()}}cx.globalCompositeOperation='source-over'}
+ ps=ps.filter(p=>(p.t+=dt)<p.m);for(const p of ps){p.vy+=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;const f=1-p.t/p.m;if(p.k==2){p.a+=p.w*dt;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,f*3);cx.fillStyle=p.c;cx.beginPath();cx.moveTo(-p.s,-p.s*.4);cx.lineTo(-p.s*.2,-p.s*.7);cx.lineTo(p.s,-p.s*.3);cx.lineTo(p.s*.7,p.s*.5);cx.lineTo(-p.s*.7,p.s*.6);cx.fill();cx.restore()}else if(p.k==1){cx.globalCompositeOperation='lighter';cx.strokeStyle=`rgba(${p.c},${f})`;cx.lineWidth=p.s;cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-p.vx*.022,p.y-p.vy*.022);cx.stroke();cx.globalCompositeOperation='source-over'}else{const z=p.s*(1.7-f*.9);cx.globalAlpha=Math.min(1,f*1.3);cx.drawImage(nube,p.x-z,p.y-z,z*2,z*2);cx.globalAlpha=1}}
+}
+requestAnimationFrame(paso);pinta();voz('Hay algo golpeando ahí adentro.');setTimeout(()=>{if(!abierta&&!abriendo)abrir(true)},quieto?0:1900);
+}
+</script></body></html>
