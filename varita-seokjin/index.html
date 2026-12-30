@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Varita de Seokjin</title>
+<meta name="description" content="Varita de ginkgo de 1945, pulida por el uso, con muescas en la empuñadura y un mechón de bake-danuki como núcleo.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/anton@6.0.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/abril-fatface@6.0.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik-mono-one@6.0.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/special-elite@6.0.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rye@6.0.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/permanent-marker@6.0.0/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans@6.0.1/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/work-sans@6.0.1/600.css">
+<style>
+:root{--negro:#121014;--tinta:#15131a;--tartan:#173f31;--papel:#eeeadf;--rojo:#b8262d;--plata:#c3c8ce;--verde:#2c7b5a;--crema:#f1ead6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:#2f2b35;color-scheme:light;font:400 16px/1.72 "Work Sans",Verdana,sans-serif;overflow-x:clip;background:var(--negro)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:400 17px/1 Anton,Impact,sans-serif;letter-spacing:.03em}
+main{display:grid;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){main{grid-template-columns:minmax(0,1.75fr) minmax(370px,1fr);min-height:100%}}
+.recorte{line-height:0}
+.recorte i{display:inline-block;font-style:normal;margin:0 .06em .06em 0;padding:.08em .14em 0;line-height:1.14;background:var(--crema);color:var(--tinta);box-shadow:2px 2px 0 #15131a90;font-family:Anton,Impact,sans-serif;transform:rotate(-4deg)}
+.recorte i:nth-child(7n+2){font-family:"Abril Fatface",serif;background:var(--negro);color:var(--crema);transform:rotate(3deg) translateY(2px);font-size:.93em}
+.recorte i:nth-child(7n+3){font-family:"Rubik Mono One",sans-serif;background:var(--rojo);color:var(--crema);transform:rotate(-2deg);font-size:.75em}
+.recorte i:nth-child(7n+4){font-family:"Special Elite",monospace;background:var(--plata);transform:rotate(4deg) translateY(-1px);font-size:.95em}
+.recorte i:nth-child(7n+5){font-family:Rye,serif;background:#1d4a39;color:var(--crema);transform:rotate(-3deg);font-size:.75em}
+.recorte i:nth-child(7n+6){font-family:"Permanent Marker",cursive;background:#cfd8d2;color:var(--rojo);transform:rotate(2deg);font-size:.85em}
+.recorte i:nth-child(7n){font-family:"Rubik Mono One",sans-serif;background:var(--crema);transform:rotate(-5deg);font-size:.75em}
+.cinta{display:inline-block;padding:.18em .7em .12em;background:#e8e2cfee;color:var(--tinta);font-family:"Permanent Marker",cursive;line-height:1.15;transform:rotate(-2.5deg);box-shadow:0 2px 4px #0006;clip-path:polygon(0 0,1.5% 18%,0 34%,1.5% 52%,0 70%,1.5% 86%,0 100%,100% 100%,98.5% 84%,100% 66%,98.5% 48%,100% 30%,98.5% 14%,100% 0)}
+#escena{position:relative;overflow:hidden;color:var(--papel);display:flex;flex-direction:column;justify-content:center;padding-bottom:12px}
+.fondo{position:absolute;inset:0;background:linear-gradient(#12101400 58%,#121014f2 92%),url(img/pared.webp) 50% 0/cover}
+.marco{position:relative;width:100%;aspect-ratio:900/790;touch-action:pan-y}
+@media(min-width:960px){#escena{position:sticky;top:0;height:100svh;min-height:520px}.marco{max-width:calc((100svh - 130px)*1.139);margin-inline:auto}}
+.lienzo{position:absolute;left:0;top:0;width:900px;height:790px;transform-origin:0 0;transform:scale(var(--e,.4))}
+.camara{position:absolute;inset:0;transition:transform 1.1s cubic-bezier(.3,.9,.3,1);transform-origin:0 0}
+.camara *{position:absolute}
+.tanuki{left:318px;top:82px;width:470px;filter:drop-shadow(0 6px 6px #0008);transform:translateY(330px);transition:transform .9s cubic-bezier(.3,1.35,.5,1)}
+.asoma .tanuki{transform:none}
+.cerca-cam .tanuki{opacity:0}
+.caja{left:100px;top:420px;width:700px;height:296px;perspective:2300px;perspective-origin:50% 20%}
+.sombra{left:4px;top:60px;width:692px;height:304px;border-radius:30px;background:#000;opacity:.8;filter:blur(18px)}
+.frente{left:0;top:288px;width:700px;height:56px;border-radius:0 0 12px 12px;background:url(img/frente.webp) 0 0/100% 100%;box-shadow:inset 0 5px 8px -2px #000}
+.base,.tapa>div{border-radius:14px;background:url(img/tapa.webp) 0 0/100% 100%}
+.base{background:#17181a}
+.base,.dentro{box-shadow:inset 0 0 0 2px #34363a,inset 0 0 0 15px #17181a,inset 0 0 0 16px #000}
+.base{inset:0}
+.tela{inset:15px;border-radius:5px;background:url(img/tartan.webp) 50% 50%/cover;box-shadow:inset 0 14px 24px #000c,inset 0 0 18px #000b}
+.tapa{inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 1.5s cubic-bezier(.45,.05,.3,1);transform:rotateX(0)}
+.abierta .tapa{transform:rotateX(130deg)}
+.tapa>div{inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.dentro{transform:rotateX(180deg);background:#17181a!important}
+.dentro .tela{filter:brightness(.86)}
+.dentro img{filter:drop-shadow(0 3px 3px #000a)}
+.titulo{left:172px;top:0;width:372px;height:296px;text-align:center}
+.titulo *{position:static}
+.titulo .cinta{margin-top:74px;font-size:27px}
+.titulo .recorte{margin-top:16px;font-size:55px;white-space:nowrap}
+.velo{inset:-900px;background:#0b0b0d;opacity:0;transition:opacity .9s;pointer-events:none}
+.nucleo .velo{opacity:.9}
+.varita{left:105px;top:545px;width:690px;height:41.4px;transform-origin:45% 50%;transform:rotate(-7deg);transition:transform 1.2s cubic-bezier(.3,1.35,.5,1),opacity .4s;opacity:0}
+.abierta .varita{opacity:1;transition-delay:.5s}
+.flota{inset:0}
+.abierta .flota{animation:flota 4.6s ease-in-out infinite}@keyframes flota{50%{transform:translateY(-8px) rotate(.6deg)}}
+.resiste .flota{animation:risa .11s linear infinite alternate}@keyframes risa{from{transform:translateY(2px) rotate(-.8deg)}to{transform:translateY(-3px) rotate(.8deg)}}
+.palo{left:0;top:0;width:690px;height:41.4px;transition:opacity .6s}
+#hd,.pelaje{opacity:0}.cerca #hd{opacity:1}.nucleo .pelaje{opacity:1}.abierta .varita{cursor:grab}
+.som{filter:brightness(0) blur(5px);opacity:.55;transform:translate(7px,20px)}
+.nucleo .madera,.nucleo .som{opacity:0}
+.pelaje{filter:drop-shadow(0 0 5px #f0b56a66)}
+#viejo{opacity:0;transition:none}.tiempo #viejo{opacity:1;--m:linear-gradient(90deg,#0000 calc(var(--t,0)*1%),#000 calc(var(--t,0)*1% + 14%));-webkit-mask:var(--m);mask:var(--m)}
+.disfrazada .varita .flota>*:not(.disfraz){opacity:0;transition:none}
+.disfraz{left:0;top:0;width:690px;height:41px;opacity:0;pointer-events:none}
+.disfrazada .disfraz{opacity:1;animation:cae .45s cubic-bezier(.3,1.6,.5,1)}@keyframes cae{from{transform:scale(.7) rotate(6deg)}}
+.disfraz .cosa{left:40px;width:610px;top:50%;translate:0 -50%;filter:drop-shadow(5px 14px 7px #0009)}
+.disfraz .cola{left:var(--cx,590px);top:var(--cy,-122px);width:262px;transform-origin:4% 88%;animation:menea .55s ease-in-out infinite alternate;filter:drop-shadow(3px 6px 5px #0008)}@keyframes menea{from{transform:rotate(-13deg)}to{transform:rotate(17deg)}}
+.disfraz .hojita{left:300px;top:-92px;width:74px;transform:rotate(-14deg);filter:drop-shadow(2px 5px 3px #0008)}
+.ilusion .varita{opacity:0;pointer-events:none;transition-delay:0s}
+#ilus{inset:0;pointer-events:none}
+.ilu{left:80px;width:740px;height:92px;margin:0;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto;opacity:0;transform:rotate(var(--g)) scale(.6);transition:transform .7s cubic-bezier(.3,1.4,.5,1),opacity .35s;min-height:0}
+.ilu.si{opacity:1;transform:rotate(var(--g))}
+.ilu img{left:25px;top:25px;width:690px;height:41.4px;filter:drop-shadow(5px 11px 4px #0009)}
+.ilu:hover img,.ilu:focus-visible img{filter:drop-shadow(0 0 7px #fff8) drop-shadow(5px 11px 4px #0009)}
+.regla{inset:0;opacity:0;transition:opacity .5s;pointer-events:none}.medida .regla{opacity:1}
+.regla img{left:var(--wx);top:648px;width:var(--ww);filter:drop-shadow(4px 9px 4px #000a)}
+.regla span{font-size:19px;white-space:nowrap}
+.medida .varita{transform:translateY(-6px) rotate(0)}.medida .flota{animation:none}
+#pol{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mando{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0 16px 14px}
+.mando p{flex:1 0 100%;margin:4px 0 8px;text-align:center;font:400 20px/1.3 "Permanent Marker",cursive;min-height:1.3em;color:#f4efe0;text-shadow:0 2px 5px #000}
+.mando button{position:relative;overflow:hidden;min-height:46px;padding:0 17px;border:2px solid var(--plata);border-radius:0;background:var(--negro);color:var(--papel);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+.mando button:hover{background:#2b2830}
+.mando button[aria-pressed=true]{background:var(--papel);color:var(--negro);border-color:var(--papel)}
+.mando .hold{background:var(--rojo);border-color:var(--crema)}.mando .hold:hover{background:#cc3037}
+.hold i{position:absolute;inset:0;background:var(--verde);transform:scaleX(0);transform-origin:0 0}.hold.act i{transform:scaleX(var(--c,0))}.hold span{position:relative}
+#ficha{position:relative;background:url(img/tartan.webp) 0 0/760px;padding:26px 18px 30px}
+.hoja{position:relative;max-width:640px;margin-inline:auto;background:var(--papel) url(img/papel.webp) 0 0/460px;padding:46px clamp(22px,4vw,46px) 26px;box-shadow:0 8px 22px #000b;clip-path:polygon(0 .3%,6% 0,13% .35%,22% .05%,31% .4%,42% 0,53% .3%,64% .05%,75% .35%,86% 0,94% .3%,100% .1%,99.3% 9%,100% 20%,99.2% 31%,99.8% 43%,99.1% 56%,100% 67%,99.3% 79%,100% 90%,99.5% 99.8%,91% 100%,80% 99.7%,69% 100%,57% 99.65%,46% 100%,34% 99.7%,23% 100%,11% 99.65%,0 100%,.7% 91%,0 80%,.8% 69%,.1% 57%,.7% 44%,0 32%,.7% 20%,.1% 9%)}
+h1{margin:0 0 30px;font-weight:400}h1 .cinta{font-size:22px}h1 .recorte{display:block;margin-top:14px;font-size:clamp(44px,3.7vw,60px);white-space:nowrap}
+.precio{position:absolute;right:16px;top:30px;width:104px;transform:rotate(9deg);filter:drop-shadow(2px 4px 3px #0005)}
+#ficha p{margin:0 0 17px}
+#ficha p a{color:#8f141b;font-weight:600;text-decoration:underline wavy #b8262d 1.5px;text-underline-offset:4px}
+#ficha p a:hover,#ficha p a[aria-current]{background:var(--rojo);color:#fff;text-decoration:none;box-shadow:0 0 0 3px var(--rojo)}
+#ficha :focus-visible{outline-color:var(--tinta)}
+figure{position:relative;margin:34px auto 20px;max-width:400px}figure img{display:block;width:100%;height:auto;transform:rotate(1.4deg);filter:drop-shadow(1px 4px 5px #0006)}
+figure::before{content:"";position:absolute;z-index:1;left:50%;top:-13px;width:120px;height:30px;margin-left:-60px;background:#d9cf9fcc;transform:rotate(-3deg)}
+figcaption{margin-top:12px;font:400 14px/1.4 "Special Elite",monospace;text-align:center}
+details{font-size:13px;line-height:1.55}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:"Special Elite",monospace}
+details ul{margin:0 0 14px;padding:0;list-style:none}details li{margin:6px 0}details a{color:#8f141b}
+@media(max-width:959px){.fondo{background:linear-gradient(#12101400 36%,#121014 62%),url(img/pared.webp) 50% 0/cover}.mando p{min-height:2.6em;font-size:18px;display:grid;place-items:center}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<section id="escena" aria-label="La varita en su valija">
+<div class="fondo"></div>
+<div class="marco" id="marco"><div class="lienzo"><div class="camara" id="cam">
+<img class="tanuki" src="img/tanuki.webp" alt="">
+<div class="caja"><div class="sombra"></div><div class="frente"></div><div class="base"><div class="tela"></div></div>
+<div class="tapa"><div class="fuera"><div class="titulo"><span class="cinta">La Varita de</span><div class="recorte" aria-label="Seokjin"><i>S</i><i>E</i><i>O</i><i>K</i><i>J</i><i>I</i><i>N</i></div></div></div><div class="dentro"><div class="tela"></div><img src="img/alfiler.webp" alt="" style="left:60px;top:60px;width:96px;rotate:-24deg"><img src="img/alfiler.webp" alt="" style="left:92px;top:78px;width:76px;rotate:-30deg"><img src="img/etiqueta.webp" alt="" style="left:530px;top:46px;width:112px;rotate:8deg"></div></div></div>
+<div class="velo"></div>
+<div class="varita" role="img" aria-label="Varita larga de ginkgo amarillento, pulida y gastada, con muescas de contar días en la empuñadura"><div class="flota" id="flota">
+<img class="palo som" src="img/v00.webp" alt=""><img class="palo pelaje" src="img/nucleo.webp" alt=""><canvas class="palo madera" id="v3" width="1800" height="108"></canvas><img class="palo madera" id="hd" alt=""><img class="palo" id="viejo" alt="">
+<div class="disfraz"><img class="cola" src="img/cola.webp" alt=""><img class="cosa" id="cosa" src="img/baguette.webp" alt=""><img class="hojita" src="img/hoja.webp" alt=""></div></div></div>
+<div class="regla"><img src="img/woojin.webp" alt="" loading="lazy"><span class="cinta" style="left:130px;top:492px">Seokjin: 47 cm</span><span class="cinta" style="left:130px;top:606px">Woojin: 43 ¾ cm</span></div>
+<div id="ilus"></div>
+</div></div><canvas id="pol"></canvas></div>
+<div class="mando"><p id="voz" role="status"></p><button id="caja">Abrir la valija</button><button id="nucleo" aria-pressed="false">Ver el núcleo</button><button class="hold" data-t="disfraz"><i></i><span>Transformar</span></button><button class="hold" data-t="ilusion"><i></i><span>Crear ilusión</span></button><button id="sonido" aria-pressed="true">Sonido</button></div>
+</section>
+<section id="ficha"><div class="hoja"><img class="precio" src="img/etiqueta.webp" alt=""><h1 aria-label="La Varita de Seokjin"><span class="cinta">La Varita de</span><span class="recorte" aria-hidden="true"><i>S</i><i>E</i><i>O</i><i>K</i><i>J</i><i>I</i><i>N</i></span></h1>
+<div class="texto"><p>¿Parecen suficientes <a href="#escena" data-f="medida">47cm</a>? Es un poco exagerado, pero casi medio metro es lo que mide este canalizador de <a href="#escena" data-f="madera">madera del ginkgo milenario de Bangye-ri</a>. Esta varita data de 1945, previa a la protección del árbol, así como a la guerra de Corea. Si no fuese porque la varita escoge al mago…, esta debería estar en un museo, ya que su aspecto desgastado deja ver que ha sido usada por multitud de magos, y si se trazase su historia se encontrarían momentos realmente importantes de las historia de la península asiática.</p>
+<p>En su interior alberga <a href="#escena" data-f="nucleo">un mechón de pelaje de bake-danuki</a>, un mapache travieso, bonachón y bromista, del cual extrae su poder. Esto la hace una varita afín a personas activas, y a la magia del tipo ilusorio, o del ámbito de las transformaciones.</p>
+<p>En su empuñadura tiene <a href="#escena" data-f="muescas">algunas muescas</a>, como si alguien hubiese estado contando los días, pero están muy desgastadas, son de hace mucho tiempo. A todo su largo, parece que <a href="#escena" data-f="tiempo">en algún momento conservó nudos</a> y seguramente la textura de la madera, pero es algo que solo se puede intuir en este momento, ya que a día de hoy se encuentra totalmente pulida por el uso.</p></div>
+<figure><img src="img/lamina.webp" width="544" height="667" alt="Lámina botánica antigua de una rama de ginkgo con sus hojas en abanico"><figcaption>Ginkgo. Siebold y Zuccarini, Flora Japonica, siglo XIX</figcaption></figure>
+<details><summary>Créditos de las imágenes</summary><ul id="cred"></ul></details></div>
+</section></main>
+<script>
+{
+const $=i=>document.getElementById(i),raiz=$('escena'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches,voz=t=>{$('voz').textContent=t};
+const F='https://commons.wikimedia.org/wiki/File:';
+$('cred').innerHTML=[
+['Valija de los años 40 y etiqueta: Bryan Ledgard','Suitcase_with_luggage_labels_(178491614).jpg','CC BY 2.0'],
+['Pared de ladrillo de Londres: Scott Webb','London_brick_wall_(Unsplash).jpg','CC0'],
+['Afiches: Tsukioka Yoshitoshi, Bunbuku chagama','Bunbuku_chagama_LCCN2008660401.jpg','dominio público'],
+['Tanuki: Leopold von Schrenck','Leopold_v._Schrenck_-_Nyctereutes_procyonoides.png','dominio público'],
+['Hoja de ginkgo: Ninjatacoshell','Autumn_Ginkgo_Leaf.jpg','CC BY-SA 3.0'],
+['Lámina: Siebold y Zuccarini','Ginkgo_biloba_SZ136.png','dominio público'],
+['Alfiler de gancho: Jcadamson','Safety_Pin_2.jpg','CC BY-SA 4.0'],
+['Baguette: Lionel Allorge','Baguette.jpg','CC BY-SA 3.0'],
+['Caballa, grabado','Scomber_scombrus_illustration.png','dominio público'],
+['Puerro: Amada44','Leek_on_white_background_-_0947.jpg','CC BY-SA 4.0']
+].map(([n,u,a])=>`<li><a href="${F+encodeURIComponent(u)}">${n}</a>: ${a}</li>`).join('')+'<li>La varita y la cola están modeladas en 3D con Blender. El tartán y las tachas están hechos para esta página. Las fotos y láminas están recortadas y retocadas; los recortes de las obras CC BY-SA se comparten con su misma licencia.</li>';
+
+let W=1,H=1,dp=1,ps=[];const cv=$('pol'),cx=cv.getContext('2d');
+new ResizeObserver(()=>{const b=$('marco').getBoundingClientRect();W=b.width;H=b.height;dp=Math.min(devicePixelRatio,2);cv.width=W*dp;cv.height=H*dp;$('marco').style.setProperty('--e',W/900)}).observe($('marco'));
+const az=(a,b)=>a+Math.random()*(b-a),una=a=>a[Math.floor(Math.random()*a.length)];
+const hoja=new Image;hoja.src='img/hoja.webp';
+/* humo de historieta: bola con trama de puntos */
+const humo=[0,1,2].map(k=>{const z=document.createElement('canvas');z.width=z.height=160;const g=z.getContext('2d');g.fillStyle=['#f4efe0','#dfe5df','#cfd8d2'][k];for(let i=0;i<8;i++){const a=i/8*6.283;g.beginPath();g.arc(80+Math.cos(a)*36,80+Math.sin(a)*36,28+(i*7%9),0,7);g.fill()}g.beginPath();g.arc(80,80,44,0,7);g.fill();g.globalCompositeOperation='source-atop';g.fillStyle='#15131a55';for(let y=0;y<160;y+=7)for(let x=0;x<160;x+=7){const r=Math.max(0,(x*.5+y-95)/95)*3.1;if(r>.3){g.beginPath();g.arc(x+(y/7%2)*3.5,y,r,0,7);g.fill()}}return z});
+const centro=e=>{const b=e.getBoundingClientRect(),m=$('marco').getBoundingClientRect();return[b.left+b.width/2-m.left,b.top+b.height/2-m.top]};
+const puf=(x,y,n=16,an=.36)=>{if(quieto)return;for(let i=0;i<n;i++){const a=az(0,6.28);ps.push({k:'humo',i:una(humo),x:x+az(-an,an)*W,y:y+az(-.035,.035)*W,vx:Math.cos(a)*W*.12,vy:Math.sin(a)*W*.08-W*.03,s:W*az(.09,.17),r:az(0,6),vr:az(-1,1),t:-az(0,.12),m:az(.6,1.05)})}};
+const hojas=(x,y,n,f=.5)=>{if(quieto)return;for(let i=0;i<n&&ps.length<170;i++){const a=az(0,6.28),v=az(.2,1)*f*W;ps.push({k:'hoja',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-W*.18,s:W*az(.022,.048),r:az(0,6),vr:az(-4,4),o:az(0,6),t:0,m:az(1.6,3.2)})}};
+
+/* sonido: guitarra saturada, tambor de panza y plop */
+let ac,sonar=true;const audio=()=>{if(!sonar)return null;try{ac=ac||new(window.AudioContext||webkitAudioContext);ac.resume();return ac}catch{return null}};
+const curva=(()=>{const c=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;c[i]=Math.tanh(x*7)}return c})();
+const guitarra=(f,cu,dur,vol=.09)=>{const a=audio();if(!a)return;const t=a.currentTime+cu,w=a.createWaveShaper(),l=a.createBiquadFilter(),g=a.createGain(),p=a.createGain();w.curve=curva;l.type='lowpass';l.frequency.value=2600;p.gain.setValueAtTime(.5,t);p.gain.exponentialRampToValueAtTime(.05,t+dur);g.gain.setValueAtTime(vol,t);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.linearRampToValueAtTime(0,t+dur);p.connect(w).connect(l).connect(g).connect(a.destination);[1,1.498,2].forEach(n=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.value=f*n;o.detune.value=az(-6,6);o.connect(p);o.start(t);o.stop(t+dur)})};
+const tambor=(cu,f=150,vol=.5)=>{const a=audio();if(!a)return;const t=a.currentTime+cu,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+.18);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.32)};
+const panza=(cu=0)=>{tambor(cu,170);tambor(cu+.2,230,.4);tambor(cu+.4,170)};
+const plop=(cu=0)=>{const a=audio();if(!a)return;const t=a.currentTime+cu,o=a.createOscillator(),g=a.createGain();o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(980,t+.09);g.gain.setValueAtTime(.3,t);g.gain.exponentialRampToValueAtTime(.0001,t+.13);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.14)};
+
+const guia='Arrastrala para girarla. Mantené apretado un botón rojo.';
+let ini=0,tipo='',abierta=false,foco='todo',carga=0,sost=false,fin=0,vez=0,as=0,ti=0;
+const cls=(c,v)=>raiz.classList.toggle(c,v),asoma=ms=>{cls('asoma',true);clearTimeout(as);as=setTimeout(()=>cls('asoma',false),ms)};
+const pos=(fx,fy)=>{const a=7*Math.PI/180,dx=(fx-.45)*690,dy=(fy-.5)*41.4;return[415.5+dx*Math.cos(a)+dy*Math.sin(a),565.7-dx*Math.sin(a)+dy*Math.cos(a)]};
+const FO={todo:[450,395,1],muescas:[...pos(.215,.5),4],madera:[...pos(.62,.5),2.5],nucleo:[...pos(.20,.5),3.1],tiempo:[...pos(.42,.5),1.35],medida:[450,585,1.12]};
+const ZW=690*(1750/1800)*(43.75/47)*(1800/1754);raiz.style.setProperty('--ww',ZW+'px');raiz.style.setProperty('--wx',(105+690*25/1800-ZW*23/1800)+'px');
+const camara=f=>{const z=FO[f],to=f=='todo';$('cam').style.transform=`translate(${450-z[0]*z[2]}px,${395-z[1]*z[2]}px) scale(${z[2]})`;cls('cerca-cam',!to);$('marco').style.overflow=to?'visible':'hidden';$('marco').style.boxShadow=to?'none':'0 0 0 3px #c3c8ce,0 14px 40px #000a'};
+const pinta=()=>{cls('abierta',abierta);['nucleo','tiempo','medida'].forEach(c=>cls(c,foco==c));cls('cerca',false);$('caja').textContent=abierta?'Cerrar la valija':'Abrir la valija';$('nucleo').setAttribute('aria-pressed',foco=='nucleo');$('nucleo').textContent=foco=='nucleo'?'Ver entera':'Ver el núcleo';camara(foco);
+ document.querySelectorAll('[data-f]').forEach(a=>a.dataset.f==foco?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+const limpiaIlus=()=>{$('ilus').innerHTML='';cls('ilusion',false)};
+const apaga=()=>{if(!tipo)return;if(tipo=='disfraz'){puf(...centro($('flota')));plop()}if(tipo=='ilusion')limpiaIlus();cls('disfrazada',false);tipo='';fin=0};
+const abrir=v=>{abierta=v;if(!v){foco='todo';apaga()}else{guitarra(82.4,.15,1.5);tambor(.15,110,.4)}voz(v?guia:'Guardada. Hasta que le haga falta un palillo para el pelo.');pinta()};
+const enfocar=f=>{if(!['nucleo','todo','medida'].includes(f)){if(!$('hd').src){$('hd').src='img/varita.webp';$('viejo').src='img/viejo.webp'}setTimeout(()=>{if(foco==f&&$('hd').complete)cls('cerca',true)},f=='tiempo'?200:1100)}if(!abierta)abrir(true);apaga();ang=Math.round(ang/NV)*NV;vel=0;foco=f;ti=f=='tiempo'?performance.now():0;raiz.style.setProperty('--t',-14);voz({todo:guia,nucleo:'Un mechón de bake-danuki. Se ríe de vos, pero con cariño.',muescas:'Dieciocho días contados. Nadie sabe de quién, ni de qué.',madera:'Ginkgo de Bangye-ri. De los nudos quedó apenas la sombra.',tiempo:'1945',medida:'Más larga que la de hyung. Por si alguien pregunta.'}[f]);pinta()};
+$('caja').onclick=()=>abrir(!abierta);$('nucleo').onclick=()=>enfocar(foco=='nucleo'?'todo':'nucleo');
+document.querySelectorAll('[data-f]').forEach(a=>a.onclick=e=>{e.preventDefault();enfocar(foco==a.dataset.f?'todo':a.dataset.f);raiz.scrollIntoView({behavior:quieto?'auto':'smooth',block:'nearest'})});
+$('sonido').onclick=()=>{sonar=!sonar;if(!sonar&&ac)ac.suspend();$('sonido').setAttribute('aria-pressed',sonar);$('sonido').textContent=sonar?'Sonido':'Sin sonido'};
+
+const COSAS=[['baguette','Una baguette perfecta. Salvo por la cola.',610,592,-124],['pez','Una caballa. Nadie va a notar la cola.',600,600,-128],['puerro','Un puerro muy digno. Con cola.',600,470,-128]];
+let boton=null;const emp=b=>{if(sost)return;boton=b;if(!abierta)abrir(true);apaga();foco='todo';ti=0;pinta();cls('asoma',false);document.querySelectorAll('.hold').forEach(x=>x.classList.toggle('act',x==b));sost=true;carga=0;ini=performance.now();cls('resiste',true);voz(b.dataset.t=='disfraz'?'Cara seria… sin reírse…':'Mirá bien, que esto es rápido…');panza()};
+const solt=()=>{if(!sost)return;sost=false;cls('resiste',false);asoma(2600);panza(.1);const[x,y]=centro($('flota'));hojas(x,y,5,.3);voz(boton.dataset.t=='disfraz'?'Se tentó de risa y perdió la forma. Aguantá hasta el final.':'Se notó el truco. Aguantá hasta el final.')};
+const logra=()=>{sost=false;cls('resiste',false);tipo=boton.dataset.t;const[x,y]=centro($('flota'));puf(x,y,20);plop();guitarra(110,.05,.5,.07);
+ if(tipo=='disfraz'){const c=COSAS[vez++%3];$('cosa').src=`img/${c[0]}.webp`;$('cosa').parentNode.style.setProperty('--cx',c[3]+'px');$('cosa').parentNode.style.setProperty('--cy',c[4]+'px');cls('disfrazada',true);voz(c[1]);fin=performance.now()+7500;hojas(x,y,14)}
+ else{cls('ilusion',true);fin=performance.now()+26000;voz('Una sola tiene las muescas. ¿Cuál es la verdadera?');hojas(x,y,16);const real=Math.floor(Math.random()*5),B=$('ilus');for(let i=0;i<5;i++){const b=document.createElement('button');b.className='ilu';b.setAttribute('aria-label',`Varita ${i+1} de 5`);b.style.cssText=`top:${108+i*122}px;--g:${az(-7,7).toFixed(1)}deg`;b.innerHTML=`<img src="img/v${i==real?'00':['18','15','20','16','21'][i]}.webp" alt="">`;b.onclick=e=>{e.stopPropagation();const[p,q]=centro(b);if(b.dataset.x)return;b.dataset.x=1;
+   if(i==real){B.querySelectorAll('.ilu').forEach(o=>{if(o!=b&&o.classList.contains('si')){const[u,v]=centro(o);puf(u,v,6,.3);hojas(u,v,5,.3);o.classList.remove('si')}});plop();guitarra(164.8,.05,1.2,.07);voz('Era esa. Los ojos bien, che.');fin=performance.now()+2600}
+   else{puf(p,q,8,.3);hojas(p,q,12,.4);b.classList.remove('si');b.disabled=true;plop();asoma(1500);const k=B.querySelectorAll('.si').length;voz(k>1?'Mentira. Era una hoja de ginkgo.':'Bueno, por descarte también vale.');if(k<=1)fin=performance.now()+3000}};
+   B.append(b);setTimeout(()=>b.classList.add('si'),60+i*90)}}};
+document.querySelectorAll('.hold').forEach(co=>{co.addEventListener('pointerdown',e=>{if(e.button)return;try{co.setPointerCapture(e.pointerId)}catch{}emp(co)});['pointerup','pointercancel','lostpointercapture','blur'].forEach(n=>co.addEventListener(n,()=>{if(boton==co)solt()}));co.addEventListener('contextmenu',e=>e.preventDefault());
+co.addEventListener('keydown',e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();if(!e.repeat)emp(co)}});co.addEventListener('keyup',e=>{if(e.key==' '||e.key=='Enter')solt()})});
+$('marco').addEventListener('click',()=>{if(!abierta)abrir(true)});
+
+/* varita: 36 vistas renderizadas en Blender, mezcladas para que gire suave */
+const NV=36,vv=Array.from({length:NV},(_,i)=>{const m=new Image;m.src=`img/v${String(i).padStart(2,'0')}.webp`;return m}),vc=$('v3').getContext('2d');let ang=0,vel=0,ult=-1,arr=null;
+const gira=()=>{const q=((ang%NV)+NV)%NV;if(Math.abs(q-ult)<.004)return;const a=Math.floor(q),f=q-a,A=vv[a],B=vv[(a+1)%NV];if(!A.complete||!A.naturalWidth)return;ult=q;vc.globalCompositeOperation='copy';vc.globalAlpha=1;vc.drawImage(A,0,0,1800,108);if(f>.01&&B.complete&&B.naturalWidth){vc.globalCompositeOperation='source-atop';vc.globalAlpha=f;vc.drawImage(B,0,0,1800,108)}};
+const mc=$('marco');mc.addEventListener('pointerdown',e=>{if(!abierta||foco!='todo'||tipo)return;arr=[e.clientX,e.clientY];try{mc.setPointerCapture(e.pointerId)}catch{}});
+mc.addEventListener('pointermove',e=>{if(!arr)return;const d=(e.clientY-arr[1])*(e.pointerType=='touch'?0:1)+(e.clientX-arr[0])*.7;arr=[e.clientX,e.clientY];vel=-d*36/(W*.22);ang+=vel});['pointerup','pointercancel'].forEach(n=>mc.addEventListener(n,()=>{arr=null}));
+let ant=performance.now();
+function paso(ah){requestAnimationFrame(paso);const dt=Math.min(.05,(ah-ant)/1000);ant=ah;
+ if(sost){carga=(ah-ini)/1600;if(Math.random()<.12){const[x,y]=centro($('flota'));hojas(x+az(-.3,.3)*W,y,1,.15)}if(carga>=1){carga=1;logra()}}
+ raiz.style.setProperty('--c',sost?carga:0);
+ if(ti){const k=Math.max(0,Math.min(1,(ah-ti-1500)/5200)),an=1945+Math.round(88*k);raiz.style.setProperty('--t',(-14+k*114).toFixed(1));if(k<1)voz(String(an));else{ti=0;voz('2033. Ochenta y ocho años de manos la dejaron lisa.')}}
+ if(!arr){vel*=Math.exp(-dt*4);ang+=vel*dt*30;if(foco!='todo'){const m=Math.round(ang/NV)*NV;ang+=(m-ang)*(quieto?1:1-Math.exp(-dt*6))}else if(abierta&&!quieto)ang+=dt*1.3}
+ gira();if(fin&&ah>fin){const era=tipo;apaga();voz(era=='ilusion'?guia:'Acá no pasó nada.');if(era=='disfraz')asoma(2200)}
+ cx.setTransform(dp,0,0,dp,0,0);cx.clearRect(0,0,W,H);ps=ps.filter(p=>(p.t+=dt)<p.m);
+ for(const p of ps){if(p.t<0)continue;const k=p.t/p.m;p.vx*=1-dt*1.5;if(p.k=='hoja'){p.vy=p.vy*(1-dt*1.5)+W*.42*dt;p.x+=Math.sin(p.t*4+p.o)*W*.06*dt}else p.vy*=1-dt*2;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);
+  if(p.k=='humo'){const s=p.s*(.45+.75*Math.min(1,k*3))*(k>.45?1-(k-.45)/.55:1);cx.drawImage(p.i,-s/2,-s/2,s,s)}else{cx.scale(Math.cos(p.t*3.2+p.o)*.7+.3,1);cx.globalAlpha=k>.75?(1-k)*4:1;if(hoja.naturalWidth)cx.drawImage(hoja,-p.s/2,-p.s/2,p.s,p.s*hoja.naturalHeight/hoja.naturalWidth)}cx.restore()}}
+requestAnimationFrame(paso);pinta();voz('Una valija de Camden. No preguntes.');setTimeout(()=>{if(!abierta){abrir(true);setTimeout(()=>asoma(2400),1700)}},quieto?0:1900);
+}
+</script></body></html>
