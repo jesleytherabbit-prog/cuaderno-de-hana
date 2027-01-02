@@ -47,3 +47,8 @@ dlg.onkeydown=e=>{if(e.key==='ArrowRight')$('#sig').click();if(e.key==='ArrowLef
 const mira=()=>{const k=decodeURIComponent(location.hash.slice(1));if(CASA[k])abre(k,true)};addEventListener('hashchange',mira);
 gatos();dibuja(PLANOS[0]);mira();
 if(!quieto&&!dlg.open){plegar(true);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>plegar(false),700)}},{threshold:.35}).observe(lienzo)}
+/* portada: la puerta se abre y el collage se mueve apenas con el mouse */
+const col=$('.collage'),pu=$('.puerta');
+pu.onclick=()=>{pu.classList.add('abierta');setTimeout(()=>abre('entrada'),quieto?0:950)};
+dlg.addEventListener('close',()=>pu.classList.remove('abierta'));
+if(!quieto&&matchMedia('(hover:hover)').matches)col.onpointermove=e=>{const r=col.getBoundingClientRect();col.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5)*-2);col.style.setProperty('--my',((e.clientY-r.top)/r.height-.5)*-2)};
