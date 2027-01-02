@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La casa de los Park, Camberley</title>
+<meta name="description" content="Álbum de la casa de Hana Park en Camberley: el plano, las habitaciones y lo que no cabe por fuera.">
+<link rel="stylesheet" href="fuentes/fuentes.css"><link rel="stylesheet" href="casa.css"></head><body>
+<main class="album">
+<header class="hoja portada">
+  <figure class="foto"><img src="https://i.imgur.com/ennrrSN.jpeg" alt="La casa de los Park vista desde el jardín: fachada de piedra clara, cerezo, estanque e invernaderos" width="1536" height="1024"><figcaption>Camberley, desde el estanque</figcaption><i class="cinta c1"></i><i class="cinta c2"></i></figure>
+  <div class="titulo"><p class="han" lang="ko">박씨네 집</p><h1>La casa de los Park</h1>
+  <p class="mano">Por fuera tiene dos pisos y nueve metros de frente. Mi padre empezó a medirla por dentro un sábado y el martes se quedó sin cinta.</p>
+  <a class="etiqueta" href="#plano">Abrir el plano</a></div>
+  <img class="peg te" src="img/peg_te.webp" alt=""><img class="peg farol" src="img/peg_farol.webp" alt="">
+</header>
+<section class="hoja mapa" id="plano">
+  <nav class="solapas" role="tablist" aria-label="Plantas de la casa"></nav>
+  <div class="papel"><p class="mano notaplano" aria-live="polite"></p><div class="plano" id="lienzo"></div>
+  <div class="pie"><button class="etiqueta" id="plegar" type="button">Ver cuánto mide por fuera</button><p class="isis"><img src="img/isis_retrato.webp" alt=""><span><b id="cuenta"></b><span id="cuentatxt"></span></span></p></div></div>
+  <img class="peg planta" src="img/peg_planta.webp" alt="">
+</section>
+<footer><p>Álbum de Hana Park, personaje del foro <a href="https://hp-avada-kedavra.foroactivo.com/">Harry Potter Avada Kedavra</a>.</p><p>Maquetas hechas en Blender. Muebles, plantas y telas de <a href="https://polyhaven.com">Poly Haven</a> (CC0). Los cuadros son estampas ukiyo-e. Isis posó en fotos del <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet Dataset</a> (CC BY-SA 4.0).</p></footer>
+</main>
+<dialog id="cuarto" aria-labelledby="cnombre"><div class="doble">
+  <button class="cerrar" type="button" aria-label="Volver al plano">Volver al plano</button>
+  <div class="escena"><div class="maqueta"><img id="cimg" alt=""><div id="anillos"></div><div id="magia" aria-hidden="true"></div></div></div>
+  <div class="texto"><h2 id="cnombre"></h2><p class="mano" id="cintro"></p><ol id="cnotas"></ol><p class="links" id="clinks"></p>
+  <div class="pasa"><button type="button" id="ant"></button><button type="button" id="sig"></button></div></div>
+</div></dialog>
+<script src="datos.js"></script><script src="medidas.js"></script><script src="casa.js"></script>
+</body></html>
